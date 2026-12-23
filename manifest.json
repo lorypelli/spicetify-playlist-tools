@@ -1,10 +1,10 @@
 {
     "name": "Playlist Tools",
     "description": "Choose where the + button saves, keep new songs on top and spot songs you already have",
-    "preview": "preview.jpg",
+    "preview": "docs/preview.jpg",
     "main": "dist/playlist-tools.js",
     "readme": "README.md",
     "branch": "main",
     "authors": [{ "name": "lorypelli", "url": "https://github.com/lorypelli" }],
-    "tags": ["playlist", "add-to-playlist", "liked-songs", "duplicates"]
+    "tags": ["add to playlist", "newest first", "duplicates", "liked songs"]
 }

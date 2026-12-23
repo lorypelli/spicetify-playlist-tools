@@ -9,6 +9,7 @@
     "devDependencies": {
         "@biomejs/biome": "^2.6.11",
         "@tsdown/css": "^0.23.11",
+        "@types/node": "^26.6.12",
         "@types/react": "^19.3.4",
         "tsdown": "^0.23.11",
         "typescript": "^7.1.2"
