@@ -76,6 +76,13 @@ export function replacedBy(playlist: string, uris: string[]) {
     });
 }
 
+export function forget(playlist: string, uris: string[]) {
+    uris.forEach((uri) => {
+        approved.delete(`${playlist} ${uri}`);
+        replacing.delete(`${playlist} ${uri}`);
+    });
+}
+
 export async function withoutVersions(playlist: string, uris: string[]) {
     if (!getSettings().duplicates) {
         return uris;
@@ -107,7 +114,6 @@ export async function withoutVersions(playlist: string, uris: string[]) {
                   old.length ? 'Replace' : 'Add anyway',
               )) && old;
         if (remove) {
-            approve(playlist, versions);
             markForReplace(playlist, remove);
             return uris;
         }

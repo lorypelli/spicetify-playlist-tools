@@ -1,7 +1,12 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
 import { getSettings } from '../settings/index.js';
-import { replacedBy, withoutVersions } from '../track/guard.js';
+import {
+    approve,
+    forget,
+    replacedBy,
+    withoutVersions,
+} from '../track/guard.js';
 import { isPlaylist, isTrack } from '../utils/index.js';
 import { addToPlaylist } from './add.js';
 import { activeTarget } from './target.js';
@@ -63,7 +68,11 @@ async function chosenTargets(item: string, add: string[]) {
         const chosen = await previous;
         const wanted =
             !isPlaylist(uri) || (await withoutVersions(uri, [item])).length;
-        return wanted ? [...chosen, uri] : chosen;
+        if (!wanted) {
+            return chosen;
+        }
+        approve(uri, [item]);
+        return [...chosen, uri];
     }, Promise.resolve<string[]>([]));
 }
 
@@ -108,7 +117,7 @@ function patchCurate() {
     };
     curation.curateItems = (item, add = [], ...rest) =>
         curate(item, add, ...rest).finally(() =>
-            add.forEach((uri) => replacedBy(uri, [item])),
+            add.forEach((uri) => forget(uri, [item])),
         );
 }
 
