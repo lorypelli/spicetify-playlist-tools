@@ -1,0 +1,53 @@
+name: Build
+
+on:
+    push:
+        branches:
+            - main
+        paths:
+            - .github/workflows/build.yml
+            - package.json
+            - pnpm-lock.yaml
+            - src/**
+            - tsconfig.json
+            - tsdown.config.ts
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: build
+    cancel-in-progress: false
+
+jobs:
+    build:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v7
+              with:
+                  ref: main
+            - name: Setup PNPM
+              uses: pnpm/action-setup@v6
+            - name: Setup Node
+              uses: actions/setup-node@v7
+              with:
+                  cache: pnpm
+                  node-version: 24
+            - name: Installing packages
+              run: pnpm install --frozen-lockfile
+            - name: Check types
+              run: pnpm tsc
+            - name: Build
+              run: pnpm build
+            - name: Commit the built extension
+              run: |
+                  if git diff --quiet -- add-to-top.js; then
+                      echo "add-to-top.js is already up to date"
+                      exit 0
+                  fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git commit -m "build: update add-to-top.js" add-to-top.js
+                  git push

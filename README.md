@@ -36,7 +36,7 @@ spicetify apply
 
 ## Development
 
-The source is in `src/`, written in TypeScript and TSX. `add-to-top.js` is built from it: commit both.
+The source is in `src/`, written in TypeScript and TSX. `add-to-top.js` is built from it by GitHub Actions on every push to `main`: commit only the sources, then run `git pull` to get the built file.
 
 ```bash
 pnpm install
