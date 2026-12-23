@@ -1,5 +1,10 @@
 import type * as ReactTypes from 'react';
-import type { LibraryItem, PlaylistTrack, Position } from './index.js';
+import type {
+    LibraryItem,
+    Playlist,
+    PlaylistTrack,
+    Position,
+} from './index.js';
 
 type PlaylistEvents = {
     addListener(
@@ -60,6 +65,10 @@ declare global {
             RootlistAPI: {
                 getContents(): Promise<{ items: LibraryItem[] }>;
             };
+            LocalStorageAPI: {
+                getItem(key: string): Partial<Playlist> | null;
+                setItem(key: string, value: Playlist): void;
+            };
         };
 
         const GraphQL: {
@@ -75,7 +84,6 @@ declare global {
 
         const LocalStorage: {
             get(key: string): string | null;
-            remove(key: string): void;
             set(key: string, value: string): void;
         };
 

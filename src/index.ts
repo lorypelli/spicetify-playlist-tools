@@ -2,6 +2,7 @@ import { listenClicks } from './button/click.js';
 import { observeButtons } from './button/paint.js';
 import { watchDestination } from './button/watch.js';
 import { patchSpotify } from './playlist/patch.js';
+import { checkTarget } from './playlist/target.js';
 import { registerMenus } from './ui/menus.js';
 import { injectStyles } from './ui/styles.js';
 
@@ -11,6 +12,7 @@ function isReady() {
         Boolean(
             Spicetify.Platform?.PlaylistAPI &&
                 Spicetify.Platform?.RootlistAPI &&
+                Spicetify.Platform?.LocalStorageAPI &&
                 Spicetify.React &&
                 Spicetify.ContextMenu &&
                 Spicetify.Menu &&
@@ -30,7 +32,7 @@ function start() {
     listenClicks();
     injectStyles();
     observeButtons();
-    watchDestination();
+    checkTarget().finally(watchDestination);
     registerMenus();
 }
 
