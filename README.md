@@ -7,6 +7,7 @@ A [Spicetify](https://spicetify.app) extension that makes the **+** button save 
 ## Features
 
 - **Your playlist on the + button.** It works in track lists and in the player bar.
+- **Green tick.** Songs already in your playlist show a tick, and the tooltip names the playlist.
 - **Newest first.** Songs go to position 1. A song already in the playlist moves to the top instead of being duplicated.
 - **Add to top from the right-click menu**, for one or many songs, to any playlist you can edit.
 
@@ -18,8 +19,8 @@ Until you choose one, the **+** button behaves as usual.
 
 ## Good to know
 
-- The tooltip still says "Liked Songs", and the **+** does not turn into a tick after adding.
-- A button that already shows a tick keeps Spotify's own menu.
+- Clicking the extension's tick moves the song back to the top.
+- A song Spotify already ticks (for example, a liked one) keeps Spotify's own menu.
 - Sort the playlist by **Custom order** to see new songs first.
 
 ## Install
