@@ -1,6 +1,6 @@
 {
     "name": "Playlist Tools",
-    "description": "Choose where the + button saves, keep new songs on top and spot songs you already have in another version.",
+    "description": "Choose where the + button saves, keep new songs on top and spot songs you already have",
     "preview": "preview.jpg",
     "main": "dist/playlist-tools.js",
     "readme": "README.md",
