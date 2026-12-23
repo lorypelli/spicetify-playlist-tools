@@ -18,10 +18,9 @@ export function translate(key: string, fallback: string, ...args: unknown[]) {
     return text && text != key && !text.includes('{') ? text : fallback;
 }
 
-export function warnOtherVersion(playlist: string, count = 1) {
-    const subject = count == 1 ? 'Already' : `${count} songs are already`;
+export function warnOtherVersion(playlist: string) {
     Spicetify.showNotification(
-        `${subject} in “${playlist}” in another version. Add again to save anyway.`,
+        `Already in “${playlist}” in another version. Add again to save anyway.`,
         true,
     );
 }

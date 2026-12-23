@@ -8,7 +8,7 @@ A [Spicetify](https://spicetify.app) extension for your playlists: choose where 
 
 - **Your playlist on the + button.** It works in track lists and in the player bar.
 - **Green tick.** Songs already in your playlist show a tick, and the tooltip names the playlist.
-- **Other versions.** Spotify often has the same song under different releases, and only ticks the one you saved. A **grey tick** marks a song you already have in another version (same title, main artist and length). Press **+** twice to save it anyway.
+- **Other versions.** Spotify often has the same song under different releases, and only ticks the one you saved. A **grey tick** marks a song you already have in another version (same title, main artist and length). Press **+** twice to save it anyway; from the menus (Spotify's **Add to playlist** and **Add to top**) a window asks you to **Add anyway** or **Cancel**.
 - **Newest first.** Songs go to position 1, also when you add them from Spotify's own menus. A song already in the playlist is never duplicated by the **+** button.
 - **Add to top from the right-click menu**, for one or many songs, to any playlist you can edit.
 

@@ -1,6 +1,7 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
 import { getSettings } from '../settings/index.js';
+import { withoutVersions } from '../track/guard.js';
 import { isPlaylist, isTrack } from '../utils/index.js';
 import { addToPlaylist } from './add.js';
 import { activeTarget } from './target.js';
@@ -8,15 +9,33 @@ import { activeTarget } from './target.js';
 function patchAdd() {
     const api = Spicetify.Platform.PlaylistAPI;
     const originalAdd = api.add.bind(api);
-    api.add = (playlist, uris, location, ...rest) =>
-        originalAdd(
+    api.add = async (playlist, uris, location, ...rest) => {
+        const wanted = await withoutVersions(playlist, uris);
+        if (uris.length && !wanted.length) {
+            return;
+        }
+        return originalAdd(
             playlist,
-            uris,
+            wanted,
             getSettings().top && (!location || location.after == 'end')
                 ? { before: 'start' }
                 : location,
             ...rest,
         );
+    };
+}
+
+async function chosenTargets(item: string, add: string[]) {
+    if (!isTrack(item)) {
+        return add;
+    }
+    const chosen: string[] = [];
+    for (const uri of add) {
+        if (!isPlaylist(uri) || (await withoutVersions(uri, [item])).length) {
+            chosen.push(uri);
+        }
+    }
+    return chosen;
 }
 
 function patchCurate() {
@@ -26,9 +45,13 @@ function patchCurate() {
     }
     const originalCurate = curation.curateItems.bind(curation);
     curation.curateItems = async (item, add = [], remove = [], ...rest) => {
+        const chosen = await chosenTargets(item, add);
+        if (add.length && !chosen.length && !remove.length) {
+            return null;
+        }
         const playlists =
-            getSettings().top && isTrack(item) ? add.filter(isPlaylist) : [];
-        const others = add.filter((uri) => !playlists.includes(uri));
+            getSettings().top && isTrack(item) ? chosen.filter(isPlaylist) : [];
+        const others = chosen.filter((uri) => !playlists.includes(uri));
         const target = activeTarget();
         if (target && remove.includes(target.uri)) {
             saved.delete(item);

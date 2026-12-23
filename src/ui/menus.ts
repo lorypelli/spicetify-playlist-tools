@@ -1,6 +1,7 @@
 import { addToPlaylist } from '../playlist/add.js';
 import { getTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
+import { withoutVersions } from '../track/guard.js';
 import { isPlaylist, isTrack, logError } from '../utils/index.js';
 import { pickPlaylist } from './picker.js';
 import { openSettings, setTarget } from './settings.js';
@@ -31,12 +32,15 @@ export function registerMenus() {
     new Spicetify.ContextMenu.Item(
         'Add to top of playlist…',
         (uris) =>
-            pickPlaylist('Add to the top of', (playlist) =>
-                addToPlaylist(playlist, uris.filter(isTrack), {
-                    checkVersions: true,
-                    top: true,
-                }),
-            ),
+            pickPlaylist('Add to the top of', async (playlist) => {
+                const wanted = await withoutVersions(
+                    playlist.uri,
+                    uris.filter(isTrack),
+                );
+                if (wanted.length) {
+                    addToPlaylist(playlist, wanted, { top: true });
+                }
+            }),
         (uris) => getSettings().menu && uris.length > 0 && uris.every(isTrack),
     ).register();
 

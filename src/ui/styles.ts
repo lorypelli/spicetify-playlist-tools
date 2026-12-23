@@ -56,6 +56,13 @@ const pickerStyles = `
         flex: 0 0 16px; height: 16px; margin-inline-end: 4px; background-color: var(--spice-button, #1ed760);
         ${tickMask}
     }
+    .att-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .att-action {
+        border: 0; border-radius: 500px; padding: 8px 24px; background: transparent;
+        color: var(--spice-text, #fff); font-weight: 700; cursor: pointer;
+    }
+    .att-primary { background: var(--spice-button, #1ed760); color: #000; }
+    .att-action:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: 2px; }
     .att-row:disabled { opacity: 0.4; cursor: default; background: transparent; }
     .att-picker > .att-row { margin: 0 -8px; width: calc(100% + 16px); }
     .att-change { color: var(--spice-subtext, #b3b3b3); font-size: 0.875rem; font-weight: 700; }

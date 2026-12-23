@@ -29,7 +29,7 @@ const options: Option[] = [
     {
         feature: 'duplicates',
         name: 'Spot other versions of a song',
-        detail: 'Grey tick, and + asks twice before saving a copy.',
+        detail: 'Grey tick, and a warning before saving a copy.',
     },
     {
         feature: 'menu',

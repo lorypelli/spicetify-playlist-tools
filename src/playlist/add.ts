@@ -1,8 +1,9 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
 import { getSettings } from '../settings/index.js';
-import { cachedSong, loadSongs, songOfItem } from '../track/metadata.js';
-import { confirmedTwice, SongIndex } from '../track/versions.js';
+import { approve, otherVersions } from '../track/guard.js';
+import { cachedSong } from '../track/metadata.js';
+import { confirmedTwice } from '../track/versions.js';
 import type { Playlist, PlaylistTrack } from '../types/index.js';
 import { logError, warnOtherVersion } from '../utils/index.js';
 import { activeTarget } from './target.js';
@@ -14,21 +15,16 @@ type AddOptions = {
 
 let queue = Promise.resolve();
 
-async function allowed(
+async function allowedOnSecondTry(
     playlist: Playlist,
     items: PlaylistTrack[],
     uris: string[],
 ) {
-    await loadSongs(uris);
-    const index = new SongIndex();
-    items.forEach((item) => index.add(item.uri, songOfItem(item)));
-    const versions = uris.filter((uri) =>
-        index.hasOtherVersion(uri, cachedSong(uri)),
-    );
+    const versions = await otherVersions(items, uris);
     if (!versions.length || confirmedTwice(`${playlist.uri} ${versions}`)) {
         return uris;
     }
-    warnOtherVersion(playlist.name, versions.length);
+    warnOtherVersion(playlist.name);
     return uris.filter((uri) => !versions.includes(uri));
 }
 
@@ -43,7 +39,7 @@ export function addToPlaylist(
             const { items } = await api.getContents(playlist.uri);
             let wanted =
                 checkVersions && getSettings().duplicates
-                    ? await allowed(playlist, items, uris)
+                    ? await allowedOnSecondTry(playlist, items, uris)
                     : uris;
 
             const previous = items.filter((item) => wanted.includes(item.uri));
@@ -56,11 +52,15 @@ export function addToPlaylist(
                 return;
             }
 
-            await api.add(
-                playlist.uri,
-                wanted,
-                top ? { before: 'start' } : { after: 'end' },
-            );
+            // Already checked here, so the patched add must not ask again.
+            const release = approve(playlist.uri, wanted);
+            await api
+                .add(
+                    playlist.uri,
+                    wanted,
+                    top ? { before: 'start' } : { after: 'end' },
+                )
+                .finally(release);
             if (top && previous.length) {
                 await api.remove(
                     playlist.uri,
