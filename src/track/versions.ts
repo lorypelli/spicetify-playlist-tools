@@ -45,12 +45,9 @@ export class SongIndex {
             return [];
         }
         const versions = this.versions.get(keyOf(song)) ?? [];
-        return [...versions]
-            .filter(
-                ([, duration]) =>
-                    Math.abs(duration - song.duration) <= TOLERANCE,
-            )
-            .map(([version]) => version);
+        return [...versions].flatMap(([version, duration]) =>
+            Math.abs(duration - song.duration) <= TOLERANCE ? [version] : [],
+        );
     }
 
     hasOtherVersion(uri: string, song: Song | null | undefined) {

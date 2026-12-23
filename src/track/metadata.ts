@@ -49,8 +49,8 @@ async function fetchSongs(uris: string[]) {
 export function loadSongs(uris: string[]) {
     const unknown = uris.filter((uri) => !cache.has(uri) && !pending.has(uri));
     const batches = Array.from(
-        { length: Math.ceil(unknown.length / BATCH) },
-        (_, index) => unknown.slice(index * BATCH, (index + 1) * BATCH),
+        Array(Math.ceil(unknown.length / BATCH)).keys(),
+        (index) => unknown.slice(index * BATCH, (index + 1) * BATCH),
     );
     batches.forEach((batch) => {
         const request = fetchSongs(batch).finally(() =>
