@@ -255,6 +255,41 @@
       background-color: var(--spice-button, #1ed760);
       mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
       -webkit-mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
+    }
+    .att-picker { display: flex; flex-direction: column; gap: 12px; }
+    .att-hint { margin: 0; color: var(--spice-subtext, #b3b3b3); font-size: 0.875rem; }
+    .att-hint:empty { display: none; }
+    .att-search {
+      box-sizing: border-box; width: 100%; height: 40px; flex: 0 0 auto; padding: 0 12px;
+      border: 1px solid transparent; border-radius: 4px; color: var(--spice-text, #fff);
+      background: rgba(var(--spice-rgb-selected-row, 255, 255, 255), 0.1);
+    }
+    .att-search:focus { border-color: var(--spice-subtext, #b3b3b3); outline: none; }
+    .att-list { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; margin: 0 -8px; }
+    .att-row {
+      display: flex; flex: 0 0 auto; align-items: center; gap: 12px; width: 100%; padding: 8px;
+      border: 0; border-radius: 6px; background: transparent; color: var(--spice-text, #fff);
+      text-align: left; cursor: pointer; transition: background-color 0.15s;
+    }
+    .att-row[hidden] { display: none; }
+    .att-row:hover, .att-row:focus-visible { background: rgba(var(--spice-rgb-selected-row, 255, 255, 255), 0.1); }
+    .att-row:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: -2px; }
+    .att-row[aria-current] .att-name { color: var(--spice-button, #1ed760); }
+    .att-cover {
+      position: relative; display: flex; flex: 0 0 48px; align-items: center; justify-content: center;
+      height: 48px; border-radius: 4px; overflow: hidden;
+      background: var(--spice-card, #282828); color: var(--spice-subtext, #b3b3b3);
+    }
+    .att-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .att-liked { background: linear-gradient(135deg, #450af5, #c4efd9); color: #fff; }
+    .att-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+    .att-name, .att-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .att-name { font-size: 1rem; }
+    .att-detail { color: var(--spice-subtext, #b3b3b3); font-size: 0.8125rem; }
+    .att-check {
+      flex: 0 0 16px; height: 16px; margin-inline-end: 4px; background-color: var(--spice-button, #1ed760);
+      mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
+      -webkit-mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
     }`;
   document.head.append(style);
 
@@ -283,47 +318,116 @@
     return found;
   }
 
-  async function pickPlaylist(title, onPick, extra) {
-    const list = document.createElement("div");
-    list.style.cssText = "display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow-y:auto";
+  // Turns Spotify's internal image addresses into ones an <img> can always load.
+  function coverUrl(playlist) {
+    const url = playlist.images?.[0]?.url || "";
+    if (url.startsWith("spotify:image:")) return `https://i.scdn.co/image/${url.slice(14)}`;
+    if (url.startsWith("spotify:mosaic:")) return `https://mosaic.scdn.co/300/${url.slice(15).replaceAll(":", "")}`;
+    return url;
+  }
 
-    const addRow = (label, onSelect) => {
-      const row = document.createElement("button");
-      row.type = "button";
-      row.textContent = label;
-      row.style.cssText =
-        "background:transparent;border:0;border-radius:4px;color:var(--spice-text);cursor:pointer;padding:10px 12px;text-align:left";
-      row.onmouseenter = () => (row.style.background = "var(--spice-card)");
-      row.onmouseleave = () => (row.style.background = "transparent");
-      row.onclick = () => {
-        PopupModal.hide();
-        onSelect();
-      };
-      list.append(row);
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  const icon = (path) => `<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">${path}</svg>`;
+  const noteIcon = icon('<path d="M9 4v11.3A3.5 3.5 0 1 0 11 18.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V4z"/>');
+  const heartIcon = icon('<path d="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z"/>');
+
+  function cover(url) {
+    const box = element("span", "att-cover");
+    box.innerHTML = noteIcon;
+    if (url) {
+      const image = element("img", "");
+      image.alt = "";
+      image.loading = "lazy";
+      image.onerror = () => image.remove();
+      image.src = url;
+      box.append(image);
+    }
+    return box;
+  }
+
+  function playlistRow({ name, detail, art, current, onSelect }) {
+    const row = element("button", "att-row");
+    row.type = "button";
+    if (current) row.setAttribute("aria-current", "true");
+    const text = element("span", "att-text");
+    text.append(element("span", "att-name", name), element("span", "att-detail", detail));
+    row.append(art, text);
+    if (current) row.append(element("span", "att-check"));
+    row.onclick = () => {
+      PopupModal.hide();
+      onSelect();
     };
+    return row;
+  }
 
-    try {
-      const playlists = await editablePlaylists();
-      if (extra) addRow(extra.label, extra.onSelect);
-      playlists.forEach((playlist) => addRow(playlist.name, () => onPick(playlist)));
-      if (!playlists.length) list.append("You have no playlist you can add songs to.");
-    } catch (error) {
-      console.error("[add-to-top]", error);
-      list.append("Could not load your playlists.");
+  // With onLiked, the list also offers Liked Songs and marks the current choice.
+  async function pickPlaylist(title, onPick, { selected, onLiked, hint } = {}) {
+    const picker = element("div", "att-picker");
+    const list = element("div", "att-list");
+    const message = element("p", "att-hint");
+    if (hint) picker.append(element("p", "att-hint", hint));
+
+    if (onLiked) {
+      const art = element("span", "att-cover att-liked");
+      art.innerHTML = heartIcon;
+      list.append(playlistRow({ name: "Liked Songs", detail: "Spotify’s default", art, current: !selected, onSelect: onLiked }));
     }
 
-    PopupModal.display({ title, content: list });
+    let playlists = [];
+    try {
+      playlists = await editablePlaylists();
+      for (const playlist of playlists) {
+        const count = playlist.totalLength;
+        list.append(
+          playlistRow({
+            name: playlist.name,
+            detail: Number.isFinite(count) ? `${count} ${count === 1 ? "song" : "songs"}` : "Playlist",
+            art: cover(coverUrl(playlist)),
+            current: playlist.uri === selected,
+            onSelect: () => onPick(playlist),
+          }),
+        );
+      }
+      if (!playlists.length) message.textContent = "You have no playlist you can add songs to.";
+    } catch (error) {
+      console.error("[add-to-top]", error);
+      message.textContent = "Could not load your playlists.";
+    }
+
+    const search = element("input", "att-search");
+    search.type = "search";
+    search.placeholder = "Find a playlist";
+    search.setAttribute("aria-label", search.placeholder);
+    const rows = [...list.children];
+    search.oninput = () => {
+      const query = search.value.trim().toLocaleLowerCase();
+      for (const row of rows) row.hidden = !row.querySelector(".att-name").textContent.toLocaleLowerCase().includes(query);
+      if (playlists.length) message.textContent = rows.every((row) => row.hidden) ? "No playlists found." : "";
+    };
+    search.onkeydown = (event) => {
+      if (event.key === "Enter" && search.value.trim()) rows.find((row) => !row.hidden)?.click();
+    };
+    picker.append(search);
+
+    picker.append(list, message);
+    PopupModal.display({ title, content: picker });
+    search.focus();
   }
 
   // ---- Menus -------------------------------------------------------------
 
   new Menu.Item("Add to Top: choose + playlist", false, () => {
-    const target = getTarget();
-    pickPlaylist(
-      "Playlist for the + button",
-      setTarget,
-      target && { label: "✕ Use Liked Songs again", onSelect: () => setTarget(null) },
-    );
+    pickPlaylist("Playlist for the + button", setTarget, {
+      selected: getTarget()?.uri,
+      onLiked: () => setTarget(null),
+      hint: "Songs you add with + go to the top of the one you pick.",
+    });
   }).register();
 
   new ContextMenu.Item(
