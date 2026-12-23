@@ -5,25 +5,8 @@ import { patchSpotify } from './playlist/patch.js';
 import { registerMenus } from './ui/menus.js';
 import { injectStyles } from './ui/styles.js';
 
-function isReady() {
-    return (
-        typeof Spicetify != 'undefined' &&
-        Boolean(
-            Spicetify.Platform?.PlaylistAPI &&
-                Spicetify.Platform?.RootlistAPI &&
-                Spicetify.Platform?.LocalStorageAPI &&
-                Spicetify.React &&
-                Spicetify.ContextMenu &&
-                Spicetify.Menu &&
-                Spicetify.PopupModal &&
-                Spicetify.LocalStorage &&
-                Spicetify.showNotification,
-        )
-    );
-}
-
 function start() {
-    if (!isReady()) {
+    if (!Spicetify.Platform.RootlistAPI) {
         setTimeout(start, 100);
         return;
     }
@@ -35,4 +18,4 @@ function start() {
     registerMenus();
 }
 
-start();
+Spicetify.Events.webpackLoaded.on(start);

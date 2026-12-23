@@ -12,3 +12,7 @@ export function isPlaylist(uri: unknown): uri is string {
 export function showWarning(message: string) {
     Spicetify.Snackbar.enqueueSnackbar(message, { variant: 'warning' });
 }
+
+export function showError(message: string) {
+    Spicetify.Snackbar.enqueueSnackbar(message, { variant: 'error' });
+}

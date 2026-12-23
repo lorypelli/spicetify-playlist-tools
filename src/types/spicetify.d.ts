@@ -76,6 +76,10 @@ declare global {
             };
         };
 
+        const Events: {
+            webpackLoaded: { on(callback: () => void): void };
+        };
+
         const GraphQL: {
             Definitions: Record<string, unknown>;
             Request(
@@ -148,10 +152,8 @@ declare global {
         const Snackbar: {
             enqueueSnackbar(
                 message: string,
-                options: { variant: 'warning' },
+                options: { variant: 'warning' | 'error' },
             ): void;
         };
-
-        function showNotification(message: string, isError?: boolean): void;
     }
 }

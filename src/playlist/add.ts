@@ -4,6 +4,7 @@ import { t } from '../i18n/index.js';
 import { approve, withoutVersions } from '../track/guard.js';
 import { cachedSong } from '../track/metadata.js';
 import type { Playlist } from '../types/index.js';
+import { showError } from '../utils/index.js';
 import { activeTarget } from './target.js';
 
 type AddOptions = {
@@ -56,7 +57,7 @@ export function addToPlaylist(
                 schedulePaint();
             }
         } catch {
-            Spicetify.showNotification(t().couldNotAdd(playlist.name), true);
+            showError(t().couldNotAdd(playlist.name));
         }
     });
     return queue;

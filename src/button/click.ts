@@ -4,6 +4,7 @@ import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong } from '../track/metadata.js';
 import { askToAdd } from '../ui/confirm.js';
+import { showError } from '../utils/index.js';
 import { openPlaylistPopup, songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
@@ -15,7 +16,7 @@ function take(event: Event) {
 async function likeAnyway(uri: string) {
     if (await askToAdd(t().alreadyIn(1, likedSongs()), addAnyway())) {
         await Spicetify.Platform.LibraryAPI?.add({ uris: [uri] }).catch(() =>
-            Spicetify.showNotification(t().couldNotAdd(likedSongs()), true),
+            showError(t().couldNotAdd(likedSongs())),
         );
     }
 }
