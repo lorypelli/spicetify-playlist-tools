@@ -1,5 +1,6 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
+import { t } from '../i18n/index.js';
 import { getSettings } from '../settings/index.js';
 import {
     approve,
@@ -89,7 +90,7 @@ export function addToPlaylist(
                     )
                     .catch(() =>
                         Spicetify.showNotification(
-                            'Could not remove the previous copy',
+                            t().couldNotRemoveCopy,
                             true,
                         ),
                     );
@@ -100,10 +101,7 @@ export function addToPlaylist(
                 schedulePaint();
             }
         } catch {
-            Spicetify.showNotification(
-                `Could not add to “${playlist.name}”`,
-                true,
-            );
+            Spicetify.showNotification(t().couldNotAdd(playlist.name), true);
         }
     });
     return queue;

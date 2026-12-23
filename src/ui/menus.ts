@@ -1,3 +1,4 @@
+import { t, translate } from '../i18n/index.js';
 import { getTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { isPlaylist } from '../utils/index.js';
@@ -10,15 +11,18 @@ async function toggleTarget([uri]: string[]) {
     try {
         const metadata = await Spicetify.Platform.PlaylistAPI.getMetadata(uri);
         if (!(metadata.canAdd ?? metadata.isOwnedBySelf)) {
-            Spicetify.showNotification(
-                'You cannot add songs to this playlist',
-                true,
-            );
+            Spicetify.showNotification(t().cannotAdd, true);
             return;
         }
         setTarget({ uri, name: metadata.name });
     } catch {
-        Spicetify.showNotification('Could not read this playlist', true);
+        Spicetify.showNotification(
+            translate(
+                'error.not_found.title.playlist',
+                'Could not read this playlist',
+            ),
+            true,
+        );
     }
 }
 
@@ -26,7 +30,7 @@ export function registerMenus() {
     new Spicetify.Menu.Item('Playlist Tools', false, openSettings).register();
 
     const targetItem = new Spicetify.ContextMenu.Item(
-        'Use for the + button',
+        t().use,
         toggleTarget,
         (uris) => {
             if (
@@ -37,9 +41,7 @@ export function registerMenus() {
                 return false;
             }
             targetItem.name =
-                getTarget()?.uri == uris[0]
-                    ? 'Stop using for the + button'
-                    : 'Use for the + button';
+                getTarget()?.uri == uris[0] ? t().stopUsing : t().use;
             return true;
         },
     );

@@ -1,8 +1,8 @@
+import { likedSongs, t, translate } from '../i18n/index.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong, loadSongs } from '../track/metadata.js';
 import type { Playlist, Settings } from '../types/index.js';
-import { translate } from '../utils/index.js';
 import { songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
@@ -58,12 +58,12 @@ function paint() {
 }
 
 function tooltipFor(state: string | undefined) {
-    const name = activeTarget()?.name ?? 'Liked Songs';
+    const name = activeTarget()?.name ?? likedSongs();
     if (state == 'added') {
         return translate('contextmenu.add-to-playlist', 'Add to playlist');
     }
     if (state == 'duplicate') {
-        return `Already in ${name} in another version`;
+        return t().duplicate(name);
     }
     return translate(
         'web-player.assisted-curation.add-button.add-to-named',

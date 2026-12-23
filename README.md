@@ -26,7 +26,7 @@ A [Spicetify](https://spicetify.app) extension for your playlists: choose where 
 
 ### No accidental copies
 
-<img src="docs/duplicate.png" width="520" alt="A window saying the song is already in the playlist in another version, with Cancel and Add anyway">
+<img src="docs/duplicate.png" width="520" alt="A window saying the song is already in the playlist with another version, with Cancel and Add anyway">
 
 Adding another version of a song you have asks first:
 

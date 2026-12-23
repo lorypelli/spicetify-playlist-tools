@@ -1,3 +1,4 @@
+import { t, translate } from '../i18n/index.js';
 import { editablePlaylists } from '../playlist/library.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
 import { Cover } from './cover.js';
@@ -17,9 +18,13 @@ type RowProps = {
 
 function describe({ totalLength }: LibraryPlaylist) {
     if (!Number.isFinite(totalLength)) {
-        return 'Playlist';
+        return translate('playlist', 'Playlist');
     }
-    return `${totalLength} ${totalLength == 1 ? 'song' : 'songs'}`;
+    return translate(
+        'tracklist-header.songs-counter',
+        `${totalLength} ${totalLength == 1 ? 'song' : 'songs'}`,
+        totalLength,
+    );
 }
 
 function PlaylistRow({ current, onSelect, playlist }: RowProps) {
@@ -58,26 +63,30 @@ function Picker({ failed, onPick, playlists, selected }: PickerProps) {
         onPick(playlist);
     };
 
+    const find = translate('contextmenu.find-playlist', 'Find a playlist');
+
     let message = '';
     if (failed) {
-        message = 'Could not load your playlists.';
+        message = t().couldNotLoad;
     } else if (!playlists.length) {
-        message = 'You have no playlist you can add songs to.';
+        message = t().noEditablePlaylist;
     } else if (!visible.length) {
-        message = 'No playlists found.';
+        message = translate(
+            'search.empty-results-title',
+            'No playlists found.',
+            query.trim(),
+        );
     }
 
     return (
         <div className="att-picker">
-            <p className="att-hint">
-                Songs you save with + go to the one you pick.
-            </p>
+            <p className="att-hint">{t().pickHint}</p>
             <input
                 ref={search}
                 type="search"
                 className="att-search"
-                placeholder="Find a playlist"
-                aria-label="Find a playlist"
+                placeholder={find}
+                aria-label={find}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={(event) => {
@@ -113,7 +122,7 @@ export async function pickPlaylist(
         failed = true;
     }
     Spicetify.PopupModal.display({
-        title: 'Playlist for the + button',
+        title: t().targetTitle,
         content: (
             <Picker
                 failed={failed}

@@ -88,7 +88,10 @@ declare global {
         };
 
         const Locale:
-            | { get?(key: string, ...args: unknown[]): string }
+            | {
+                  get?(key: string, ...args: unknown[]): string;
+                  getLocale?(): string;
+              }
             | undefined;
 
         const ContextMenu: {

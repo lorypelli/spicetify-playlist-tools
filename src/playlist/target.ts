@@ -1,3 +1,4 @@
+import { t } from '../i18n/index.js';
 import { getSettings } from '../settings/index.js';
 import type { Playlist } from '../types/index.js';
 import { isPlaylist } from '../utils/index.js';
@@ -55,9 +56,6 @@ export async function checkTarget() {
         saveTarget(target);
     } else if (!usable && chosen) {
         saveTarget(null);
-        Spicetify.showNotification(
-            `“${target.name}” is no longer available: + now saves to Liked Songs`,
-            true,
-        );
+        Spicetify.showNotification(t().targetGone(target.name), true);
     }
 }

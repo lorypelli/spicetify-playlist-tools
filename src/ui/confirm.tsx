@@ -1,4 +1,5 @@
 import type { ReactElement } from 'react';
+import { addAnyway, t, translate } from '../i18n/index.js';
 import type { OldVersion } from '../types/index.js';
 import { Cover } from './cover.js';
 
@@ -32,7 +33,10 @@ function Actions({ action, onChoose }: ActionsProps) {
             <Spicetify.ReactComponent.ButtonTertiary
                 onClick={() => choose(false)}
             >
-                Cancel
+                {translate(
+                    'playlist.edit-details.private-confirmation.cancel',
+                    'Cancel',
+                )}
             </Spicetify.ReactComponent.ButtonTertiary>
             <Spicetify.ReactComponent.ButtonPrimary
                 onClick={() => choose(true)}
@@ -74,7 +78,12 @@ function Chooser({ answer, text, versions }: ChooserProps) {
                     buttonSize="sm"
                     onClick={() => setPicked(full ? [] : all)}
                 >
-                    {full ? 'Deselect all' : 'Select all'}
+                    {full
+                        ? t().deselectAll
+                        : translate(
+                              'keyboard.shortcuts.description.selectAll',
+                              'Select all',
+                          )}
                 </Spicetify.ReactComponent.ButtonTertiary>
             </div>
             <div className="att-list">
@@ -99,7 +108,7 @@ function Chooser({ answer, text, versions }: ChooserProps) {
                 ))}
             </div>
             <Actions
-                action={picked.length ? 'Replace' : 'Add anyway'}
+                action={picked.length ? t().replace : addAnyway()}
                 onChoose={(add) =>
                     answer(
                         add
@@ -121,7 +130,10 @@ function ask<T>(
         dismiss = () => resolve(cancelled);
         setTimeout(() =>
             Spicetify.PopupModal.display({
-                title: 'Already added',
+                title: translate(
+                    'duplicate.tracks.alreadyAdded',
+                    'Already added',
+                ),
                 content: render(resolve),
             }),
         );
@@ -138,7 +150,7 @@ export function askWhich(playlist: string, versions: OldVersion[]) {
     return ask<OldVersion[] | null>(null, (answer) => (
         <Chooser
             answer={answer}
-            text={`“${playlist}” already has other versions. Pick the ones to remove.`}
+            text={t().pickVersions(playlist)}
             versions={versions}
         />
     ));

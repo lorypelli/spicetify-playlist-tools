@@ -1,5 +1,6 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
+import { t, translate } from '../i18n/index.js';
 import { getSettings } from '../settings/index.js';
 import {
     approve,
@@ -50,10 +51,7 @@ function patchAdd() {
                     old.map(({ uid, uri }) => ({ uid, uri })),
                 )
                 .catch(() =>
-                    Spicetify.showNotification(
-                        'Could not remove the old version',
-                        true,
-                    ),
+                    Spicetify.showNotification(t().couldNotRemoveVersion, true),
                 );
         }
         return result;
@@ -110,7 +108,12 @@ function patchCurate() {
             await previous;
             const { name } = await Spicetify.Platform.PlaylistAPI.getMetadata(
                 uri,
-            ).catch(() => ({ name: 'your playlist' }));
+            ).catch(() => ({
+                name: translate(
+                    'web-player.onboarding-checklist.task.spotify.create-playlist.example_playlist_name_1',
+                    'Your playlist',
+                ),
+            }));
             await addToPlaylist({ uri, name }, [item], { top });
         }, Promise.resolve());
         return result;

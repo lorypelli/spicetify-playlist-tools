@@ -1,3 +1,4 @@
+import { likedSongs, t } from '../i18n/index.js';
 import { addToPlaylist } from '../playlist/add.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
@@ -30,7 +31,7 @@ function onClick(event: MouseEvent) {
             !confirmedTwice(`liked ${uri}`)
         ) {
             take(event);
-            warnOtherVersion('Liked Songs');
+            warnOtherVersion(likedSongs());
         }
         return;
     }
@@ -42,7 +43,7 @@ function onClick(event: MouseEvent) {
             top: settings.top,
         });
     } else if (!openPlaylistPopup(button, event)) {
-        Spicetify.showNotification('Could not open the playlist menu', true);
+        Spicetify.showNotification(t().couldNotOpenMenu, true);
     }
 }
 
