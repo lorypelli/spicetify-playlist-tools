@@ -1,5 +1,3 @@
-import { t } from '../i18n/index.js';
-
 export function isTrack(uri: unknown): uri is string {
     return typeof uri == 'string' && uri.startsWith('spotify:track:');
 }
@@ -11,6 +9,6 @@ export function isPlaylist(uri: unknown): uri is string {
     );
 }
 
-export function warnOtherVersion(playlist: string, replace = false) {
-    Spicetify.showNotification(t().warnOtherVersion(playlist, replace), true);
+export function showWarning(message: string) {
+    Spicetify.Snackbar.enqueueSnackbar(message, { variant: 'warning' });
 }

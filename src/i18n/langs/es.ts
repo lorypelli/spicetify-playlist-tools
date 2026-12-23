@@ -6,16 +6,12 @@ export const es: Strings = {
         count == 1
             ? `Esta canción ya está en “${name}” en otra versión.`
             : `${count} de estas canciones ya están en “${name}” en otra versión.`,
-    cannotAdd: 'No puedes añadir canciones a esta playlist',
     couldNotAdd: (name) => `No se ha podido añadir a “${name}”`,
     couldNotLoad: 'No se han podido cargar tus playlists.',
-    couldNotOpenMenu: 'No se ha podido abrir el menú de playlists',
-    couldNotRemoveCopy: 'No se ha podido eliminar la copia anterior',
     couldNotRemoveVersion: 'No se ha podido eliminar la versión antigua',
     deselectAll: 'Deseleccionar todo',
     duplicate: (name) => `Ya está en ${name} en otra versión`,
     noEditablePlaylist: 'No tienes ninguna playlist a la que añadir canciones.',
-    notAdded: (name) => `Otra versión no añadida a “${name}”`,
     options: {
         button: {
             name: 'El botón + guarda en tu playlist',
@@ -49,6 +45,4 @@ export const es: Strings = {
         `“${name}” ya no está disponible: ahora + guarda en “${likedSongs()}”`,
     targetTitle: 'Playlist para el botón +',
     use: 'Usar para el botón +',
-    warnOtherVersion: (name, replace) =>
-        `Ya está en “${name}” en otra versión. Vuelve a añadirla para ${replace ? 'sustituirla' : 'guardarla igualmente'}.`,
 };

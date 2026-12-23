@@ -1,16 +1,23 @@
-import { likedSongs, t } from '../i18n/index.js';
+import { addAnyway, likedSongs, t } from '../i18n/index.js';
 import { addToPlaylist } from '../playlist/add.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong } from '../track/metadata.js';
-import { confirmedTwice } from '../track/versions.js';
-import { warnOtherVersion } from '../utils/index.js';
+import { askToAdd } from '../ui/confirm.js';
 import { openPlaylistPopup, songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
 function take(event: Event) {
     event.preventDefault();
     event.stopImmediatePropagation();
+}
+
+async function likeAnyway(uri: string) {
+    if (await askToAdd(t().alreadyIn(1, likedSongs()), addAnyway())) {
+        await Spicetify.Platform.LibraryAPI?.add({ uris: [uri] }).catch(() =>
+            Spicetify.showNotification(t().couldNotAdd(likedSongs()), true),
+        );
+    }
 }
 
 function onClick(event: MouseEvent) {
@@ -27,23 +34,22 @@ function onClick(event: MouseEvent) {
     if (!target) {
         if (
             settings.duplicates &&
-            saved.hasOtherVersion(uri, cachedSong(uri)) &&
-            !confirmedTwice(`liked ${uri}`)
+            saved.hasOtherVersion(uri, cachedSong(uri))
         ) {
             take(event);
-            warnOtherVersion(likedSongs());
+            likeAnyway(uri);
         }
         return;
     }
 
     take(event);
     if (!saved.has(uri)) {
-        addToPlaylist(target, [uri], {
+        addToPlaylist(target, uri, {
             checkVersions: true,
             top: settings.top,
         });
-    } else if (!openPlaylistPopup(button, event)) {
-        Spicetify.showNotification(t().couldNotOpenMenu, true);
+    } else {
+        openPlaylistPopup(button, event);
     }
 }
 

@@ -114,7 +114,6 @@ export async function withoutVersions(playlist: string, uris: string[]) {
             markForReplace(playlist, remove);
             return uris;
         }
-        Spicetify.showNotification(t().notAdded(name));
         return uris.filter((uri) => !versions.includes(uri));
     } catch {
         return uris;

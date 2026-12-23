@@ -6,16 +6,12 @@ export const zh: Strings = {
         count == 1
             ? `这首歌的另一个版本已在“${name}”中。`
             : `其中 ${count} 首歌的另一个版本已在“${name}”中。`,
-    cannotAdd: '你无法向此歌单添加歌曲',
     couldNotAdd: (name) => `无法添加到“${name}”`,
     couldNotLoad: '无法加载你的歌单。',
-    couldNotOpenMenu: '无法打开歌单菜单',
-    couldNotRemoveCopy: '无法移除之前的副本',
     couldNotRemoveVersion: '无法移除旧版本',
     deselectAll: '取消全选',
     duplicate: (name) => `另一个版本已在 ${name} 中`,
     noEditablePlaylist: '你没有可以添加歌曲的歌单。',
-    notAdded: (name) => `另一个版本未添加到“${name}”`,
     options: {
         button: {
             name: '+ 按钮保存到你的歌单',
@@ -47,6 +43,4 @@ export const zh: Strings = {
     targetGone: (name) => `“${name}”已不可用：+ 现在保存到“${likedSongs()}”`,
     targetTitle: '+ 按钮使用的歌单',
     use: '用于 + 按钮',
-    warnOtherVersion: (name, replace) =>
-        `另一个版本已在“${name}”中。再次添加即可${replace ? '替换' : '仍然保存'}。`,
 };

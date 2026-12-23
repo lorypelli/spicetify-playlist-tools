@@ -6,17 +6,13 @@ export const fr: Strings = {
         count == 1
             ? `Ce titre est déjà dans “${name}” dans une autre version.`
             : `${count} de ces titres sont déjà dans “${name}” dans une autre version.`,
-    cannotAdd: 'Vous ne pouvez pas ajouter de titres à cette playlist',
     couldNotAdd: (name) => `Impossible d’ajouter à “${name}”`,
     couldNotLoad: 'Impossible de charger vos playlists.',
-    couldNotOpenMenu: 'Impossible d’ouvrir le menu des playlists',
-    couldNotRemoveCopy: 'Impossible de retirer la copie précédente',
     couldNotRemoveVersion: 'Impossible de retirer l’ancienne version',
     deselectAll: 'Tout désélectionner',
     duplicate: (name) => `Déjà dans ${name} dans une autre version`,
     noEditablePlaylist:
         'Vous n’avez aucune playlist à laquelle ajouter des titres.',
-    notAdded: (name) => `Autre version non ajoutée à “${name}”`,
     options: {
         button: {
             name: 'Le bouton + enregistre dans votre playlist',
@@ -51,6 +47,4 @@ export const fr: Strings = {
         `“${name}” n’est plus disponible : + enregistre maintenant dans “${likedSongs()}”`,
     targetTitle: 'Playlist pour le bouton +',
     use: 'Utiliser pour le bouton +',
-    warnOtherVersion: (name, replace) =>
-        `Déjà dans “${name}” dans une autre version. Ajoutez à nouveau pour ${replace ? 'la remplacer' : 'enregistrer quand même'}.`,
 };

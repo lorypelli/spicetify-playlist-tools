@@ -1,7 +1,7 @@
 import { t } from '../i18n/index.js';
 import { getSettings } from '../settings/index.js';
 import type { Playlist } from '../types/index.js';
-import { isPlaylist } from '../utils/index.js';
+import { isPlaylist, showWarning } from '../utils/index.js';
 import { editablePlaylists } from './library.js';
 
 const STORAGE_KEY = 'addToTop:target';
@@ -56,6 +56,6 @@ export async function checkTarget() {
         saveTarget(target);
     } else if (!usable && chosen) {
         saveTarget(null);
-        Spicetify.showNotification(t().targetGone(target.name), true);
+        showWarning(t().targetGone(target.name));
     }
 }

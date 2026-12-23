@@ -48,7 +48,7 @@ export function openPlaylistPopup(button: Element, event: MouseEvent) {
         .slice(from)
         .some((props) => typeof props?.onChangesSaved == 'function');
     if (!open || !savable) {
-        return false;
+        return;
     }
 
     open({
@@ -61,5 +61,4 @@ export function openPlaylistPopup(button: Element, event: MouseEvent) {
         clientY: event.clientY,
         nativeEvent: event,
     });
-    return true;
 }

@@ -6,16 +6,12 @@ export const it: Strings = {
         count == 1
             ? `Di questo brano c’è già un’altra versione in “${name}”.`
             : `Di ${count} di questi brani c’è già un’altra versione in “${name}”.`,
-    cannotAdd: 'Non puoi aggiungere brani a questa playlist',
     couldNotAdd: (name) => `Impossibile aggiungere a “${name}”`,
     couldNotLoad: 'Impossibile caricare le tue playlist.',
-    couldNotOpenMenu: 'Impossibile aprire il menu delle playlist',
-    couldNotRemoveCopy: 'Impossibile rimuovere la copia precedente',
     couldNotRemoveVersion: 'Impossibile rimuovere la vecchia versione',
     deselectAll: 'Deseleziona tutto',
     duplicate: (name) => `C’è già un’altra versione in ${name}`,
     noEditablePlaylist: 'Non hai playlist a cui aggiungere brani.',
-    notAdded: (name) => `Altra versione non aggiunta a “${name}”`,
     options: {
         button: {
             name: 'Il pulsante + salva nella tua playlist',
@@ -49,6 +45,4 @@ export const it: Strings = {
         `“${name}” non è più disponibile: ora + salva nei ${likedSongs()}`,
     targetTitle: 'Playlist per il pulsante +',
     use: 'Usa per il pulsante +',
-    warnOtherVersion: (name, replace) =>
-        `In “${name}” c’è già un’altra versione. Aggiungi di nuovo per ${replace ? 'sostituirla' : 'salvare comunque'}.`,
 };

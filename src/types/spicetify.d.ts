@@ -46,6 +46,11 @@ declare global {
                 ): Promise<unknown>;
                 getContents(uri: string): Promise<{ items: PlaylistTrack[] }>;
                 getEvents?(): PlaylistEvents | undefined;
+                move(
+                    playlist: string,
+                    tracks: Pick<PlaylistTrack, 'uid' | 'uri'>[],
+                    location: Position,
+                ): Promise<unknown>;
                 getMetadata(uri: string): Promise<{
                     canAdd?: boolean;
                     isOwnedBySelf?: boolean;
@@ -53,10 +58,11 @@ declare global {
                 }>;
                 remove(
                     playlist: string,
-                    tracks: PlaylistTrack[],
+                    tracks: Pick<PlaylistTrack, 'uid' | 'uri'>[],
                 ): Promise<unknown>;
             };
             LibraryAPI?: {
+                add(options: { uris: string[] }): Promise<unknown>;
                 getEvents?(): PlaylistEvents | undefined;
                 getTracks?(options: {
                     limit: number;
@@ -64,6 +70,9 @@ declare global {
             };
             RootlistAPI: {
                 getContents(): Promise<{ items: LibraryItem[] }>;
+                getEvents(): {
+                    addListener(name: 'update', callback: () => void): void;
+                };
             };
             LocalStorageAPI: {
                 getItem(key: string): Partial<Playlist> | null;
@@ -107,6 +116,7 @@ declare global {
                 name: string,
                 isEnabled: boolean,
                 onClick: () => void,
+                icon?: string,
             ) => { register(): void };
         };
 
@@ -133,6 +143,13 @@ declare global {
                 title: string;
             }): void;
             hide(): void;
+        };
+
+        const Snackbar: {
+            enqueueSnackbar(
+                message: string,
+                options: { variant: 'warning' },
+            ): void;
         };
 
         function showNotification(message: string, isError?: boolean): void;

@@ -4,16 +4,12 @@ import { likedSongs } from '../spotify.js';
 export const en: Strings = {
     alreadyIn: (count, name) =>
         `${count == 1 ? 'This song is' : `${count} of these songs are`} already in “${name}” with another version.`,
-    cannotAdd: 'You cannot add songs to this playlist',
     couldNotAdd: (name) => `Could not add to “${name}”`,
     couldNotLoad: 'Could not load your playlists.',
-    couldNotOpenMenu: 'Could not open the playlist menu',
-    couldNotRemoveCopy: 'Could not remove the previous copy',
     couldNotRemoveVersion: 'Could not remove the old version',
     deselectAll: 'Deselect all',
     duplicate: (name) => `Already in ${name} with another version`,
     noEditablePlaylist: 'You have no playlist you can add songs to.',
-    notAdded: (name) => `Other version not added to “${name}”`,
     options: {
         button: {
             name: '+ button saves to your playlist',
@@ -47,6 +43,4 @@ export const en: Strings = {
         `“${name}” is no longer available: + now saves to ${likedSongs()}`,
     targetTitle: 'Playlist for the + button',
     use: 'Use for the + button',
-    warnOtherVersion: (name, replace) =>
-        `Already in “${name}” with another version. Add again to ${replace ? 'replace it' : 'save anyway'}.`,
 };

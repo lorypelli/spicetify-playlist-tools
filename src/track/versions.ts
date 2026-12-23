@@ -1,9 +1,6 @@
 import type { Song } from '../types/index.js';
 
 const TOLERANCE = 2000;
-const CONFIRM_WINDOW = 15000;
-
-const warnings = new Map<string, number>();
 
 function keyOf({ artist, name }: Song) {
     return `${name.trim()}\n${artist.trim()}`.normalize('NFKC').toLowerCase();
@@ -55,14 +52,4 @@ export function createSongIndex() {
     }
 
     return { add, clear, remove, has, hasOtherVersion, versionsOf };
-}
-
-export function confirmedTwice(action: string) {
-    const warned = warnings.get(action);
-    if (warned && Date.now() - warned < CONFIRM_WINDOW) {
-        warnings.delete(action);
-        return true;
-    }
-    warnings.set(action, Date.now());
-    return false;
 }

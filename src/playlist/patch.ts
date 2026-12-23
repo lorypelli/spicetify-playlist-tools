@@ -8,7 +8,7 @@ import {
     replacedBy,
     withoutVersions,
 } from '../track/guard.js';
-import { isPlaylist, isTrack } from '../utils/index.js';
+import { isPlaylist, isTrack, showWarning } from '../utils/index.js';
 import { addToPlaylist } from './add.js';
 import { activeTarget } from './target.js';
 
@@ -50,9 +50,7 @@ function patchAdd() {
                     playlist,
                     old.map(({ uid, uri }) => ({ uid, uri })),
                 )
-                .catch(() =>
-                    Spicetify.showNotification(t().couldNotRemoveVersion, true),
-                );
+                .catch(() => showWarning(t().couldNotRemoveVersion));
         }
         return result;
     };
@@ -114,7 +112,7 @@ function patchCurate() {
                     'Your playlist',
                 ),
             }));
-            await addToPlaylist({ uri, name }, [item], { top });
+            await addToPlaylist({ uri, name }, item, { top });
         }, Promise.resolve());
         return result;
     };

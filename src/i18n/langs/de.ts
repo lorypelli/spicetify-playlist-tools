@@ -6,17 +6,13 @@ export const de: Strings = {
         count == 1
             ? `Dieser Song ist bereits in einer anderen Version in „${name}“.`
             : `${count} dieser Songs sind bereits in einer anderen Version in „${name}“.`,
-    cannotAdd: 'Du kannst zu dieser Playlist keine Songs hinzufügen',
     couldNotAdd: (name) => `Hinzufügen zu „${name}“ nicht möglich`,
     couldNotLoad: 'Deine Playlists konnten nicht geladen werden.',
-    couldNotOpenMenu: 'Das Playlist-Menü konnte nicht geöffnet werden',
-    couldNotRemoveCopy: 'Die vorherige Kopie konnte nicht entfernt werden',
     couldNotRemoveVersion: 'Die alte Version konnte nicht entfernt werden',
     deselectAll: 'Auswahl aufheben',
     duplicate: (name) => `Bereits in einer anderen Version in ${name}`,
     noEditablePlaylist:
         'Du hast keine Playlist, zu der du Songs hinzufügen kannst.',
-    notAdded: (name) => `Andere Version nicht zu „${name}“ hinzugefügt`,
     options: {
         button: {
             name: 'Der +-Button speichert in deiner Playlist',
@@ -51,6 +47,4 @@ export const de: Strings = {
         `„${name}“ ist nicht mehr verfügbar: + speichert jetzt in „${likedSongs()}“`,
     targetTitle: 'Playlist für den +-Button',
     use: 'Für den +-Button verwenden',
-    warnOtherVersion: (name, replace) =>
-        `Bereits in einer anderen Version in „${name}“. Füge den Song erneut hinzu, um ${replace ? 'sie zu ersetzen' : 'ihn trotzdem zu speichern'}.`,
 };
