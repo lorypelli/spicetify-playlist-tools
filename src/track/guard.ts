@@ -4,9 +4,9 @@ import type { OldVersion, PlaylistTrack } from '../types/index.js';
 import { askToAdd, askWhich } from '../ui/confirm.js';
 import { isTrack } from '../utils/index.js';
 import { cachedSong, loadSongs, songOfItem } from './metadata.js';
-import { SongIndex } from './versions.js';
+import { createSongIndex } from './versions.js';
 
-const APPROVED_FOR = 10_000;
+const APPROVED_FOR = 10000;
 
 const approved = new Map<string, number>();
 const replacing = new Map<string, OldVersion[]>();
@@ -24,7 +24,7 @@ function isApproved(playlist: string, uri: string) {
 }
 
 function indexOf(items: PlaylistTrack[]) {
-    const index = new SongIndex();
+    const index = createSongIndex();
     items.forEach((item) => index.add(item.uri, songOfItem(item)));
     return index;
 }

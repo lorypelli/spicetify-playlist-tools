@@ -96,7 +96,7 @@ function patchCurate() {
         const others = chosen.filter((uri) => !playlists.includes(uri));
         const target = activeTarget();
         if (target && remove.includes(target.uri)) {
-            saved.delete(item);
+            saved.remove(item);
             schedulePaint();
         }
 

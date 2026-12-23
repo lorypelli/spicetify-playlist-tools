@@ -1,7 +1,7 @@
 import type { PlaylistTrack, Song } from '../types/index.js';
 
 const BATCH = 50;
-const RETRY_AFTER = 60_000;
+const RETRY_AFTER = 60000;
 
 const cache = new Map<string, Song | null>();
 const pending = new Map<string, Promise<void>>();

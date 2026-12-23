@@ -1,7 +1,7 @@
 import type { Song } from '../types/index.js';
 
 const TOLERANCE = 2000;
-const CONFIRM_WINDOW = 15_000;
+const CONFIRM_WINDOW = 15000;
 
 const warnings = new Map<string, number>();
 
@@ -9,50 +9,52 @@ function keyOf({ artist, name }: Song) {
     return `${name.trim()}\n${artist.trim()}`.normalize('NFKC').toLowerCase();
 }
 
-export class SongIndex {
-    private keys = new Map<string, string | null>();
-    private versions = new Map<string, Map<string, number>>();
+export function createSongIndex() {
+    const keys = new Map<string, string | null>();
+    const versions = new Map<string, Map<string, number>>();
 
-    add(uri: string, song: Song | null | undefined) {
-        this.delete(uri);
-        const key = song ? keyOf(song) : null;
-        this.keys.set(uri, key);
-        if (song && key) {
-            const durations = this.versions.get(key) ?? new Map();
-            this.versions.set(key, durations.set(uri, song.duration));
-        }
-    }
-
-    clear() {
-        this.keys.clear();
-        this.versions.clear();
-    }
-
-    delete(uri: string) {
-        const key = this.keys.get(uri);
+    function remove(uri: string) {
+        const key = keys.get(uri);
         if (key) {
-            this.versions.get(key)?.delete(uri);
+            versions.get(key)?.delete(uri);
         }
-        this.keys.delete(uri);
+        keys.delete(uri);
     }
 
-    has(uri: string) {
-        return this.keys.has(uri);
+    function add(uri: string, song: Song | null | undefined) {
+        remove(uri);
+        const key = song ? keyOf(song) : null;
+        keys.set(uri, key);
+        if (song && key) {
+            const durations = versions.get(key) ?? new Map();
+            versions.set(key, durations.set(uri, song.duration));
+        }
     }
 
-    versionsOf(uri: string, song: Song | null | undefined) {
-        if (!song || this.has(uri)) {
+    function clear() {
+        keys.clear();
+        versions.clear();
+    }
+
+    function has(uri: string) {
+        return keys.has(uri);
+    }
+
+    function versionsOf(uri: string, song: Song | null | undefined) {
+        if (!song || has(uri)) {
             return [];
         }
-        const versions = this.versions.get(keyOf(song)) ?? [];
-        return [...versions].flatMap(([version, duration]) =>
+        const found = versions.get(keyOf(song)) ?? [];
+        return [...found].flatMap(([version, duration]) =>
             Math.abs(duration - song.duration) <= TOLERANCE ? [version] : [],
         );
     }
 
-    hasOtherVersion(uri: string, song: Song | null | undefined) {
-        return this.versionsOf(uri, song).length > 0;
+    function hasOtherVersion(uri: string, song: Song | null | undefined) {
+        return versionsOf(uri, song).length > 0;
     }
+
+    return { add, clear, remove, has, hasOtherVersion, versionsOf };
 }
 
 export function confirmedTwice(action: string) {
