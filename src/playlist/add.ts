@@ -82,10 +82,17 @@ export function addToPlaylist(
                 )
                 .finally(release);
             if (top && previous.length) {
-                await api.remove(
-                    playlist.uri,
-                    previous.map(({ uri, uid }) => ({ uri, uid })),
-                );
+                await api
+                    .remove(
+                        playlist.uri,
+                        previous.map(({ uri, uid }) => ({ uri, uid })),
+                    )
+                    .catch(() =>
+                        Spicetify.showNotification(
+                            'Could not remove the previous copy',
+                            true,
+                        ),
+                    );
             }
 
             if (activeTarget()?.uri == playlist.uri) {
