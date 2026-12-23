@@ -1,6 +1,5 @@
 import { editablePlaylists } from '../playlist/library.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
-import { logError } from '../utils/index.js';
 import { LikedCover, PlaylistCover } from './cover.js';
 
 type PickerOptions = {
@@ -138,8 +137,7 @@ export async function pickPlaylist(
     let failed = false;
     try {
         playlists = await editablePlaylists();
-    } catch (error) {
-        logError(error);
+    } catch {
         failed = true;
     }
     Spicetify.PopupModal.display({

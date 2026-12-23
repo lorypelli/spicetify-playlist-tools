@@ -1,7 +1,6 @@
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { songOfItem } from '../track/metadata.js';
-import { logError } from '../utils/index.js';
 import { schedulePaint } from './paint.js';
 import { saved } from './saved.js';
 
@@ -32,9 +31,7 @@ async function loadSaved() {
         }
         saved.clear();
         items.forEach((item) => saved.add(item.uri, songOfItem(item)));
-    } catch (error) {
-        logError(error);
-    }
+    } catch {}
     schedulePaint();
 }
 

@@ -40,7 +40,6 @@ export function askToAdd(text: string) {
     dismiss?.(false);
     return new Promise<boolean>((resolve) => {
         dismiss = resolve;
-        // Opened after the current click, or the popup closes itself.
         setTimeout(() =>
             Spicetify.PopupModal.display({
                 title: 'Already added',

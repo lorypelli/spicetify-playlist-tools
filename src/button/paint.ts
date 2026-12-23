@@ -26,7 +26,7 @@ function stateOf(
     }
     if (settings.duplicates) {
         const song = cachedSong(uri);
-        if (song === undefined) {
+        if (typeof song == 'undefined') {
             unknown.add(uri);
         } else if (saved.hasOtherVersion(uri, song)) {
             return 'duplicate';
@@ -39,19 +39,19 @@ function paint() {
     const settings = getSettings();
     const target = activeTarget();
     const unknown = new Set<string>();
-    for (const button of document.querySelectorAll<HTMLButtonElement>(
-        'button[aria-checked]',
-    )) {
-        const state = stateOf(button, settings, target, unknown);
-        if (button.dataset.addToTop == state) {
-            continue;
-        }
-        if (state) {
-            button.dataset.addToTop = state;
-        } else {
-            delete button.dataset.addToTop;
-        }
-    }
+    document
+        .querySelectorAll<HTMLButtonElement>('button[aria-checked]')
+        .forEach((button) => {
+            const state = stateOf(button, settings, target, unknown);
+            if (button.dataset.addToTop == state) {
+                return;
+            }
+            if (state) {
+                button.dataset.addToTop = state;
+            } else {
+                delete button.dataset.addToTop;
+            }
+        });
     if (unknown.size) {
         loadSongs([...unknown]).then(schedulePaint);
     }
@@ -80,7 +80,7 @@ function relabelTooltip() {
         return;
     }
     const text = tooltipFor(button.dataset.addToTop);
-    for (const tooltip of document.querySelectorAll('[role="tooltip"]')) {
+    document.querySelectorAll('[role="tooltip"]').forEach((tooltip) => {
         const node = tooltip.firstChild;
         if (
             node?.nodeType == Node.TEXT_NODE &&
@@ -88,7 +88,7 @@ function relabelTooltip() {
         ) {
             node.nodeValue = text;
         }
-    }
+    });
 }
 
 export function schedulePaint() {

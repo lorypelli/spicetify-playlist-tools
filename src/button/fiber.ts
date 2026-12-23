@@ -13,47 +13,53 @@ type Fiber = {
     return?: Fiber | null;
 };
 
-function* propsAround(button: Element) {
+function propsFrom(
+    fiber: Fiber | null | undefined,
+    depth: number,
+): (Props | undefined)[] {
+    return fiber && depth
+        ? [fiber.memoizedProps, ...propsFrom(fiber.return, depth - 1)]
+        : [];
+}
+
+function propsAround(button: Element) {
     const entry = Object.entries(button).find(([key]) =>
         key.startsWith('__reactFiber$'),
     );
-    let fiber: Fiber | null | undefined = entry?.[1];
-    for (let depth = 0; fiber && depth < 40; depth++, fiber = fiber.return) {
-        yield fiber.memoizedProps;
-    }
+    return propsFrom(entry?.[1], 40);
 }
 
 export function songOfAddButton(button: Element) {
-    for (const props of propsAround(button)) {
-        if (
+    const props = propsAround(button).find(
+        (props) =>
             typeof props?.curateUri == 'function' ||
-            typeof props?.curateDefault == 'function'
-        ) {
-            return isTrack(props.uri) ? props.uri : null;
-        }
-    }
-    return null;
+            typeof props?.curateDefault == 'function',
+    );
+    return isTrack(props?.uri) ? props.uri : null;
 }
 
 export function openPlaylistPopup(button: Element, event: MouseEvent) {
-    let open: ((event: unknown) => void) | null = null;
-    for (const props of propsAround(button)) {
-        if (!open && typeof props?.handleContextMenu == 'function') {
-            open = props.handleContextMenu;
-        }
-        if (open && typeof props?.onChangesSaved == 'function') {
-            open({
-                preventDefault() {},
-                stopPropagation() {},
-                persist() {},
-                target: button,
-                currentTarget: button,
-                clientX: event.clientX,
-                clientY: event.clientY,
-                nativeEvent: event,
-            });
-            return true;
-        }
+    const chain = propsAround(button);
+    const from = chain.findIndex(
+        (props) => typeof props?.handleContextMenu == 'function',
+    );
+    const open = chain[from]?.handleContextMenu;
+    const savable = chain
+        .slice(from)
+        .some((props) => typeof props?.onChangesSaved == 'function');
+    if (!open || !savable) {
+        return false;
     }
-    return false;
+
+    open({
+        preventDefault() {},
+        stopPropagation() {},
+        persist() {},
+        target: button,
+        currentTarget: button,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        nativeEvent: event,
+    });
+    return true;
 }

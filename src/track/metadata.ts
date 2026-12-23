@@ -1,5 +1,4 @@
 import type { PlaylistTrack, Song } from '../types/index.js';
-import { logError } from '../utils/index.js';
 
 const BATCH = 50;
 const RETRY_AFTER = 60_000;
@@ -25,10 +24,7 @@ async function fetchSongs(uris: string[]) {
             Spicetify.GraphQL.Definitions.decorateContextTracks,
             { uris },
         );
-        if (errors?.length) {
-            throw errors[0];
-        }
-        const tracks = data?.tracks ?? [];
+        const tracks = errors?.length ? [] : (data?.tracks ?? []);
         tracks.forEach((track, index) => {
             const uri = tracks.length == uris.length ? uris[index] : track?.uri;
             if (uri) {
@@ -43,9 +39,7 @@ async function fetchSongs(uris: string[]) {
                 );
             }
         });
-    } catch (error) {
-        logError(error);
-    }
+    } catch {}
 
     const missing = uris.filter((uri) => !cache.has(uri));
     missing.forEach((uri) => cache.set(uri, null));
@@ -54,12 +48,15 @@ async function fetchSongs(uris: string[]) {
 
 export function loadSongs(uris: string[]) {
     const unknown = uris.filter((uri) => !cache.has(uri) && !pending.has(uri));
-    for (let start = 0; start < unknown.length; start += BATCH) {
-        const batch = unknown.slice(start, start + BATCH);
+    const batches = Array.from(
+        { length: Math.ceil(unknown.length / BATCH) },
+        (_, index) => unknown.slice(index * BATCH, (index + 1) * BATCH),
+    );
+    batches.forEach((batch) => {
         const request = fetchSongs(batch).finally(() =>
             batch.forEach((uri) => pending.delete(uri)),
         );
         batch.forEach((uri) => pending.set(uri, request));
-    }
+    });
     return Promise.all(uris.map((uri) => pending.get(uri)));
 }

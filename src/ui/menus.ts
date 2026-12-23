@@ -2,7 +2,7 @@ import { addToPlaylist } from '../playlist/add.js';
 import { getTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { withoutVersions } from '../track/guard.js';
-import { isPlaylist, isTrack, logError } from '../utils/index.js';
+import { isPlaylist, isTrack } from '../utils/index.js';
 import { pickPlaylist } from './picker.js';
 import { openSettings, setTarget } from './settings.js';
 
@@ -20,8 +20,7 @@ async function toggleTarget([uri]: string[]) {
             return;
         }
         setTarget({ uri, name: metadata.name });
-    } catch (error) {
-        logError(error);
+    } catch {
         Spicetify.showNotification('Could not read this playlist', true);
     }
 }

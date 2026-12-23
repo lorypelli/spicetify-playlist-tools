@@ -9,10 +9,6 @@ export function isPlaylist(uri: unknown): uri is string {
     );
 }
 
-export function logError(error: unknown) {
-    console.error('[playlist-tools]', error);
-}
-
 export function translate(key: string, fallback: string, ...args: unknown[]) {
     const text = Spicetify.Locale?.get?.(key, ...args);
     return text && text != key && !text.includes('{') ? text : fallback;

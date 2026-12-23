@@ -29,13 +29,12 @@ async function chosenTargets(item: string, add: string[]) {
     if (!isTrack(item)) {
         return add;
     }
-    const chosen: string[] = [];
-    for (const uri of add) {
-        if (!isPlaylist(uri) || (await withoutVersions(uri, [item])).length) {
-            chosen.push(uri);
-        }
-    }
-    return chosen;
+    return add.reduce(async (previous, uri) => {
+        const chosen = await previous;
+        const wanted =
+            !isPlaylist(uri) || (await withoutVersions(uri, [item])).length;
+        return wanted ? [...chosen, uri] : chosen;
+    }, Promise.resolve<string[]>([]));
 }
 
 function patchCurate() {
@@ -62,11 +61,12 @@ function patchCurate() {
         if (!playlists.length || others.length || remove.length) {
             result = await originalCurate(item, others, remove, ...rest);
         }
-        for (const uri of playlists) {
+        await playlists.reduce(async (previous, uri) => {
+            await previous;
             const { name } =
                 await Spicetify.Platform.PlaylistAPI.getMetadata(uri);
             await addToPlaylist({ uri, name }, [item], { top: true });
-        }
+        }, Promise.resolve());
         return result;
     };
 }

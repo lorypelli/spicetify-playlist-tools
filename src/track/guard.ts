@@ -1,7 +1,7 @@
 import { getSettings } from '../settings/index.js';
 import type { PlaylistTrack } from '../types/index.js';
 import { askToAdd } from '../ui/confirm.js';
-import { isTrack, logError } from '../utils/index.js';
+import { isTrack } from '../utils/index.js';
 import { cachedSong, loadSongs, songOfItem } from './metadata.js';
 import { SongIndex } from './versions.js';
 
@@ -61,8 +61,7 @@ export async function withoutVersions(playlist: string, uris: string[]) {
         }
         Spicetify.showNotification(`Other version not added to “${name}”`);
         return uris.filter((uri) => !versions.includes(uri));
-    } catch (error) {
-        logError(error);
+    } catch {
         return uris;
     }
 }

@@ -5,7 +5,7 @@ import { approve, otherVersions } from '../track/guard.js';
 import { cachedSong } from '../track/metadata.js';
 import { confirmedTwice } from '../track/versions.js';
 import type { Playlist, PlaylistTrack } from '../types/index.js';
-import { logError, warnOtherVersion } from '../utils/index.js';
+import { warnOtherVersion } from '../utils/index.js';
 import { activeTarget } from './target.js';
 
 type AddOptions = {
@@ -52,7 +52,6 @@ export function addToPlaylist(
                 return;
             }
 
-            // Already checked here, so the patched add must not ask again.
             const release = approve(playlist.uri, wanted);
             await api
                 .add(
@@ -72,8 +71,7 @@ export function addToPlaylist(
                 wanted.forEach((uri) => saved.add(uri, cachedSong(uri)));
                 schedulePaint();
             }
-        } catch (error) {
-            logError(error);
+        } catch {
             Spicetify.showNotification(
                 `Could not add to “${playlist.name}”`,
                 true,

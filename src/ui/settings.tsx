@@ -43,7 +43,6 @@ export function setTarget(playlist: Playlist | null) {
     watchDestination();
 }
 
-// Spicetify's popup closes a window opened during the click that replaces it.
 function afterClick(open: () => void) {
     setTimeout(open);
 }
