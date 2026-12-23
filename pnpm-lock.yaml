@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@types/react': '18.3'
+
 importers:
 
   .:
@@ -189,10 +192,10 @@ importers:
         specifier: ^2.6.11
         version: 2.6.11
       '@tsdown/css':
-        specifier: 0.23.11
+        specifier: ^0.23.11
         version: 0.23.11(tsdown@0.23.11)
       '@types/react':
-        specifier: ^18.3.33
+        specifier: '18.3'
         version: 18.3.33
       tsdown:
         specifier: ^0.23.11

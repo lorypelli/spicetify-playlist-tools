@@ -1,3 +1,2 @@
-update:
-    ignoreDeps:
-        - "@types/react"
+overrides:
+    "@types/react": '18.3'
