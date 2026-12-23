@@ -186,13 +186,13 @@ importers:
   .:
     devDependencies:
       '@biomejs/biome':
-        specifier: ^2.6.10
+        specifier: ^2.6.11
         version: 2.6.11
       '@types/react':
-        specifier: ^18.3.0
+        specifier: ^18.3.33
         version: 18.3.33
       tsdown:
-        specifier: ^0.23.8
+        specifier: ^0.23.11
         version: 0.23.11(typescript@7.1.2)
       typescript:
         specifier: ^7.1.2
