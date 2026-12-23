@@ -8,6 +8,7 @@ export default defineConfig({
     banner,
     entry: { 'playlist-tools': 'src/index.ts' },
     format: 'iife',
+    loader: { '.svg': 'text' },
     minify: true,
     outputOptions: { entryFileNames: '[name].js' },
 });
