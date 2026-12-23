@@ -26,10 +26,12 @@
     if (!playlist) {
       LocalStorage.remove(STORAGE_KEY);
       showNotification("The + button saves to Liked Songs again");
+      watchTarget();
       return;
     }
     LocalStorage.set(STORAGE_KEY, JSON.stringify({ uri: playlist.uri, name: playlist.name }));
     showNotification(`The + button now adds to the top of “${playlist.name}”`);
+    watchTarget();
   }
 
   // ---- Adding ------------------------------------------------------------
@@ -48,6 +50,11 @@
         await api.add(playlist.uri, uris, { before: "start" });
         if (previous.length) {
           await api.remove(playlist.uri, previous.map(({ uri, uid }) => ({ uri, uid })));
+        }
+
+        if (getTarget()?.uri === playlist.uri) {
+          uris.forEach((uri) => saved.add(uri));
+          schedulePaint();
         }
 
         const what = uris.length > 1 ? `${uris.length} songs` : "Song";
@@ -93,6 +100,115 @@
 
   // Capture phase on window runs before Spotify's own click handler.
   window.addEventListener("click", onClick, true);
+
+  // ---- Tick and tooltip --------------------------------------------------
+
+  // Songs in the chosen playlist, so their + can be drawn as a tick.
+  let saved = new Set();
+  let unwatch = [];
+
+  async function loadSaved() {
+    const uri = getTarget()?.uri;
+    try {
+      const items = uri ? (await Platform.PlaylistAPI.getContents(uri)).items : [];
+      if (getTarget()?.uri !== uri) return;
+      saved = new Set(items.map((item) => item.uri));
+    } catch (error) {
+      console.error("[add-to-top]", error);
+    }
+    schedulePaint();
+  }
+
+  function watchTarget() {
+    unwatch.forEach((stop) => stop());
+    unwatch = [];
+    saved = new Set();
+
+    const uri = getTarget()?.uri;
+    const events = Platform.PlaylistAPI.getEvents?.();
+    if (uri && events?.addListener) {
+      const listen = (name, callback, options) => {
+        const cancel = events.addListener(name, callback, options);
+        unwatch.push(typeof cancel === "function" ? cancel : () => events.removeListener?.(name, callback));
+      };
+      listen("update", () => loadSaved(), { uri });
+      listen("operation_complete", (event) => {
+        if (!event?.data?.uri || event.data.uri === uri) loadSaved();
+      });
+    }
+
+    schedulePaint();
+    loadSaved();
+  }
+
+  // Marks each + button; the style sheet below does the drawing.
+  function paint() {
+    const active = Boolean(getTarget());
+    for (const button of document.querySelectorAll("button[aria-checked]")) {
+      const uri = active && button.getAttribute("aria-checked") === "false" && songOfAddButton(button);
+      const state = uri ? (saved.has(uri) ? "added" : "ready") : undefined;
+      if (button.dataset.addToTop === state) continue;
+      if (state) button.dataset.addToTop = state;
+      else delete button.dataset.addToTop;
+    }
+  }
+
+  let painting = false;
+  function schedulePaint() {
+    if (painting) return;
+    painting = true;
+    requestAnimationFrame(() => {
+      painting = false;
+      paint();
+      relabelTooltip();
+    });
+  }
+
+  // Spotify's tooltip says "Liked Songs"; replace its text for our buttons.
+  function relabelTooltip() {
+    const button = document.querySelector("button[data-add-to-top]:hover, button[data-add-to-top]:focus-visible");
+    if (!button) return;
+    const name = getTarget()?.name;
+    const text =
+      button.dataset.addToTop === "added" ? `In “${name}” · click to move to top` : `Add to top of “${name}”`;
+    for (const tooltip of document.querySelectorAll('[role="tooltip"]')) {
+      const node = tooltip.firstChild;
+      if (node?.nodeType === Node.TEXT_NODE && node.nodeValue === button.getAttribute("aria-label")) {
+        node.nodeValue = text;
+      }
+    }
+  }
+
+  const tick = encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM3.5 8.2l1.2-1.2 2.1 2.1 4.5-4.5 1.2 1.2-5.7 5.7z'/></svg>",
+  );
+  const style = document.createElement("style");
+  style.textContent = `
+    button[data-add-to-top="added"] { opacity: 1 !important; position: relative; }
+    button[data-add-to-top="added"] > * { visibility: hidden; }
+    button[data-add-to-top="added"]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 16px;
+      height: 16px;
+      background-color: var(--spice-button, #1ed760);
+      mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
+      -webkit-mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
+    }`;
+  document.head.append(style);
+
+  new MutationObserver(() => {
+    relabelTooltip();
+    schedulePaint();
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["aria-checked", "aria-label"],
+  });
+  watchTarget();
 
   // ---- Playlist picker ---------------------------------------------------
 
