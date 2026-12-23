@@ -47,7 +47,6 @@ const pickerStyles = `
         background: var(--spice-card, #282828); color: var(--spice-subtext, #b3b3b3);
     }
     .att-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .att-liked { background: linear-gradient(135deg, #450af5, #c4efd9); color: #fff; }
     .att-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
     .att-name, .att-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .att-name { font-size: 1rem; }
@@ -81,7 +80,6 @@ const pickerStyles = `
     .att-switch:checked { background: var(--spice-button, #1ed760); }
     .att-switch:checked::after { transform: translateX(18px); }
     .att-switch:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: 2px; }
-    .att-switch:disabled { opacity: 0.4; cursor: default; }
 `;
 
 export function injectStyles() {

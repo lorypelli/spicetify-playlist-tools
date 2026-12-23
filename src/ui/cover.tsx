@@ -42,11 +42,3 @@ export function PlaylistCover({ playlist }: { playlist: LibraryPlaylist }) {
         </span>
     );
 }
-
-export function LikedCover() {
-    return (
-        <span className="att-cover att-liked">
-            <Icon path="M12 20s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6.1-8 11-8 11z" />
-        </span>
-    );
-}

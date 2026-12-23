@@ -1,7 +1,7 @@
 import { watchDestination } from '../button/watch.js';
 import { getTarget, saveTarget } from '../playlist/target.js';
 import { getSettings, setFeature } from '../settings/index.js';
-import type { Feature, Playlist, Settings } from '../types/index.js';
+import type { Feature, Playlist } from '../types/index.js';
 import { pickPlaylist } from './picker.js';
 
 type Option = {
@@ -22,19 +22,9 @@ const options: Option[] = [
         detail: 'With + and with Spotify’s own menus.',
     },
     {
-        feature: 'tick',
-        name: 'Tick on songs already in your playlist',
-        detail: 'The tooltip on + names the playlist too.',
-    },
-    {
         feature: 'duplicates',
         name: 'Spot other versions of a song',
         detail: 'Grey tick, and a warning before saving a copy.',
-    },
-    {
-        feature: 'menu',
-        name: '“Add to top” in the right-click menu',
-        detail: 'For one or many songs, to any playlist.',
     },
 ];
 
@@ -48,21 +38,11 @@ function afterClick(open: () => void) {
 }
 
 function chooseTarget() {
-    const pick = (playlist: Playlist | null) => {
+    const pick = (playlist: Playlist) => {
         setTarget(playlist);
         afterClick(openSettings);
     };
-    afterClick(() =>
-        pickPlaylist('Playlist for the + button', pick, {
-            selected: getTarget()?.uri,
-            onLiked: () => pick(null),
-            hint: 'Songs you save with + go to the one you pick.',
-        }),
-    );
-}
-
-function disabled(feature: Feature, settings: Settings) {
-    return feature == 'tick' && !settings.button;
+    afterClick(() => pickPlaylist(pick, getTarget()?.uri));
 }
 
 function SettingsPanel() {
@@ -104,7 +84,6 @@ function SettingsPanel() {
                             role="switch"
                             className="att-switch"
                             checked={settings[feature]}
-                            disabled={disabled(feature, settings)}
                             onChange={(event) =>
                                 toggle(feature, event.target.checked)
                             }

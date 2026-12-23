@@ -33,6 +33,6 @@ export type Song = {
     name: string;
 };
 
-export type Feature = 'button' | 'duplicates' | 'menu' | 'tick' | 'top';
+export type Feature = 'button' | 'duplicates' | 'top';
 
 export type Settings = Record<Feature, boolean>;

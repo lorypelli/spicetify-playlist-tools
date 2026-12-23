@@ -1,9 +1,6 @@
-import { addToPlaylist } from '../playlist/add.js';
 import { getTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
-import { withoutVersions } from '../track/guard.js';
-import { isPlaylist, isTrack } from '../utils/index.js';
-import { pickPlaylist } from './picker.js';
+import { isPlaylist } from '../utils/index.js';
 import { openSettings, setTarget } from './settings.js';
 
 async function toggleTarget([uri]: string[]) {
@@ -27,21 +24,6 @@ async function toggleTarget([uri]: string[]) {
 
 export function registerMenus() {
     new Spicetify.Menu.Item('Playlist Tools', false, openSettings).register();
-
-    new Spicetify.ContextMenu.Item(
-        'Add to top of playlist…',
-        (uris) =>
-            pickPlaylist('Add to the top of', async (playlist) => {
-                const wanted = await withoutVersions(
-                    playlist.uri,
-                    uris.filter(isTrack),
-                );
-                if (wanted.length) {
-                    addToPlaylist(playlist, wanted, { top: true });
-                }
-            }),
-        (uris) => getSettings().menu && uris.length > 0 && uris.every(isTrack),
-    ).register();
 
     const targetItem = new Spicetify.ContextMenu.Item(
         'Use for the + button',

@@ -5,8 +5,6 @@ const STORAGE_KEY = 'addToTop:settings';
 const defaults: Settings = {
     button: true,
     duplicates: true,
-    menu: true,
-    tick: true,
     top: true,
 };
 

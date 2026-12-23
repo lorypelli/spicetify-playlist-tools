@@ -1,26 +1,18 @@
 import { editablePlaylists } from '../playlist/library.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
-import { LikedCover, PlaylistCover } from './cover.js';
+import { PlaylistCover } from './cover.js';
 
-type PickerOptions = {
-    hint?: string;
-    onLiked?: () => void;
-    selected?: string;
-};
-
-type Row = {
-    art: import('react').ReactNode;
-    current: boolean;
-    detail: string;
-    key: string;
-    name: string;
-    onSelect: () => void;
-};
-
-type PickerProps = PickerOptions & {
+type PickerProps = {
     failed: boolean;
     onPick: (playlist: Playlist) => void;
     playlists: LibraryPlaylist[];
+    selected?: string;
+};
+
+type RowProps = {
+    current: boolean;
+    onSelect: () => void;
+    playlist: LibraryPlaylist;
 };
 
 function describe({ totalLength }: LibraryPlaylist) {
@@ -30,37 +22,25 @@ function describe({ totalLength }: LibraryPlaylist) {
     return `${totalLength} ${totalLength == 1 ? 'song' : 'songs'}`;
 }
 
-function select(row: Row) {
-    Spicetify.PopupModal.hide();
-    row.onSelect();
-}
-
-function PlaylistRow({ row }: { row: Row }) {
+function PlaylistRow({ current, onSelect, playlist }: RowProps) {
     return (
         <button
             type="button"
             className="att-row"
-            aria-current={row.current || undefined}
-            onClick={() => select(row)}
+            aria-current={current || undefined}
+            onClick={onSelect}
         >
-            {row.art}
+            <PlaylistCover playlist={playlist} />
             <span className="att-text">
-                <span className="att-name">{row.name}</span>
-                <span className="att-detail">{row.detail}</span>
+                <span className="att-name">{playlist.name}</span>
+                <span className="att-detail">{describe(playlist)}</span>
             </span>
-            {row.current && <span className="att-check" />}
+            {current && <span className="att-check" />}
         </button>
     );
 }
 
-function Picker({
-    failed,
-    hint,
-    onLiked,
-    onPick,
-    playlists,
-    selected,
-}: PickerProps) {
+function Picker({ failed, onPick, playlists, selected }: PickerProps) {
     const [query, setQuery] = Spicetify.React.useState('');
     const search = Spicetify.React.useRef<HTMLInputElement>(null);
 
@@ -68,29 +48,15 @@ function Picker({
         requestAnimationFrame(() => search.current?.focus());
     }, []);
 
-    const rows: Row[] = playlists.map((playlist) => ({
-        art: <PlaylistCover playlist={playlist} />,
-        current: playlist.uri == selected,
-        detail: describe(playlist),
-        key: playlist.uri,
-        name: playlist.name,
-        onSelect: () => onPick(playlist),
-    }));
-    if (onLiked) {
-        rows.unshift({
-            art: <LikedCover />,
-            current: !selected,
-            detail: 'Spotify’s default',
-            key: 'liked',
-            name: 'Liked Songs',
-            onSelect: onLiked,
-        });
-    }
-
     const needle = query.trim().toLocaleLowerCase();
-    const visible = rows.filter((row) =>
-        row.name.toLocaleLowerCase().includes(needle),
+    const visible = playlists.filter((playlist) =>
+        playlist.name.toLocaleLowerCase().includes(needle),
     );
+
+    const select = (playlist: Playlist) => {
+        Spicetify.PopupModal.hide();
+        onPick(playlist);
+    };
 
     let message = '';
     if (failed) {
@@ -103,7 +69,9 @@ function Picker({
 
     return (
         <div className="att-picker">
-            {hint && <p className="att-hint">{hint}</p>}
+            <p className="att-hint">
+                Songs you save with + go to the one you pick.
+            </p>
             <input
                 ref={search}
                 type="search"
@@ -119,8 +87,13 @@ function Picker({
                 }}
             />
             <div className="att-list">
-                {visible.map((row) => (
-                    <PlaylistRow key={row.key} row={row} />
+                {visible.map((playlist) => (
+                    <PlaylistRow
+                        key={playlist.uri}
+                        current={playlist.uri == selected}
+                        onSelect={() => select(playlist)}
+                        playlist={playlist}
+                    />
                 ))}
             </div>
             {message && <p className="att-hint">{message}</p>}
@@ -129,9 +102,8 @@ function Picker({
 }
 
 export async function pickPlaylist(
-    title: string,
     onPick: (playlist: Playlist) => void,
-    options: PickerOptions = {},
+    selected?: string,
 ) {
     let playlists: LibraryPlaylist[] = [];
     let failed = false;
@@ -141,13 +113,13 @@ export async function pickPlaylist(
         failed = true;
     }
     Spicetify.PopupModal.display({
-        title,
+        title: 'Playlist for the + button',
         content: (
             <Picker
-                {...options}
                 failed={failed}
                 onPick={onPick}
                 playlists={playlists}
+                selected={selected}
             />
         ),
     });

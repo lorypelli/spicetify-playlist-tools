@@ -22,7 +22,7 @@ function stateOf(
         return;
     }
     if (target && saved.has(uri)) {
-        return settings.tick ? 'added' : undefined;
+        return 'added';
     }
     if (settings.duplicates) {
         const song = cachedSong(uri);
@@ -32,7 +32,7 @@ function stateOf(
             return 'duplicate';
         }
     }
-    return target && settings.tick ? 'ready' : undefined;
+    return target ? 'ready' : undefined;
 }
 
 function paint() {

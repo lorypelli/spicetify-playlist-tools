@@ -30,20 +30,20 @@ A [Spicetify](https://spicetify.app) extension for your playlists: choose where 
 
 Adding another version of a song you have asks first:
 
-- from Spotify's **Add to playlist** and from **Add to top**, a window offers **Add anyway** or **Cancel**;
+- from Spotify's **Add to playlist**, a window offers **Add anyway** or **Cancel**;
 - on the **+** button, press it a second time to save anyway.
 
 ### Newest first
 
-Songs go to position 1, also when you add them from Spotify's own menus. **Add to top of playlist…** in the right-click menu does it for one or many songs, to any playlist you can edit.
+Songs go to position 1, also when you add them from Spotify's own menus.
 
 ## Settings
 
 Open your profile menu and pick **Playlist Tools**. Choose the playlist and turn each feature on or off; all of them are on by default.
 
-<img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and five switches">
+<img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and three switches">
 
-You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the grey ticks refer to Liked Songs.
+You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the grey ticks refer to Liked Songs. To go back to Liked Songs, turn off **+ button saves to your playlist**.
 
 ## Install
 
