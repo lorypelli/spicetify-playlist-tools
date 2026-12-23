@@ -59,7 +59,9 @@ function Confirm({ action, answer, text }: ConfirmProps) {
 }
 
 function Chooser({ answer, text, versions }: ChooserProps) {
-    const [picked, setPicked] = Spicetify.React.useState<string[]>([]);
+    const all = versions.map(({ uid }) => uid);
+    const [picked, setPicked] = Spicetify.React.useState(all);
+    const full = picked.length == all.length;
 
     Spicetify.React.useEffect(() => () => answer(null), []);
 
@@ -71,6 +73,13 @@ function Chooser({ answer, text, versions }: ChooserProps) {
     return (
         <div className="att-picker">
             <p className="att-hint">{text}</p>
+            <button
+                type="button"
+                className="att-all"
+                onClick={() => setPicked(full ? [] : all)}
+            >
+                {full ? 'Deselect all' : 'Select all'}
+            </button>
             <div className="att-list">
                 {versions.map(({ album, name, position, uid }) => (
                     <label key={uid} className="att-row">

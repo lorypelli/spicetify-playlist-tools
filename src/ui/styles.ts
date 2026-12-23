@@ -51,6 +51,12 @@ const pickerStyles = `
     .att-name, .att-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .att-name { font-size: 1rem; }
     .att-detail { color: var(--spice-subtext, #b3b3b3); font-size: 0.8125rem; }
+    .att-all {
+        align-self: flex-end; border: 0; padding: 0; background: transparent;
+        color: var(--spice-subtext, #b3b3b3); font-size: 0.875rem; font-weight: 700; cursor: pointer;
+    }
+    .att-all:hover { color: var(--spice-text, #fff); }
+    .att-all:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: 2px; }
     .att-pick {
         flex: 0 0 18px; width: 18px; height: 18px; margin: 0; margin-inline-end: 4px;
         accent-color: var(--spice-button, #1ed760); cursor: pointer;
