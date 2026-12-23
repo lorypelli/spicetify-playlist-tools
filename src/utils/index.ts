@@ -14,9 +14,10 @@ export function translate(key: string, fallback: string, ...args: unknown[]) {
     return text && text != key && !text.includes('{') ? text : fallback;
 }
 
-export function warnOtherVersion(playlist: string) {
+export function warnOtherVersion(playlist: string, replace = false) {
+    const next = replace ? 'replace it' : 'save anyway';
     Spicetify.showNotification(
-        `Already in “${playlist}” in another version. Add again to save anyway.`,
+        `Already in “${playlist}” in another version. Add again to ${next}.`,
         true,
     );
 }

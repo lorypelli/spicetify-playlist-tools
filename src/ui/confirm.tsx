@@ -1,50 +1,139 @@
+import type { ReactElement } from 'react';
+import type { OldVersion } from '../types/index.js';
+import { Cover } from './cover.js';
+
+type ActionsProps = {
+    action: string;
+    onChoose: (add: boolean) => void;
+};
+
 type ConfirmProps = {
+    action: string;
     answer: (add: boolean) => void;
     text: string;
 };
 
-let dismiss: ((add: boolean) => void) | null = null;
+type ChooserProps = {
+    answer: (remove: OldVersion[] | null) => void;
+    text: string;
+    versions: OldVersion[];
+};
 
-function Confirm({ answer, text }: ConfirmProps) {
-    Spicetify.React.useEffect(() => () => answer(false), []);
+let dismiss: (() => void) | null = null;
 
+function Actions({ action, onChoose }: ActionsProps) {
     const choose = (add: boolean) => {
-        answer(add);
+        onChoose(add);
         Spicetify.PopupModal.hide();
     };
 
     return (
-        <div className="att-picker">
-            <p className="att-hint">{text}</p>
-            <div className="att-actions">
-                <button
-                    type="button"
-                    className="att-action"
-                    onClick={() => choose(false)}
-                >
-                    Cancel
-                </button>
-                <button
-                    type="button"
-                    className="att-action att-primary"
-                    onClick={() => choose(true)}
-                >
-                    Add anyway
-                </button>
-            </div>
+        <div className="att-actions">
+            <button
+                type="button"
+                className="att-action"
+                onClick={() => choose(false)}
+            >
+                Cancel
+            </button>
+            <button
+                type="button"
+                className="att-action att-primary"
+                onClick={() => choose(true)}
+            >
+                {action}
+            </button>
         </div>
     );
 }
 
-export function askToAdd(text: string) {
-    dismiss?.(false);
-    return new Promise<boolean>((resolve) => {
-        dismiss = resolve;
+function Confirm({ action, answer, text }: ConfirmProps) {
+    Spicetify.React.useEffect(() => () => answer(false), []);
+
+    return (
+        <div className="att-picker">
+            <p className="att-hint">{text}</p>
+            <Actions action={action} onChoose={answer} />
+        </div>
+    );
+}
+
+function Chooser({ answer, text, versions }: ChooserProps) {
+    const [picked, setPicked] = Spicetify.React.useState<string[]>([]);
+
+    Spicetify.React.useEffect(() => () => answer(null), []);
+
+    const toggle = (uid: string, on: boolean) =>
+        setPicked(
+            on ? [...picked, uid] : picked.filter((other) => other != uid),
+        );
+
+    return (
+        <div className="att-picker">
+            <p className="att-hint">{text}</p>
+            <div className="att-list">
+                {versions.map(({ album, name, position, uid }) => (
+                    <label key={uid} className="att-row">
+                        <Cover images={album?.images} />
+                        <span className="att-text">
+                            <span className="att-name">{name}</span>
+                            <span className="att-detail">
+                                {album?.name} · #{position}
+                            </span>
+                        </span>
+                        <input
+                            type="checkbox"
+                            className="att-pick"
+                            checked={picked.includes(uid)}
+                            onChange={(event) =>
+                                toggle(uid, event.target.checked)
+                            }
+                        />
+                    </label>
+                ))}
+            </div>
+            <Actions
+                action={picked.length ? 'Replace' : 'Add anyway'}
+                onChoose={(add) =>
+                    answer(
+                        add
+                            ? versions.filter(({ uid }) => picked.includes(uid))
+                            : null,
+                    )
+                }
+            />
+        </div>
+    );
+}
+
+function ask<T>(
+    cancelled: T,
+    render: (answer: (value: T) => void) => ReactElement,
+) {
+    dismiss?.();
+    return new Promise<T>((resolve) => {
+        dismiss = () => resolve(cancelled);
         setTimeout(() =>
             Spicetify.PopupModal.display({
                 title: 'Already added',
-                content: <Confirm answer={resolve} text={text} />,
+                content: render(resolve),
             }),
         );
     });
+}
+
+export function askToAdd(text: string, action: string) {
+    return ask(false, (answer) => (
+        <Confirm action={action} answer={answer} text={text} />
+    ));
+}
+
+export function askWhich(playlist: string, versions: OldVersion[]) {
+    return ask<OldVersion[] | null>(null, (answer) => (
+        <Chooser
+            answer={answer}
+            text={`“${playlist}” already has other versions. Pick the ones to remove.`}
+            versions={versions}
+        />
+    ));
 }

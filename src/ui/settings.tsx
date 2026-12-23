@@ -1,7 +1,7 @@
 import { watchDestination } from '../button/watch.js';
 import { getTarget, saveTarget } from '../playlist/target.js';
 import { getSettings, setFeature } from '../settings/index.js';
-import type { Feature, Playlist } from '../types/index.js';
+import type { Feature, Playlist, Settings } from '../types/index.js';
 import { pickPlaylist } from './picker.js';
 
 type Option = {
@@ -26,6 +26,16 @@ const options: Option[] = [
         name: 'Spot other versions of a song',
         detail: 'Grey tick, and a warning before saving a copy.',
     },
+    {
+        feature: 'replace',
+        name: 'Replace the other version',
+        detail: 'When you confirm, the old one is removed. With several, you pick.',
+    },
+    {
+        feature: 'inPlace',
+        name: 'Keep the old song’s spot',
+        detail: 'When off, the new one goes where new songs go.',
+    },
 ];
 
 export function setTarget(playlist: Playlist | null) {
@@ -43,6 +53,13 @@ function chooseTarget() {
         afterClick(openSettings);
     };
     afterClick(() => pickPlaylist(pick, getTarget()?.uri));
+}
+
+function isLocked(feature: Feature, { duplicates, replace }: Settings) {
+    if (feature == 'inPlace') {
+        return !duplicates || !replace;
+    }
+    return feature == 'replace' && !duplicates;
 }
 
 function SettingsPanel() {
@@ -84,6 +101,7 @@ function SettingsPanel() {
                             role="switch"
                             className="att-switch"
                             checked={settings[feature]}
+                            disabled={isLocked(feature, settings)}
                             onChange={(event) =>
                                 toggle(feature, event.target.checked)
                             }

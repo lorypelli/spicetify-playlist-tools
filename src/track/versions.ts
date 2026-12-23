@@ -40,14 +40,21 @@ export class SongIndex {
         return this.keys.has(uri);
     }
 
-    hasOtherVersion(uri: string, song: Song | null | undefined) {
+    versionsOf(uri: string, song: Song | null | undefined) {
         if (!song || this.has(uri)) {
-            return false;
+            return [];
         }
-        const durations = this.versions.get(keyOf(song))?.values() ?? [];
-        return [...durations].some(
-            (duration) => Math.abs(duration - song.duration) <= TOLERANCE,
-        );
+        const versions = this.versions.get(keyOf(song)) ?? [];
+        return [...versions]
+            .filter(
+                ([, duration]) =>
+                    Math.abs(duration - song.duration) <= TOLERANCE,
+            )
+            .map(([version]) => version);
+    }
+
+    hasOtherVersion(uri: string, song: Song | null | undefined) {
+        return this.versionsOf(uri, song).length > 0;
     }
 }
 

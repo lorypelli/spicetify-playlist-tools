@@ -33,15 +33,17 @@ Adding another version of a song you have asks first:
 - from Spotify's **Add to playlist**, a window offers **Add anyway** or **Cancel**;
 - on the **+** button, press it a second time to save anyway.
 
+Turn on **Replace the other version** and confirming adds the new one and removes the old one, instead of keeping both. If the playlist has more than one other version, a window lets you pick which ones to remove. With **Keep the old song’s spot** on, the new one goes where the old one was; otherwise it goes where new songs go. Both are off by default and do not apply to Liked Songs.
+
 ### Newest first
 
 Songs go to position 1, also when you add them from Spotify's own menus.
 
 ## Settings
 
-Open your profile menu and pick **Playlist Tools**. Choose the playlist and turn each feature on or off; all of them are on by default.
+Open your profile menu and pick **Playlist Tools**. Choose the playlist and turn each feature on or off; all of them are on by default except **Replace the other version** and **Keep the old song’s spot**.
 
-<img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and three switches">
+<img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and five switches">
 
 You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the grey ticks refer to Liked Songs. To go back to Liked Songs, turn off **+ button saves to your playlist**.
 

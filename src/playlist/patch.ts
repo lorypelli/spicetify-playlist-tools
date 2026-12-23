@@ -1,7 +1,7 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
 import { getSettings } from '../settings/index.js';
-import { withoutVersions } from '../track/guard.js';
+import { replacedBy, withoutVersions } from '../track/guard.js';
 import { isPlaylist, isTrack } from '../utils/index.js';
 import { addToPlaylist } from './add.js';
 import { activeTarget } from './target.js';
@@ -14,14 +14,44 @@ function patchAdd() {
         if (uris.length && !wanted.length) {
             return;
         }
-        return originalAdd(
-            playlist,
-            wanted,
-            getSettings().top && (!location || location.after == 'end')
-                ? { before: 'start' }
-                : location,
-            ...rest,
-        );
+        const old = replacedBy(playlist, wanted);
+        const spots = getSettings().inPlace
+            ? old.filter(
+                  ({ by }, i) => old.findIndex((item) => item.by == by) == i,
+              )
+            : [];
+        await spots.reduce(async (previous, { by, uid }) => {
+            await previous;
+            await originalAdd(playlist, [by], { before: { uid } }, ...rest);
+        }, Promise.resolve<unknown>(null));
+
+        const others = wanted.filter((uri) => !spots.some((s) => s.by == uri));
+        const result =
+            others.length || !spots.length
+                ? await originalAdd(
+                      playlist,
+                      others,
+                      getSettings().top &&
+                          (!location || location.after == 'end')
+                          ? { before: 'start' }
+                          : location,
+                      ...rest,
+                  )
+                : null;
+        if (old.length) {
+            await api
+                .remove(
+                    playlist,
+                    old.map(({ uid, uri }) => ({ uid, uri })),
+                )
+                .catch(() =>
+                    Spicetify.showNotification(
+                        'Could not remove the old version',
+                        true,
+                    ),
+                );
+        }
+        return result;
     };
 }
 
@@ -43,13 +73,19 @@ function patchCurate() {
         return;
     }
     const originalCurate = curation.curateItems.bind(curation);
-    curation.curateItems = async (item, add = [], remove = [], ...rest) => {
+    const curate: typeof originalCurate = async (
+        item,
+        add = [],
+        remove = [],
+        ...rest
+    ) => {
         const chosen = await chosenTargets(item, add);
         if (add.length && !chosen.length && !remove.length) {
             return null;
         }
+        const { replace, top } = getSettings();
         const playlists =
-            getSettings().top && isTrack(item) ? chosen.filter(isPlaylist) : [];
+            (top || replace) && isTrack(item) ? chosen.filter(isPlaylist) : [];
         const others = chosen.filter((uri) => !playlists.includes(uri));
         const target = activeTarget();
         if (target && remove.includes(target.uri)) {
@@ -65,10 +101,14 @@ function patchCurate() {
             await previous;
             const { name } =
                 await Spicetify.Platform.PlaylistAPI.getMetadata(uri);
-            await addToPlaylist({ uri, name }, [item], { top: true });
+            await addToPlaylist({ uri, name }, [item], { top });
         }, Promise.resolve());
         return result;
     };
+    curation.curateItems = (item, add = [], ...rest) =>
+        curate(item, add, ...rest).finally(() =>
+            add.forEach((uri) => replacedBy(uri, [item])),
+        );
 }
 
 export function patchSpotify() {

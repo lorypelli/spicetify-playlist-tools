@@ -51,6 +51,10 @@ const pickerStyles = `
     .att-name, .att-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .att-name { font-size: 1rem; }
     .att-detail { color: var(--spice-subtext, #b3b3b3); font-size: 0.8125rem; }
+    .att-pick {
+        flex: 0 0 18px; width: 18px; height: 18px; margin: 0; margin-inline-end: 4px;
+        accent-color: var(--spice-button, #1ed760); cursor: pointer;
+    }
     .att-check {
         flex: 0 0 16px; height: 16px; margin-inline-end: 4px; background-color: var(--spice-button, #1ed760);
         ${tickMask}
@@ -80,6 +84,7 @@ const pickerStyles = `
     .att-switch:checked { background: var(--spice-button, #1ed760); }
     .att-switch:checked::after { transform: translateX(18px); }
     .att-switch:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: 2px; }
+    .att-switch:disabled { opacity: 0.4; cursor: default; }
 `;
 
 export function injectStyles() {

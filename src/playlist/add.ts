@@ -1,10 +1,17 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
 import { getSettings } from '../settings/index.js';
-import { approve, otherVersions } from '../track/guard.js';
+import {
+    approve,
+    hasSeveral,
+    markForReplace,
+    oldVersions,
+    otherVersions,
+} from '../track/guard.js';
 import { cachedSong } from '../track/metadata.js';
 import { confirmedTwice } from '../track/versions.js';
 import type { Playlist, PlaylistTrack } from '../types/index.js';
+import { askWhich } from '../ui/confirm.js';
 import { warnOtherVersion } from '../utils/index.js';
 import { activeTarget } from './target.js';
 
@@ -21,11 +28,25 @@ async function allowedOnSecondTry(
     uris: string[],
 ) {
     const versions = await otherVersions(items, uris);
-    if (!versions.length || confirmedTwice(`${playlist.uri} ${versions}`)) {
+    if (!versions.length) {
         return uris;
     }
-    warnOtherVersion(playlist.name);
-    return uris.filter((uri) => !versions.includes(uri));
+    const old = oldVersions(items, uris, versions);
+    const others = uris.filter((uri) => !versions.includes(uri));
+    if (hasSeveral(old)) {
+        const remove = await askWhich(playlist.name, old);
+        if (!remove) {
+            return others;
+        }
+        markForReplace(playlist.uri, remove);
+        return uris;
+    }
+    if (confirmedTwice(`${playlist.uri} ${versions}`)) {
+        markForReplace(playlist.uri, old);
+        return uris;
+    }
+    warnOtherVersion(playlist.name, old.length > 0);
+    return others;
 }
 
 export function addToPlaylist(
