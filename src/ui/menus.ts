@@ -16,7 +16,7 @@ function findEditable(uri: string) {
 }
 
 function toggleTarget([uri]: string[]) {
-    setTarget(getTarget()?.uri == uri ? null : (findEditable(uri) ?? null));
+    setTarget(getTarget()?.uri == uri ? null : findEditable(uri) || null);
 }
 
 export function registerMenus() {

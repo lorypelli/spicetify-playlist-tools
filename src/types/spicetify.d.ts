@@ -51,11 +51,7 @@ declare global {
                     tracks: Pick<PlaylistTrack, 'uid' | 'uri'>[],
                     location: Position,
                 ): Promise<unknown>;
-                getMetadata(uri: string): Promise<{
-                    canAdd?: boolean;
-                    isOwnedBySelf?: boolean;
-                    name: string;
-                }>;
+                getMetadata(uri: string): Promise<{ name: string }>;
                 remove(
                     playlist: string,
                     tracks: Pick<PlaylistTrack, 'uid' | 'uri'>[],

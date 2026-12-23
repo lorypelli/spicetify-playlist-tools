@@ -14,6 +14,6 @@ export { addAnyway, likedSongs, translate } from './spotify.js';
 const langs: Record<string, Strings> = { de, en, es, fr, it, ja, pt, ru, zh };
 
 export function t() {
-    const locale = Spicetify.Locale?.getLocale?.().split('-')[0] ?? '';
-    return langs[locale] ?? en;
+    const locale = Spicetify.Locale?.getLocale?.().split('-')[0] || '';
+    return langs[locale] || en;
 }

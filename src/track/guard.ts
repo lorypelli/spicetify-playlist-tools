@@ -19,7 +19,7 @@ export function approve(playlist: string, uris: string[]) {
 
 function isApproved(playlist: string, uri: string) {
     return (
-        Date.now() - (approved.get(`${playlist} ${uri}`) ?? 0) < APPROVED_FOR
+        Date.now() - (approved.get(`${playlist} ${uri}`) || 0) < APPROVED_FOR
     );
 }
 
@@ -71,7 +71,7 @@ export function markForReplace(playlist: string, old: OldVersion[]) {
 
 export function replacedBy(playlist: string, uris: string[]) {
     return uris.flatMap((uri) => {
-        const old = replacing.get(`${playlist} ${uri}`) ?? [];
+        const old = replacing.get(`${playlist} ${uri}`) || [];
         replacing.delete(`${playlist} ${uri}`);
         return old;
     });

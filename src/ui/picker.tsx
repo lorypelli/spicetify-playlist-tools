@@ -73,7 +73,7 @@ function Picker({ failed, onPick, playlists, selected }: PickerProps) {
     } else if (!visible.length) {
         message = translate(
             'search.empty-results-title',
-            'No playlists found.',
+            `No results found for "${query.trim()}"`,
             query.trim(),
         );
     }

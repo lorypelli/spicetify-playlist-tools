@@ -12,7 +12,7 @@ function stored() {
 }
 
 function validPlaylist(value: Partial<Playlist> | null): Playlist | null {
-    const { name = '', uri } = value ?? {};
+    const { name = '', uri } = value || {};
     return isPlaylist(uri) ? { name, uri } : null;
 }
 
@@ -35,7 +35,7 @@ export function activeTarget() {
 }
 
 export function saveTarget(playlist: Playlist | null) {
-    const { name, uri } = playlist ?? LIKED;
+    const { name, uri } = playlist || LIKED;
     Spicetify.Platform.LocalStorageAPI.setItem(STORAGE_KEY, { uri, name });
 }
 

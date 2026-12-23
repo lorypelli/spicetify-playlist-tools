@@ -1,4 +1,4 @@
-import { activeTarget } from '../playlist/target.js';
+import { activeTarget, checkTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { songOfItem } from '../track/metadata.js';
 import { schedulePaint } from './paint.js';
@@ -9,7 +9,7 @@ const LIKED = 'liked';
 let unwatch: (() => void)[] = [];
 
 function destination() {
-    return activeTarget()?.uri ?? (getSettings().duplicates ? LIKED : null);
+    return activeTarget()?.uri || (getSettings().duplicates ? LIKED : null);
 }
 
 async function itemsOf(uri: string) {
@@ -19,7 +19,7 @@ async function itemsOf(uri: string) {
     const liked = await Spicetify.Platform.LibraryAPI?.getTracks?.({
         limit: Number.MAX_SAFE_INTEGER,
     });
-    return liked?.items ?? [];
+    return liked?.items || [];
 }
 
 async function loadSaved() {
@@ -74,4 +74,20 @@ export function watchDestination() {
 
     schedulePaint();
     loadSaved();
+}
+
+async function recheckTarget() {
+    const before = activeTarget()?.uri;
+    await checkTarget();
+    if (activeTarget()?.uri != before) {
+        watchDestination();
+    }
+}
+
+export function watchTarget() {
+    checkTarget().finally(watchDestination);
+    Spicetify.Platform.RootlistAPI.getEvents().addListener(
+        'update',
+        recheckTarget,
+    );
 }

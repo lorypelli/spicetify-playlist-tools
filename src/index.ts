@@ -1,8 +1,7 @@
 import { listenClicks } from './button/click.js';
 import { observeButtons } from './button/paint.js';
-import { watchDestination } from './button/watch.js';
+import { watchTarget } from './button/watch.js';
 import { patchSpotify } from './playlist/patch.js';
-import { activeTarget, checkTarget } from './playlist/target.js';
 import { registerMenus } from './ui/menus.js';
 import { injectStyles } from './ui/styles.js';
 
@@ -23,14 +22,6 @@ function isReady() {
     );
 }
 
-async function recheckTarget() {
-    const before = activeTarget()?.uri;
-    await checkTarget();
-    if (activeTarget()?.uri != before) {
-        watchDestination();
-    }
-}
-
 function start() {
     if (!isReady()) {
         setTimeout(start, 100);
@@ -40,11 +31,7 @@ function start() {
     listenClicks();
     injectStyles();
     observeButtons();
-    checkTarget().finally(watchDestination);
-    Spicetify.Platform.RootlistAPI.getEvents().addListener(
-        'update',
-        recheckTarget,
-    );
+    watchTarget();
     registerMenus();
 }
 

@@ -23,7 +23,7 @@ export function createSongIndex() {
         const key = song ? keyOf(song) : null;
         keys.set(uri, key);
         if (song && key) {
-            const durations = versions.get(key) ?? new Map();
+            const durations = versions.get(key) || new Map();
             versions.set(key, durations.set(uri, song.duration));
         }
     }
@@ -41,7 +41,7 @@ export function createSongIndex() {
         if (!song || has(uri)) {
             return [];
         }
-        const found = versions.get(keyOf(song)) ?? [];
+        const found = versions.get(keyOf(song)) || [];
         return [...found].flatMap(([version, duration]) =>
             Math.abs(duration - song.duration) <= TOLERANCE ? [version] : [],
         );

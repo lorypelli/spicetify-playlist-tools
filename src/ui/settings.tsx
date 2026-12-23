@@ -57,11 +57,14 @@ function SettingsPanel() {
                 <span className="att-text">
                     <span className="att-detail">{t().targetTitle}</span>
                     <span className="att-name">
-                        {getTarget()?.name ?? likedSongs()}
+                        {getTarget()?.name || likedSongs()}
                     </span>
                 </span>
                 <span className="att-detail">
-                    {translate('concerts.location.change', 'Change')}
+                    {translate(
+                        'web-player.aligned-curation.feedback.change-button',
+                        'Change',
+                    )}
                 </span>
             </button>
             <div className="att-options">

@@ -24,7 +24,7 @@ async function fetchSongs(uris: string[]) {
             Spicetify.GraphQL.Definitions.decorateContextTracks,
             { uris },
         );
-        const tracks = errors?.length ? [] : (data?.tracks ?? []);
+        const tracks = errors?.length ? [] : data?.tracks || [];
         tracks.forEach((track, index) => {
             const uri = tracks.length == uris.length ? uris[index] : track?.uri;
             if (uri) {
@@ -33,7 +33,7 @@ async function fetchSongs(uris: string[]) {
                     song(
                         track?.name,
                         track?.artists?.items?.[0]?.profile?.name,
-                        (track?.duration ?? track?.trackDuration)
+                        (track?.duration || track?.trackDuration)
                             ?.totalMilliseconds,
                     ),
                 );

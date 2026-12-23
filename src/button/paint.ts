@@ -58,7 +58,7 @@ function paint() {
 }
 
 function tooltipFor(state: string | undefined) {
-    const name = activeTarget()?.name ?? likedSongs();
+    const name = activeTarget()?.name || likedSongs();
     if (state == 'added') {
         return translate('contextmenu.add-to-playlist', 'Add to playlist');
     }
