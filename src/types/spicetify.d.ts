@@ -1,4 +1,3 @@
-// The parts of the Spicetify global that this extension uses.
 import type * as ReactTypes from 'react';
 import type { LibraryItem, PlaylistTrack, Position } from './index.js';
 

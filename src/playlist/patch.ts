@@ -4,7 +4,6 @@ import { isPlaylist, isTrack } from '../utils/index.js';
 import { addToTopOf } from './add.js';
 import { getTarget } from './target.js';
 
-// Spotify appends to the end. Turn every "add at the end" into "add at the start".
 function patchAdd() {
     const api = Spicetify.Platform.PlaylistAPI;
     const originalAdd = api.add.bind(api);
@@ -19,8 +18,6 @@ function patchAdd() {
         );
 }
 
-// Spotify's "Add to playlist" popup saves through a different API that cannot
-// choose a position, so do its playlist additions here instead.
 function patchCurate() {
     const curation = Spicetify.Platform.CurationAPI;
     if (!curation?.curateItems) {

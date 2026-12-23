@@ -5,7 +5,6 @@ import { saved } from './saved.js';
 
 let painting = false;
 
-// Marks each + button; the style sheet does the drawing.
 function paint() {
     const active = Boolean(getTarget());
     for (const button of document.querySelectorAll<HTMLButtonElement>(
@@ -27,7 +26,6 @@ function paint() {
     }
 }
 
-// Spotify's tooltip says "Liked Songs"; replace its text for our buttons.
 function relabelTooltip() {
     const button = document.querySelector<HTMLButtonElement>(
         'button[data-add-to-top]:hover, button[data-add-to-top]:focus-visible',

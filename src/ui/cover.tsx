@@ -14,7 +14,6 @@ function Icon({ path }: { path: string }) {
     );
 }
 
-// Turns Spotify's internal image addresses into ones an <img> can always load.
 function coverUrl(playlist: LibraryPlaylist) {
     const url = playlist.images?.[0]?.url || '';
     if (url.startsWith('spotify:image:')) {

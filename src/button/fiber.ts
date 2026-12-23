@@ -5,7 +5,6 @@ type Fiber = {
     return?: Fiber | null;
 };
 
-// The props of the React components around a button, closest first.
 function* propsAround(button: Element) {
     const key = Object.keys(button).find((k) => k.startsWith('__reactFiber$'));
     let fiber: Fiber | null | undefined = key
@@ -16,8 +15,6 @@ function* propsAround(button: Element) {
     }
 }
 
-// Spotify's class names and labels change with versions and languages, so
-// identify the button by the React component that renders it.
 export function songOfAddButton(button: Element) {
     for (const props of propsAround(button)) {
         if (
@@ -30,8 +27,6 @@ export function songOfAddButton(button: Element) {
     return null;
 }
 
-// Spotify only wires its popup to buttons it has ticked itself, but every
-// + button is wrapped in it, so call the opener directly.
 export function openPlaylistPopup(button: Element, event: MouseEvent) {
     let open: ((event: unknown) => void) | null = null;
     for (const props of propsAround(button)) {

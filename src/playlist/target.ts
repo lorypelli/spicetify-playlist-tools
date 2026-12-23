@@ -3,7 +3,6 @@ import { isPlaylist } from '../utils/index.js';
 
 const STORAGE_KEY = 'addToTop:target';
 
-// The playlist the + button saves to, or null for Liked Songs.
 export function getTarget(): Playlist | null {
     try {
         const target = JSON.parse(

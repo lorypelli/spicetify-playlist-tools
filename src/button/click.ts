@@ -9,7 +9,6 @@ function onClick(event: MouseEvent) {
         return;
     }
 
-    // Only the "+" state. A ticked button keeps Spotify's own menu.
     const button = (event.target as Element).closest?.(
         'button[aria-checked="false"]',
     );
@@ -21,7 +20,6 @@ function onClick(event: MouseEvent) {
     event.preventDefault();
     event.stopImmediatePropagation();
 
-    // First click adds. On the tick, show Spotify's own popup.
     if (!saved.has(uri)) {
         addToTopOf(target, [uri]);
     } else if (!openPlaylistPopup(button, event)) {
@@ -29,7 +27,6 @@ function onClick(event: MouseEvent) {
     }
 }
 
-// Capture phase on window runs before Spotify's own click handler.
 export function listenClicks() {
     window.addEventListener('click', onClick, true);
 }

@@ -5,7 +5,6 @@ import { LikedCover, PlaylistCover } from './cover.js';
 
 type PickerOptions = {
     hint?: string;
-    // Also offer Liked Songs, and mark the current choice.
     onLiked?: () => void;
     selected?: string;
 };
@@ -66,7 +65,6 @@ function Picker({
     const [query, setQuery] = Spicetify.React.useState('');
     const search = Spicetify.React.useRef<HTMLInputElement>(null);
 
-    // The popup is attached to the page only after the first render.
     Spicetify.React.useEffect(() => {
         requestAnimationFrame(() => search.current?.focus());
     }, []);
