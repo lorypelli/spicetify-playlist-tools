@@ -104,7 +104,8 @@ declare global {
                 name: string,
                 onClick: (uris: string[]) => void,
                 shouldAdd: (uris: string[]) => boolean,
-            ) => { name: string; register(): void };
+                icon?: string,
+            ) => { icon: string; name: string; register(): void };
         };
 
         const Menu: {
@@ -120,6 +121,7 @@ declare global {
             type ButtonProps = {
                 buttonSize?: 'sm' | 'md' | 'lg';
                 children: import('react').ReactNode;
+                iconLeading?: import('react').FunctionComponent;
                 onClick: () => void;
             };
 
@@ -140,6 +142,8 @@ declare global {
             }): void;
             hide(): void;
         };
+
+        const SVGIcons: Record<string, string>;
 
         const Snackbar: {
             enqueueSnackbar(

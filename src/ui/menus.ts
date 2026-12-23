@@ -41,9 +41,14 @@ export function registerMenus() {
                 return false;
             }
             const current = getTarget()?.uri == uris[0];
+            const icon = current ? 'x' : 'addToPlaylist';
             targetItem.name = current ? t().stopUsing : t().use;
+            if (targetItem.icon != icon) {
+                targetItem.icon = icon;
+            }
             return current || Boolean(findEditable(uris[0]));
         },
+        'addToPlaylist',
     );
     targetItem.register();
 }

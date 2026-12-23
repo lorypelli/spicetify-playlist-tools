@@ -2,6 +2,7 @@ import { t, translate } from '../i18n/index.js';
 import { editablePlaylists } from '../playlist/library.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
 import { Cover } from './cover.js';
+import { Hint, SpotifyIcon } from './icon.js';
 
 type PickerProps = {
     failed: boolean;
@@ -80,21 +81,24 @@ function Picker({ failed, onPick, playlists, selected }: PickerProps) {
 
     return (
         <div className="att-picker">
-            <p className="att-hint">{t().pickHint}</p>
-            <input
-                ref={search}
-                type="search"
-                className="att-search"
-                placeholder={find}
-                aria-label={find}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => {
-                    if (event.key == 'Enter' && needle && visible[0]) {
-                        select(visible[0]);
-                    }
-                }}
-            />
+            <Hint icon="plus-alt">{t().pickHint}</Hint>
+            <div className="att-field">
+                <SpotifyIcon name="search" />
+                <input
+                    ref={search}
+                    type="search"
+                    className="att-search"
+                    placeholder={find}
+                    aria-label={find}
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    onKeyDown={(event) => {
+                        if (event.key == 'Enter' && needle && visible[0]) {
+                            select(visible[0]);
+                        }
+                    }}
+                />
+            </div>
             <div className="att-list">
                 {visible.map((playlist) => (
                     <PlaylistRow
@@ -105,7 +109,11 @@ function Picker({ failed, onPick, playlists, selected }: PickerProps) {
                     />
                 ))}
             </div>
-            {message && <p className="att-hint">{message}</p>}
+            {message && (
+                <Hint icon={playlists.length ? 'search' : 'exclamation-circle'}>
+                    {message}
+                </Hint>
+            )}
         </div>
     );
 }

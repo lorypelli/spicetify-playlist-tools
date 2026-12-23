@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { addAnyway, t, translate } from '../i18n/index.js';
 import type { OldVersion } from '../types/index.js';
 import { Cover } from './cover.js';
+import { Hint, leading } from './icon.js';
 
 type ActionsProps = {
     action: string;
@@ -31,6 +32,7 @@ function Actions({ action, onChoose }: ActionsProps) {
     return (
         <div className="att-actions">
             <Spicetify.ReactComponent.ButtonTertiary
+                iconLeading={leading('x')}
                 onClick={() => choose(false)}
             >
                 {translate(
@@ -39,6 +41,9 @@ function Actions({ action, onChoose }: ActionsProps) {
                 )}
             </Spicetify.ReactComponent.ButtonTertiary>
             <Spicetify.ReactComponent.ButtonPrimary
+                iconLeading={leading(
+                    action == t().replace ? 'repeat' : 'addToPlaylist',
+                )}
                 onClick={() => choose(true)}
             >
                 {action}
@@ -52,7 +57,7 @@ function Confirm({ action, answer, text }: ConfirmProps) {
 
     return (
         <div className="att-picker">
-            <p className="att-hint">{text}</p>
+            <Hint icon="exclamation-circle">{text}</Hint>
             <Actions action={action} onChoose={answer} />
         </div>
     );
@@ -72,10 +77,11 @@ function Chooser({ answer, text, versions }: ChooserProps) {
 
     return (
         <div className="att-picker">
-            <p className="att-hint">{text}</p>
+            <Hint icon="exclamation-circle">{text}</Hint>
             <div className="att-actions">
                 <Spicetify.ReactComponent.ButtonTertiary
                     buttonSize="sm"
+                    iconLeading={leading(full ? 'minus' : 'check')}
                     onClick={() => setPicked(full ? [] : all)}
                 >
                     {full

@@ -56,7 +56,9 @@ button[data-add-to-top="duplicate"]::after,
 
 .att-row,
 .att-option,
-.att-actions {
+.att-actions,
+.att-hint,
+.att-label {
     display: flex;
     flex-shrink: 0;
     align-items: center;
@@ -65,6 +67,28 @@ button[data-add-to-top="duplicate"]::after,
 
 .att-actions {
     justify-content: flex-end;
+}
+
+.att-icon {
+    flex-shrink: 0;
+}
+
+.att-field {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    align-items: center;
+}
+
+.att-field > * {
+    grid-row: 1;
+}
+
+.att-field .att-icon {
+    grid-column: 1;
+    justify-self: center;
+    color: var(--spice-subtext);
+    pointer-events: none;
+    z-index: 1;
 }
 
 .att-row {
@@ -102,6 +126,7 @@ button[data-add-to-top="duplicate"]::after,
 }
 
 .att-search {
+    grid-column: 1 / -1;
     height: 2.5rem;
     text-align: center;
     border: 0;
