@@ -23,14 +23,8 @@
   }
 
   function setTarget(playlist) {
-    if (!playlist) {
-      LocalStorage.remove(STORAGE_KEY);
-      showNotification("The + button saves to Liked Songs again");
-      watchTarget();
-      return;
-    }
-    LocalStorage.set(STORAGE_KEY, JSON.stringify({ uri: playlist.uri, name: playlist.name }));
-    showNotification(`The + button now adds to the top of “${playlist.name}”`);
+    if (playlist) LocalStorage.set(STORAGE_KEY, JSON.stringify({ uri: playlist.uri, name: playlist.name }));
+    else LocalStorage.remove(STORAGE_KEY);
     watchTarget();
   }
 
@@ -39,7 +33,7 @@
   // Changes run one at a time, so quick clicks cannot duplicate a song.
   let queue = Promise.resolve();
 
-  function addToTopOf(playlist, uris, silent = false) {
+  function addToTopOf(playlist, uris) {
     queue = queue.then(async () => {
       try {
         const api = Platform.PlaylistAPI;
@@ -56,10 +50,6 @@
           uris.forEach((uri) => saved.add(uri));
           schedulePaint();
         }
-
-        const what = uris.length > 1 ? `${uris.length} songs` : "Song";
-        const verb = previous.length === uris.length ? "moved" : "added";
-        if (!silent) showNotification(`${what} ${verb} to the top of “${playlist.name}”`);
       } catch (error) {
         console.error("[add-to-top]", error);
         showNotification(`Could not add to “${playlist.name}”`, true);
@@ -95,7 +85,7 @@
       }
       for (const uri of playlists) {
         const metadata = await playlistApi.getMetadata(uri);
-        await addToTopOf({ uri, name: metadata.name }, [item], true);
+        await addToTopOf({ uri, name: metadata.name }, [item]);
       }
       return result;
     };
