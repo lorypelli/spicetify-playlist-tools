@@ -195,7 +195,7 @@ importers:
         specifier: ^0.23.8
         version: 0.23.11(typescript@7.1.2)
       typescript:
-        specifier: ^7.0.2
+        specifier: ^7.1.2
         version: 7.1.2
 
 packages:
