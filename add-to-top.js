@@ -39,7 +39,7 @@
   // Changes run one at a time, so quick clicks cannot duplicate a song.
   let queue = Promise.resolve();
 
-  function addToTopOf(playlist, uris) {
+  function addToTopOf(playlist, uris, silent = false) {
     queue = queue.then(async () => {
       try {
         const api = Platform.PlaylistAPI;
@@ -59,13 +59,46 @@
 
         const what = uris.length > 1 ? `${uris.length} songs` : "Song";
         const verb = previous.length === uris.length ? "moved" : "added";
-        showNotification(`${what} ${verb} to the top of “${playlist.name}”`);
+        if (!silent) showNotification(`${what} ${verb} to the top of “${playlist.name}”`);
       } catch (error) {
         console.error("[add-to-top]", error);
         showNotification(`Could not add to “${playlist.name}”`, true);
       }
     });
     return queue;
+  }
+
+  // ---- Top by default ----------------------------------------------------
+
+  // Spotify appends to the end. Turn every "add at the end" into "add at the start".
+  const playlistApi = Platform.PlaylistAPI;
+  const originalAdd = playlistApi.add.bind(playlistApi);
+  playlistApi.add = (playlist, uris, location, ...rest) =>
+    originalAdd(playlist, uris, !location || location.after === "end" ? { before: "start" } : location, ...rest);
+
+  // Spotify's "Add to playlist" popup saves through a different API that cannot
+  // choose a position, so do its playlist additions here instead.
+  const curation = Platform.CurationAPI;
+  if (curation?.curateItems) {
+    const originalCurate = curation.curateItems.bind(curation);
+    curation.curateItems = async (item, add = [], remove = [], ...rest) => {
+      const playlists = isTrack(item) ? add.filter(isPlaylist) : [];
+      const others = add.filter((uri) => !playlists.includes(uri));
+      if (remove.includes(getTarget()?.uri)) {
+        saved.delete(item);
+        schedulePaint();
+      }
+
+      let result = null;
+      if (!playlists.length || others.length || remove.length) {
+        result = await originalCurate(item, others, remove, ...rest);
+      }
+      for (const uri of playlists) {
+        const metadata = await playlistApi.getMetadata(uri);
+        await addToTopOf({ uri, name: metadata.name }, [item], true);
+      }
+      return result;
+    };
   }
 
   // ---- The + button ------------------------------------------------------
@@ -95,7 +128,35 @@
 
     event.preventDefault();
     event.stopImmediatePropagation();
-    addToTopOf(target, [uri]);
+
+    // First click adds. On the tick, show Spotify's own popup.
+    if (!saved.has(uri)) addToTopOf(target, [uri]);
+    else if (!openPlaylistPopup(button, event)) showNotification("Could not open the playlist menu", true);
+  }
+
+  // Spotify only wires its popup to buttons it has ticked itself, but every
+  // + button is wrapped in it, so call the opener directly.
+  function openPlaylistPopup(button, event) {
+    const key = Object.keys(button).find((k) => k.startsWith("__reactFiber$"));
+    let open = null;
+    for (let fiber = key && button[key], depth = 0; fiber && depth < 40; depth++, fiber = fiber.return) {
+      const props = fiber.memoizedProps;
+      if (!open && typeof props?.handleContextMenu === "function") open = props.handleContextMenu;
+      if (open && typeof props?.onChangesSaved === "function") {
+        open({
+          preventDefault() {},
+          stopPropagation() {},
+          persist() {},
+          target: button,
+          currentTarget: button,
+          clientX: event.clientX,
+          clientY: event.clientY,
+          nativeEvent: event,
+        });
+        return true;
+      }
+    }
+    return false;
   }
 
   // Capture phase on window runs before Spotify's own click handler.
@@ -164,13 +225,21 @@
     });
   }
 
+  // Spotify's own translated text, or English when a key is missing.
+  function translate(key, fallback, ...args) {
+    const text = window.Spicetify.Locale?.get?.(key, ...args);
+    return text && text !== key && !text.includes("{") ? text : fallback;
+  }
+
   // Spotify's tooltip says "Liked Songs"; replace its text for our buttons.
   function relabelTooltip() {
     const button = document.querySelector("button[data-add-to-top]:hover, button[data-add-to-top]:focus-visible");
     if (!button) return;
     const name = getTarget()?.name;
     const text =
-      button.dataset.addToTop === "added" ? `In “${name}” · click to move to top` : `Add to top of “${name}”`;
+      button.dataset.addToTop === "added"
+        ? translate("contextmenu.add-to-playlist", "Add to playlist")
+        : translate("web-player.assisted-curation.add-button.add-to-named", `Add to ${name}`, name);
     for (const tooltip of document.querySelectorAll('[role="tooltip"]')) {
       const node = tooltip.firstChild;
       if (node?.nodeType === Node.TEXT_NODE && node.nodeValue === button.getAttribute("aria-label")) {
