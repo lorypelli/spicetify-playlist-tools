@@ -6,5 +6,5 @@
     "readme": "README.md",
     "branch": "main",
     "authors": [{ "name": "lorypelli", "url": "https://github.com/lorypelli" }],
-    "tags": ["playlist", "add-to-playlist", "liked-songs"]
+    "tags": ["playlist", "add-to-playlist", "liked-songs", "duplicates"]
 }
