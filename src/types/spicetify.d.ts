@@ -107,6 +107,23 @@ declare global {
             ) => { register(): void };
         };
 
+        namespace ReactComponent {
+            type ButtonProps = {
+                buttonSize?: 'sm' | 'md' | 'lg';
+                children: import('react').ReactNode;
+                onClick: () => void;
+            };
+
+            const ButtonPrimary: import('react').FunctionComponent<ButtonProps>;
+            const ButtonTertiary: import('react').FunctionComponent<ButtonProps>;
+            const Toggle: import('react').FunctionComponent<{
+                disabled?: boolean;
+                id: string;
+                onSelected: (value: boolean) => void;
+                value: boolean;
+            }>;
+        }
+
         const PopupModal: {
             display(options: {
                 content: import('react').ReactElement;

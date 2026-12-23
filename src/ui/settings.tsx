@@ -87,26 +87,22 @@ function SettingsPanel() {
                         {getTarget()?.name ?? 'Liked Songs'}
                     </span>
                 </span>
-                <span className="att-change">Change</span>
+                <span className="att-detail">Change</span>
             </button>
             <div className="att-options">
                 {options.map(({ detail, feature, name }) => (
-                    <label key={feature} className="att-option">
-                        <span className="att-text">
+                    <div key={feature} className="att-option">
+                        <label className="att-text" htmlFor={`att-${feature}`}>
                             <span className="att-name">{name}</span>
                             <span className="att-detail">{detail}</span>
-                        </span>
-                        <input
-                            type="checkbox"
-                            role="switch"
-                            className="att-switch"
-                            checked={settings[feature]}
+                        </label>
+                        <Spicetify.ReactComponent.Toggle
+                            id={`att-${feature}`}
+                            value={settings[feature]}
                             disabled={isLocked(feature, settings)}
-                            onChange={(event) =>
-                                toggle(feature, event.target.checked)
-                            }
+                            onSelected={(enabled) => toggle(feature, enabled)}
                         />
-                    </label>
+                    </div>
                 ))}
             </div>
         </div>

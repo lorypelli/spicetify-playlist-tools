@@ -29,20 +29,16 @@ function Actions({ action, onChoose }: ActionsProps) {
 
     return (
         <div className="att-actions">
-            <button
-                type="button"
-                className="att-action"
+            <Spicetify.ReactComponent.ButtonTertiary
                 onClick={() => choose(false)}
             >
                 Cancel
-            </button>
-            <button
-                type="button"
-                className="att-action att-primary"
+            </Spicetify.ReactComponent.ButtonTertiary>
+            <Spicetify.ReactComponent.ButtonPrimary
                 onClick={() => choose(true)}
             >
                 {action}
-            </button>
+            </Spicetify.ReactComponent.ButtonPrimary>
         </div>
     );
 }
@@ -73,13 +69,14 @@ function Chooser({ answer, text, versions }: ChooserProps) {
     return (
         <div className="att-picker">
             <p className="att-hint">{text}</p>
-            <button
-                type="button"
-                className="att-all"
-                onClick={() => setPicked(full ? [] : all)}
-            >
-                {full ? 'Deselect all' : 'Select all'}
-            </button>
+            <div className="att-actions">
+                <Spicetify.ReactComponent.ButtonTertiary
+                    buttonSize="sm"
+                    onClick={() => setPicked(full ? [] : all)}
+                >
+                    {full ? 'Deselect all' : 'Select all'}
+                </Spicetify.ReactComponent.ButtonTertiary>
+            </div>
             <div className="att-list">
                 {versions.map(({ album, name, position, uid }) => (
                     <label key={uid} className="att-row">
