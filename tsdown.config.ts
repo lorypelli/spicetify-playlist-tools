@@ -6,10 +6,8 @@ const banner = `// NAME: Playlist Tools
 
 export default defineConfig({
     banner,
-    clean: false,
-    entry: { 'add-to-top': 'src/index.ts' },
+    entry: { 'playlist-tools': 'src/index.ts' },
     format: 'iife',
     minify: true,
-    outDir: '.',
     outputOptions: { entryFileNames: '[name].js' },
 });

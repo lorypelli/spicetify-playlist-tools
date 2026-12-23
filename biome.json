@@ -11,7 +11,7 @@
         }
     },
     "files": {
-        "includes": ["**", "!add-to-top.js"]
+        "includes": ["**", "!dist"]
     },
     "formatter": {
         "indentStyle": "space",
