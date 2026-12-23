@@ -1,4 +1,4 @@
-import type { LibraryPlaylist } from '../types/index.js';
+type Images = { url: string }[];
 
 function Icon({ path }: { path: string }) {
     return (
@@ -14,8 +14,8 @@ function Icon({ path }: { path: string }) {
     );
 }
 
-function coverUrl(playlist: LibraryPlaylist) {
-    const url = playlist.images?.[0]?.url || '';
+function coverUrl(images?: Images) {
+    const url = images?.[0]?.url || '';
     if (url.startsWith('spotify:image:')) {
         return `https://i.scdn.co/image/${url.slice(14)}`;
     }
@@ -25,9 +25,9 @@ function coverUrl(playlist: LibraryPlaylist) {
     return url;
 }
 
-export function PlaylistCover({ playlist }: { playlist: LibraryPlaylist }) {
+export function Cover({ images }: { images?: Images }) {
     const [broken, setBroken] = Spicetify.React.useState(false);
-    const url = coverUrl(playlist);
+    const url = coverUrl(images);
     return (
         <span className="att-cover">
             <Icon path="M9 4v11.3A3.5 3.5 0 1 0 11 18.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V4z" />

@@ -1,6 +1,6 @@
 import { editablePlaylists } from '../playlist/library.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
-import { PlaylistCover } from './cover.js';
+import { Cover } from './cover.js';
 
 type PickerProps = {
     failed: boolean;
@@ -30,7 +30,7 @@ function PlaylistRow({ current, onSelect, playlist }: RowProps) {
             aria-current={current || undefined}
             onClick={onSelect}
         >
-            <PlaylistCover playlist={playlist} />
+            <Cover images={playlist.images} />
             <span className="att-text">
                 <span className="att-name">{playlist.name}</span>
                 <span className="att-detail">{describe(playlist)}</span>
