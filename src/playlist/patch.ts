@@ -1,8 +1,9 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
+import { getSettings } from '../settings/index.js';
 import { isPlaylist, isTrack } from '../utils/index.js';
-import { addToTopOf } from './add.js';
-import { getTarget } from './target.js';
+import { addToPlaylist } from './add.js';
+import { activeTarget } from './target.js';
 
 function patchAdd() {
     const api = Spicetify.Platform.PlaylistAPI;
@@ -11,7 +12,7 @@ function patchAdd() {
         originalAdd(
             playlist,
             uris,
-            !location || location.after == 'end'
+            getSettings().top && (!location || location.after == 'end')
                 ? { before: 'start' }
                 : location,
             ...rest,
@@ -25,9 +26,10 @@ function patchCurate() {
     }
     const originalCurate = curation.curateItems.bind(curation);
     curation.curateItems = async (item, add = [], remove = [], ...rest) => {
-        const playlists = isTrack(item) ? add.filter(isPlaylist) : [];
+        const playlists =
+            getSettings().top && isTrack(item) ? add.filter(isPlaylist) : [];
         const others = add.filter((uri) => !playlists.includes(uri));
-        const target = getTarget();
+        const target = activeTarget();
         if (target && remove.includes(target.uri)) {
             saved.delete(item);
             schedulePaint();
@@ -40,7 +42,7 @@ function patchCurate() {
         for (const uri of playlists) {
             const { name } =
                 await Spicetify.Platform.PlaylistAPI.getMetadata(uri);
-            await addToTopOf({ uri, name }, [item]);
+            await addToPlaylist({ uri, name }, [item], { top: true });
         }
         return result;
     };

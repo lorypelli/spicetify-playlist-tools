@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsdown';
 
-const banner = `// NAME: Add to Top
+const banner = `// NAME: Playlist Tools
 // AUTHOR: lorypelli
 // DESCRIPTION: Make the + button save songs to the top of a playlist you choose.`;
 

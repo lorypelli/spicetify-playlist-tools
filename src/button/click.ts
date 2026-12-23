@@ -1,14 +1,18 @@
-import { addToTopOf } from '../playlist/add.js';
-import { getTarget } from '../playlist/target.js';
+import { addToPlaylist } from '../playlist/add.js';
+import { activeTarget } from '../playlist/target.js';
+import { getSettings } from '../settings/index.js';
+import { cachedSong } from '../track/metadata.js';
+import { confirmedTwice } from '../track/versions.js';
+import { warnOtherVersion } from '../utils/index.js';
 import { openPlaylistPopup, songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
-function onClick(event: MouseEvent) {
-    const target = getTarget();
-    if (!target) {
-        return;
-    }
+function take(event: Event) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+}
 
+function onClick(event: MouseEvent) {
     const button = (event.target as Element).closest?.(
         'button[aria-checked="false"]',
     );
@@ -17,11 +21,26 @@ function onClick(event: MouseEvent) {
         return;
     }
 
-    event.preventDefault();
-    event.stopImmediatePropagation();
+    const settings = getSettings();
+    const target = activeTarget();
+    if (!target) {
+        if (
+            settings.duplicates &&
+            saved.hasOtherVersion(uri, cachedSong(uri)) &&
+            !confirmedTwice(`liked ${uri}`)
+        ) {
+            take(event);
+            warnOtherVersion('Liked Songs');
+        }
+        return;
+    }
 
+    take(event);
     if (!saved.has(uri)) {
-        addToTopOf(target, [uri]);
+        addToPlaylist(target, [uri], {
+            checkVersions: true,
+            top: settings.top,
+        });
     } else if (!openPlaylistPopup(button, event)) {
         Spicetify.showNotification('Could not open the playlist menu', true);
     }

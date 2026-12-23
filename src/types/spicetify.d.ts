@@ -10,6 +10,14 @@ type PlaylistEvents = {
     removeListener?(name: string, callback: unknown): void;
 };
 
+type DecoratedTrack = {
+    artists?: { items?: { profile?: { name?: string } }[] };
+    duration?: { totalMilliseconds?: number };
+    name?: string;
+    trackDuration?: { totalMilliseconds?: number };
+    uri?: string;
+};
+
 declare global {
     namespace Spicetify {
         const React: typeof ReactTypes;
@@ -43,9 +51,26 @@ declare global {
                     tracks: PlaylistTrack[],
                 ): Promise<unknown>;
             };
+            LibraryAPI?: {
+                getEvents?(): PlaylistEvents | undefined;
+                getTracks?(options: {
+                    limit: number;
+                }): Promise<{ items: PlaylistTrack[] }>;
+            };
             RootlistAPI: {
                 getContents(): Promise<{ items: LibraryItem[] }>;
             };
+        };
+
+        const GraphQL: {
+            Definitions: Record<string, unknown>;
+            Request(
+                definition: unknown,
+                variables: Record<string, unknown>,
+            ): Promise<{
+                data?: { tracks?: DecoratedTrack[] };
+                errors?: unknown[];
+            }>;
         };
 
         const LocalStorage: {

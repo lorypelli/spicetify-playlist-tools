@@ -8,9 +8,9 @@ const tickMask = `
 `;
 
 const buttonStyles = `
-    button[data-add-to-top="added"] { opacity: 1 !important; position: relative; }
-    button[data-add-to-top="added"] > * { visibility: hidden; }
-    button[data-add-to-top="added"]::after {
+    button:is([data-add-to-top="added"], [data-add-to-top="duplicate"]) { opacity: 1 !important; position: relative; }
+    button:is([data-add-to-top="added"], [data-add-to-top="duplicate"]) > * { visibility: hidden; }
+    button:is([data-add-to-top="added"], [data-add-to-top="duplicate"])::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -20,6 +20,7 @@ const buttonStyles = `
         background-color: var(--spice-button, #1ed760);
         ${tickMask}
     }
+    button[data-add-to-top="duplicate"]::after { background-color: var(--spice-subtext, #b3b3b3); }
 `;
 
 const pickerStyles = `
@@ -55,6 +56,25 @@ const pickerStyles = `
         flex: 0 0 16px; height: 16px; margin-inline-end: 4px; background-color: var(--spice-button, #1ed760);
         ${tickMask}
     }
+    .att-row:disabled { opacity: 0.4; cursor: default; background: transparent; }
+    .att-picker > .att-row { margin: 0 -8px; width: calc(100% + 16px); }
+    .att-change { color: var(--spice-subtext, #b3b3b3); font-size: 0.875rem; font-weight: 700; }
+    .att-options { display: flex; flex-direction: column; gap: 16px; }
+    .att-option { display: flex; align-items: center; gap: 16px; cursor: pointer; }
+    .att-option .att-name, .att-option .att-detail { white-space: normal; }
+    .att-switch {
+        appearance: none; position: relative; flex: 0 0 42px; height: 24px; margin: 0; border-radius: 12px;
+        background: rgba(var(--spice-rgb-selected-row, 255, 255, 255), 0.3); cursor: pointer;
+        transition: background-color 0.15s;
+    }
+    .att-switch::after {
+        content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px;
+        border-radius: 50%; background: #fff; transition: transform 0.15s;
+    }
+    .att-switch:checked { background: var(--spice-button, #1ed760); }
+    .att-switch:checked::after { transform: translateX(18px); }
+    .att-switch:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: 2px; }
+    .att-switch:disabled { opacity: 0.4; cursor: default; }
 `;
 
 export function injectStyles() {

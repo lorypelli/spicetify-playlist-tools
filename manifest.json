@@ -1,6 +1,6 @@
 {
-    "name": "Add to Top",
-    "description": "Make the + button save songs to the top of a playlist you choose, instead of Liked Songs.",
+    "name": "Playlist Tools",
+    "description": "Choose where the + button saves, keep new songs on top and spot songs you already have in another version.",
     "preview": "preview.jpg",
     "main": "add-to-top.js",
     "readme": "README.md",

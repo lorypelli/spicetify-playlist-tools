@@ -1,14 +1,9 @@
-import { watchTarget } from '../button/watch.js';
-import { addToTopOf } from '../playlist/add.js';
-import { getTarget, saveTarget } from '../playlist/target.js';
-import type { Playlist } from '../types/index.js';
+import { addToPlaylist } from '../playlist/add.js';
+import { getTarget } from '../playlist/target.js';
+import { getSettings } from '../settings/index.js';
 import { isPlaylist, isTrack, logError } from '../utils/index.js';
 import { pickPlaylist } from './picker.js';
-
-function setTarget(playlist: Playlist | null) {
-    saveTarget(playlist);
-    watchTarget();
-}
+import { openSettings, setTarget } from './settings.js';
 
 async function toggleTarget([uri]: string[]) {
     if (getTarget()?.uri == uri) {
@@ -31,28 +26,29 @@ async function toggleTarget([uri]: string[]) {
 }
 
 export function registerMenus() {
-    new Spicetify.Menu.Item('Add to Top: choose + playlist', false, () => {
-        pickPlaylist('Playlist for the + button', setTarget, {
-            selected: getTarget()?.uri,
-            onLiked: () => setTarget(null),
-            hint: 'Songs you add with + go to the top of the one you pick.',
-        });
-    }).register();
+    new Spicetify.Menu.Item('Playlist Tools', false, openSettings).register();
 
     new Spicetify.ContextMenu.Item(
         'Add to top of playlist…',
         (uris) =>
             pickPlaylist('Add to the top of', (playlist) =>
-                addToTopOf(playlist, uris.filter(isTrack)),
+                addToPlaylist(playlist, uris.filter(isTrack), {
+                    checkVersions: true,
+                    top: true,
+                }),
             ),
-        (uris) => uris.length > 0 && uris.every(isTrack),
+        (uris) => getSettings().menu && uris.length > 0 && uris.every(isTrack),
     ).register();
 
     const targetItem = new Spicetify.ContextMenu.Item(
         'Use for the + button',
         toggleTarget,
         (uris) => {
-            if (uris.length != 1 || !isPlaylist(uris[0])) {
+            if (
+                !getSettings().button ||
+                uris.length != 1 ||
+                !isPlaylist(uris[0])
+            ) {
                 return false;
             }
             targetItem.name =

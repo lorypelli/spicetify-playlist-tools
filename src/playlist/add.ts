@@ -1,28 +1,75 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
-import type { Playlist } from '../types/index.js';
-import { logError } from '../utils/index.js';
-import { getTarget } from './target.js';
+import { getSettings } from '../settings/index.js';
+import { cachedSong, loadSongs, songOfItem } from '../track/metadata.js';
+import { confirmedTwice, SongIndex } from '../track/versions.js';
+import type { Playlist, PlaylistTrack } from '../types/index.js';
+import { logError, warnOtherVersion } from '../utils/index.js';
+import { activeTarget } from './target.js';
+
+type AddOptions = {
+    checkVersions?: boolean;
+    top: boolean;
+};
 
 let queue = Promise.resolve();
 
-export function addToTopOf(playlist: Playlist, uris: string[]) {
+async function allowed(
+    playlist: Playlist,
+    items: PlaylistTrack[],
+    uris: string[],
+) {
+    await loadSongs(uris);
+    const index = new SongIndex();
+    items.forEach((item) => index.add(item.uri, songOfItem(item)));
+    const versions = uris.filter((uri) =>
+        index.hasOtherVersion(uri, cachedSong(uri)),
+    );
+    if (!versions.length || confirmedTwice(`${playlist.uri} ${versions}`)) {
+        return uris;
+    }
+    warnOtherVersion(playlist.name, versions.length);
+    return uris.filter((uri) => !versions.includes(uri));
+}
+
+export function addToPlaylist(
+    playlist: Playlist,
+    uris: string[],
+    { checkVersions, top }: AddOptions,
+) {
     queue = queue.then(async () => {
         try {
             const api = Spicetify.Platform.PlaylistAPI;
             const { items } = await api.getContents(playlist.uri);
-            const previous = items.filter((item) => uris.includes(item.uri));
+            let wanted =
+                checkVersions && getSettings().duplicates
+                    ? await allowed(playlist, items, uris)
+                    : uris;
 
-            await api.add(playlist.uri, uris, { before: 'start' });
-            if (previous.length) {
+            const previous = items.filter((item) => wanted.includes(item.uri));
+            if (!top) {
+                wanted = wanted.filter(
+                    (uri) => !previous.some((item) => item.uri == uri),
+                );
+            }
+            if (!wanted.length) {
+                return;
+            }
+
+            await api.add(
+                playlist.uri,
+                wanted,
+                top ? { before: 'start' } : { after: 'end' },
+            );
+            if (top && previous.length) {
                 await api.remove(
                     playlist.uri,
                     previous.map(({ uri, uid }) => ({ uri, uid })),
                 );
             }
 
-            if (getTarget()?.uri == playlist.uri) {
-                uris.forEach((uri) => saved.add(uri));
+            if (activeTarget()?.uri == playlist.uri) {
+                wanted.forEach((uri) => saved.add(uri, cachedSong(uri)));
                 schedulePaint();
             }
         } catch (error) {

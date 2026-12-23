@@ -1,3 +1,4 @@
+import { getSettings } from '../settings/index.js';
 import type { Playlist } from '../types/index.js';
 import { isPlaylist } from '../utils/index.js';
 
@@ -12,6 +13,10 @@ export function getTarget(): Playlist | null {
     } catch {
         return null;
     }
+}
+
+export function activeTarget() {
+    return getSettings().button ? getTarget() : null;
 }
 
 export function saveTarget(playlist: Playlist | null) {

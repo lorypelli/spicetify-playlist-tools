@@ -1,35 +1,55 @@
-import { getTarget } from '../playlist/target.js';
+import { activeTarget } from '../playlist/target.js';
+import { getSettings } from '../settings/index.js';
+import { songOfItem } from '../track/metadata.js';
 import { logError } from '../utils/index.js';
 import { schedulePaint } from './paint.js';
 import { saved } from './saved.js';
 
+const LIKED = 'liked';
+
 let unwatch: (() => void)[] = [];
 
+function destination() {
+    return activeTarget()?.uri ?? (getSettings().duplicates ? LIKED : null);
+}
+
+async function itemsOf(uri: string) {
+    if (uri != LIKED) {
+        return (await Spicetify.Platform.PlaylistAPI.getContents(uri)).items;
+    }
+    const liked = await Spicetify.Platform.LibraryAPI?.getTracks?.({
+        limit: Number.MAX_SAFE_INTEGER,
+    });
+    return liked?.items ?? [];
+}
+
 async function loadSaved() {
-    const uri = getTarget()?.uri;
+    const uri = destination();
     try {
-        const items = uri
-            ? (await Spicetify.Platform.PlaylistAPI.getContents(uri)).items
-            : [];
-        if (getTarget()?.uri != uri) {
+        const items = uri ? await itemsOf(uri) : [];
+        if (destination() != uri) {
             return;
         }
         saved.clear();
-        items.forEach((item) => saved.add(item.uri));
+        items.forEach((item) => saved.add(item.uri, songOfItem(item)));
     } catch (error) {
         logError(error);
     }
     schedulePaint();
 }
 
-export function watchTarget() {
+export function watchDestination() {
     unwatch.forEach((stop) => stop());
     unwatch = [];
     saved.clear();
 
-    const uri = getTarget()?.uri;
-    const events = Spicetify.Platform.PlaylistAPI.getEvents?.();
-    if (uri && events?.addListener) {
+    const uri = destination();
+    const api =
+        uri == LIKED
+            ? Spicetify.Platform.LibraryAPI
+            : Spicetify.Platform.PlaylistAPI;
+    const events = uri ? api?.getEvents?.() : null;
+    if (events?.addListener) {
         const listen = (
             name: string,
             callback: (event: { data?: { uri?: string } }) => void,
@@ -42,12 +62,17 @@ export function watchTarget() {
                     : () => events.removeListener?.(name, callback),
             );
         };
-        listen('update', () => loadSaved(), { uri });
-        listen('operation_complete', (event) => {
-            if (!event?.data?.uri || event.data.uri == uri) {
-                loadSaved();
-            }
-        });
+        if (uri == LIKED) {
+            listen('update', () => loadSaved());
+            listen('operation_complete', () => loadSaved());
+        } else if (uri) {
+            listen('update', () => loadSaved(), { uri });
+            listen('operation_complete', (event) => {
+                if (!event?.data?.uri || event.data.uri == uri) {
+                    loadSaved();
+                }
+            });
+        }
     }
 
     schedulePaint();

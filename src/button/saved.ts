@@ -1,1 +1,3 @@
-export const saved = new Set<string>();
+import { SongIndex } from '../track/versions.js';
+
+export const saved = new SongIndex();
