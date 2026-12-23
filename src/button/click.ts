@@ -13,9 +13,9 @@ function take(event: Event) {
 }
 
 function onClick(event: MouseEvent) {
-    const button = (event.target as Element).closest?.(
-        'button[aria-checked="false"]',
-    );
+    const button =
+        event.target instanceof Element &&
+        event.target.closest('button[aria-checked="false"]');
     const uri = button && songOfAddButton(button);
     if (!button || !uri) {
         return;

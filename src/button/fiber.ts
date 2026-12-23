@@ -1,15 +1,23 @@
 import { isTrack } from '../utils/index.js';
 
+type Props = {
+    curateDefault?: unknown;
+    curateUri?: unknown;
+    handleContextMenu?: (event: unknown) => void;
+    onChangesSaved?: unknown;
+    uri?: unknown;
+};
+
 type Fiber = {
-    memoizedProps?: Record<string, unknown>;
+    memoizedProps?: Props;
     return?: Fiber | null;
 };
 
 function* propsAround(button: Element) {
-    const key = Object.keys(button).find((k) => k.startsWith('__reactFiber$'));
-    let fiber: Fiber | null | undefined = key
-        ? (button as unknown as Record<string, Fiber>)[key]
-        : null;
+    const entry = Object.entries(button).find(([key]) =>
+        key.startsWith('__reactFiber$'),
+    );
+    let fiber: Fiber | null | undefined = entry?.[1];
     for (let depth = 0; fiber && depth < 40; depth++, fiber = fiber.return) {
         yield fiber.memoizedProps;
     }
@@ -31,7 +39,7 @@ export function openPlaylistPopup(button: Element, event: MouseEvent) {
     let open: ((event: unknown) => void) | null = null;
     for (const props of propsAround(button)) {
         if (!open && typeof props?.handleContextMenu == 'function') {
-            open = props.handleContextMenu as (event: unknown) => void;
+            open = props.handleContextMenu;
         }
         if (open && typeof props?.onChangesSaved == 'function') {
             open({
