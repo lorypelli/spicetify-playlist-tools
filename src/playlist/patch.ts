@@ -99,8 +99,9 @@ function patchCurate() {
         }
         await playlists.reduce(async (previous, uri) => {
             await previous;
-            const { name } =
-                await Spicetify.Platform.PlaylistAPI.getMetadata(uri);
+            const { name } = await Spicetify.Platform.PlaylistAPI.getMetadata(
+                uri,
+            ).catch(() => ({ name: 'your playlist' }));
             await addToPlaylist({ uri, name }, [item], { top });
         }, Promise.resolve());
         return result;
