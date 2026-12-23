@@ -42,3 +42,26 @@ export type Song = {
 export type Feature = 'button' | 'duplicates' | 'inPlace' | 'replace' | 'top';
 
 export type Settings = Record<Feature, boolean>;
+
+export type Strings = {
+    alreadyIn: (count: number, name: string) => string;
+    cannotAdd: string;
+    couldNotAdd: (name: string) => string;
+    couldNotLoad: string;
+    couldNotOpenMenu: string;
+    couldNotRemoveCopy: string;
+    couldNotRemoveVersion: string;
+    deselectAll: string;
+    duplicate: (name: string) => string;
+    noEditablePlaylist: string;
+    notAdded: (name: string) => string;
+    options: Record<Feature, { detail: string; name: string }>;
+    pickHint: string;
+    pickVersions: (name: string) => string;
+    replace: string;
+    stopUsing: string;
+    targetGone: (name: string) => string;
+    targetTitle: string;
+    use: string;
+    warnOtherVersion: (name: string, replace: boolean) => string;
+};
