@@ -1,0 +1,16 @@
+{
+    "name": "add-to-top",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "tsdown",
+        "format": "biome check --write"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.10",
+        "@types/react": "^19.0.0",
+        "tsdown": "^0.23.8",
+        "typescript": "^7.0.2"
+    },
+    "packageManager": "pnpm@12.25.0"
+}

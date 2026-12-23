@@ -1,0 +1,17 @@
+{
+    "compilerOptions": {
+        "jsx": "react",
+        "jsxFactory": "Spicetify.React.createElement",
+        "jsxFragmentFactory": "Spicetify.React.Fragment",
+        "lib": ["esnext", "dom", "dom.iterable"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "noEmit": true,
+        "skipLibCheck": true,
+        "strict": true,
+        "target": "esnext",
+        "types": []
+    },
+    "exclude": ["node_modules"],
+    "include": ["./**/*.ts", "./**/*.tsx"]
+}

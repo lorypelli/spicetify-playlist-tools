@@ -1,0 +1,88 @@
+// The parts of the Spicetify global that this extension uses.
+import type * as ReactTypes from 'react';
+import type { LibraryItem, PlaylistTrack, Position } from './index.js';
+
+type PlaylistEvents = {
+    addListener(
+        name: string,
+        callback: (event: { data?: { uri?: string } }) => void,
+        options?: { uri: string },
+    ): unknown;
+    removeListener?(name: string, callback: unknown): void;
+};
+
+declare global {
+    namespace Spicetify {
+        const React: typeof ReactTypes;
+        export import JSX = ReactTypes.JSX;
+
+        const Platform: {
+            CurationAPI?: {
+                curateItems?: (
+                    item: string,
+                    add?: string[],
+                    remove?: string[],
+                    ...rest: unknown[]
+                ) => Promise<unknown>;
+            };
+            PlaylistAPI: {
+                add(
+                    playlist: string,
+                    uris: string[],
+                    location?: Position,
+                    ...rest: unknown[]
+                ): Promise<unknown>;
+                getContents(uri: string): Promise<{ items: PlaylistTrack[] }>;
+                getEvents?(): PlaylistEvents | undefined;
+                getMetadata(uri: string): Promise<{
+                    canAdd?: boolean;
+                    isOwnedBySelf?: boolean;
+                    name: string;
+                }>;
+                remove(
+                    playlist: string,
+                    tracks: PlaylistTrack[],
+                ): Promise<unknown>;
+            };
+            RootlistAPI: {
+                getContents(): Promise<{ items: LibraryItem[] }>;
+            };
+        };
+
+        const LocalStorage: {
+            get(key: string): string | null;
+            remove(key: string): void;
+            set(key: string, value: string): void;
+        };
+
+        const Locale:
+            | { get?(key: string, ...args: unknown[]): string }
+            | undefined;
+
+        const ContextMenu: {
+            Item: new (
+                name: string,
+                onClick: (uris: string[]) => void,
+                shouldAdd: (uris: string[]) => boolean,
+            ) => { name: string; register(): void };
+        };
+
+        const Menu: {
+            Item: new (
+                name: string,
+                isEnabled: boolean,
+                onClick: () => void,
+            ) => { register(): void };
+        };
+
+        const PopupModal: {
+            display(options: {
+                content: import('react').ReactElement;
+                title: string;
+            }): void;
+            hide(): void;
+        };
+
+        function showNotification(message: string, isError?: boolean): void;
+    }
+}

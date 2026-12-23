@@ -1,0 +1,64 @@
+const tick = encodeURIComponent(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM3.5 8.2l1.2-1.2 2.1 2.1 4.5-4.5 1.2 1.2-5.7 5.7z'/></svg>",
+);
+
+const tickMask = `
+    mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,${tick}") center / contain no-repeat;
+`;
+
+const buttonStyles = `
+    button[data-add-to-top="added"] { opacity: 1 !important; position: relative; }
+    button[data-add-to-top="added"] > * { visibility: hidden; }
+    button[data-add-to-top="added"]::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 16px;
+        height: 16px;
+        background-color: var(--spice-button, #1ed760);
+        ${tickMask}
+    }
+`;
+
+const pickerStyles = `
+    .att-picker { display: flex; flex-direction: column; gap: 12px; }
+    .att-hint { margin: 0; color: var(--spice-subtext, #b3b3b3); font-size: 0.875rem; }
+    .att-search {
+        box-sizing: border-box; width: 100%; height: 40px; flex: 0 0 auto; padding: 0 12px;
+        border: 1px solid transparent; border-radius: 4px; color: var(--spice-text, #fff);
+        background: rgba(var(--spice-rgb-selected-row, 255, 255, 255), 0.1);
+    }
+    .att-search:focus { border-color: var(--spice-subtext, #b3b3b3); outline: none; }
+    .att-list { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; margin: 0 -8px; }
+    .att-row {
+        display: flex; flex: 0 0 auto; align-items: center; gap: 12px; width: 100%; padding: 8px;
+        border: 0; border-radius: 6px; background: transparent; color: var(--spice-text, #fff);
+        text-align: left; cursor: pointer; transition: background-color 0.15s;
+    }
+    .att-row:hover, .att-row:focus-visible { background: rgba(var(--spice-rgb-selected-row, 255, 255, 255), 0.1); }
+    .att-row:focus-visible { outline: 2px solid var(--spice-text, #fff); outline-offset: -2px; }
+    .att-row[aria-current] .att-name { color: var(--spice-button, #1ed760); }
+    .att-cover {
+        position: relative; display: flex; flex: 0 0 48px; align-items: center; justify-content: center;
+        height: 48px; border-radius: 4px; overflow: hidden;
+        background: var(--spice-card, #282828); color: var(--spice-subtext, #b3b3b3);
+    }
+    .att-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .att-liked { background: linear-gradient(135deg, #450af5, #c4efd9); color: #fff; }
+    .att-text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+    .att-name, .att-detail { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .att-name { font-size: 1rem; }
+    .att-detail { color: var(--spice-subtext, #b3b3b3); font-size: 0.8125rem; }
+    .att-check {
+        flex: 0 0 16px; height: 16px; margin-inline-end: 4px; background-color: var(--spice-button, #1ed760);
+        ${tickMask}
+    }
+`;
+
+export function injectStyles() {
+    const style = document.createElement('style');
+    style.textContent = buttonStyles + pickerStyles;
+    document.head.append(style);
+}

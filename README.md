@@ -33,3 +33,14 @@ Manually, copy `add-to-top.js` into your Spicetify `Extensions` folder, then run
 spicetify config extensions add-to-top.js
 spicetify apply
 ```
+
+## Development
+
+The source is in `src/`, written in TypeScript and TSX. `add-to-top.js` is built from it: commit both.
+
+```bash
+pnpm install
+pnpm build
+pnpm format
+pnpm tsc
+```

@@ -1,10 +1,10 @@
 {
-  "name": "Add to Top",
-  "description": "Make the + button save songs to the top of a playlist you choose, instead of Liked Songs.",
-  "preview": "preview.jpg",
-  "main": "add-to-top.js",
-  "readme": "README.md",
-  "branch": "main",
-  "authors": [{ "name": "lorypelli", "url": "https://github.com/lorypelli" }],
-  "tags": ["playlist", "add-to-playlist", "liked-songs"]
+    "name": "Add to Top",
+    "description": "Make the + button save songs to the top of a playlist you choose, instead of Liked Songs.",
+    "preview": "preview.jpg",
+    "main": "add-to-top.js",
+    "readme": "README.md",
+    "branch": "main",
+    "authors": [{ "name": "lorypelli", "url": "https://github.com/lorypelli" }],
+    "tags": ["playlist", "add-to-playlist", "liked-songs"]
 }
