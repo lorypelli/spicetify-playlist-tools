@@ -2,7 +2,7 @@
     "name": "Playlist Tools",
     "description": "Choose where the + button saves, keep new songs on top and spot songs you already have",
     "preview": "docs/preview.webp",
-    "main": "dist/playlist-tools.js",
+    "main": "dist/playlist-tools.mjs",
     "readme": "README.md",
     "branch": "main",
     "authors": [{ "name": "lorypelli", "url": "https://github.com/lorypelli" }],

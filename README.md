@@ -50,10 +50,10 @@ You can also right-click a playlist and pick **Use for the + button**. Until you
 
 From the Spicetify Marketplace, search for **Playlist Tools**.
 
-Manually, copy `dist/playlist-tools.js` into your Spicetify `Extensions` folder, then run:
+Manually, copy `dist/playlist-tools.mjs` into your Spicetify `Extensions` folder, then run:
 
 ```bash
-spicetify config extensions playlist-tools.js
+spicetify config extensions playlist-tools.mjs
 spicetify apply
 ```
 
@@ -69,7 +69,7 @@ The pictures above are rendered from the extension's own interface, with made-up
 
 ## Development
 
-The source is in `src/`, written in TypeScript and TSX. `dist/playlist-tools.js` is built from it by GitHub Actions on every push to `main`: commit only the sources, then run `git pull` to get the built file.
+The source is in `src/`, written in TypeScript and TSX. `dist/playlist-tools.mjs` is built from it by GitHub Actions on every push to `main`: commit only the sources, then run `git pull` to get the built file.
 
 ```bash
 pnpm install

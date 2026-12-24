@@ -24,12 +24,12 @@ jobs:
             - run: pnpm tsc
             - run: pnpm build
             - id: diff
-              run: git diff --quiet dist/playlist-tools.js || echo "changed=true" >> "$GITHUB_OUTPUT"
+              run: git add dist && git diff --cached --quiet || echo "changed=true" >> "$GITHUB_OUTPUT"
             - if: steps.diff.outputs.changed == 'true'
               run: git config user.name "github-actions[bot]"
             - if: steps.diff.outputs.changed == 'true'
               run: git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             - if: steps.diff.outputs.changed == 'true'
-              run: 'git commit -am "build: update playlist-tools.js"'
+              run: 'git commit -m "build: update playlist-tools.mjs"'
             - if: steps.diff.outputs.changed == 'true'
               run: git push
