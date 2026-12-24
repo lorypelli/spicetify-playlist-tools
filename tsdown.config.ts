@@ -2,7 +2,9 @@ import { execSync } from 'node:child_process';
 import { defineConfig } from 'tsdown';
 import manifest from './manifest.json' with { type: 'json' };
 
-const commit = execSync('git log -1 --format=%h :!dist :!docs :!*.md', {
+const paths = ['src/', 'pnpm-lock.yaml', 'tsdown.config.ts'].join(' ');
+
+const commit = execSync(`git log -1 --format=%h ${paths}`, {
     encoding: 'utf8',
 }).trim();
 
