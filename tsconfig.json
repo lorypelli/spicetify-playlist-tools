@@ -10,7 +10,7 @@
         "skipLibCheck": true,
         "strict": true,
         "target": "esnext",
-        "types": ["node"]
+        "types": ["node", "tsdown/client"]
     },
     "exclude": ["node_modules"],
     "include": ["./**/*.ts", "./**/*.tsx"]
