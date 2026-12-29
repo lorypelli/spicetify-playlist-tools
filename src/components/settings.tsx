@@ -1,5 +1,5 @@
 import { useSettings } from '../hooks/use-settings.js';
-import { likedSongs, t, translate } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import { getTarget } from '../playlist/target.js';
 import type { Feature, Settings } from '../types/index.js';
 import { SpotifyIcon } from './icon.js';
@@ -38,15 +38,12 @@ export function SettingsPanel({
                 <span className="att-text">
                     <span className="att-detail">{t().targetTitle}</span>
                     <span className="att-name">
-                        {getTarget()?.name || likedSongs()}
+                        {getTarget()?.name || t().likedSongs}
                     </span>
                 </span>
                 <span className="att-detail att-label">
                     <SpotifyIcon name="edit" />
-                    {translate(
-                        'web-player.aligned-curation.feedback.change-button',
-                        'Change',
-                    )}
+                    {t().change}
                 </span>
             </button>
             <div className="att-options">

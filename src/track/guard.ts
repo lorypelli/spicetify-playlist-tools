@@ -1,4 +1,4 @@
-import { addAnyway, t } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import { getSettings } from '../settings/index.js';
 import type { OldVersion, PlaylistTrack } from '../types/index.js';
 import { askToAdd, askWhich } from '../ui/confirm.js';
@@ -104,17 +104,19 @@ export async function withoutVersions(playlist: string, uris: string[]) {
 
         const { name } = await api.getMetadata(playlist);
         const old = oldVersions(items, uris, versions);
+        const rest = uris.filter((uri) => !versions.includes(uri));
         const remove = hasSeveral(old)
-            ? await askWhich(name, old)
+            ? await askWhich(name, old, rest.length > 0)
             : (await askToAdd(
                   t().alreadyIn(versions.length, name),
-                  old.length ? t().replace : addAnyway(),
+                  old.length ? t().replace : t().addAnyway,
+                  rest.length > 0,
               )) && old;
         if (remove) {
             markForReplace(playlist, remove);
             return uris;
         }
-        return uris.filter((uri) => !versions.includes(uri));
+        return rest;
     } catch {
         return uris;
     }

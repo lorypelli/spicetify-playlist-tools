@@ -1,6 +1,6 @@
 import { schedulePaint } from '../button/paint.js';
 import { saved } from '../button/saved.js';
-import { t, translate } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import { getSettings } from '../settings/index.js';
 import {
     approve,
@@ -107,10 +107,7 @@ function patchCurate() {
             const { name } = await Spicetify.Platform.PlaylistAPI.getMetadata(
                 uri,
             ).catch(() => ({
-                name: translate(
-                    'web-player.onboarding-checklist.task.spotify.create-playlist.example_playlist_name_1',
-                    'Your playlist',
-                ),
+                name: t().yourPlaylist,
             }));
             await addToPlaylist({ uri, name }, item, { top });
         }, Promise.resolve());

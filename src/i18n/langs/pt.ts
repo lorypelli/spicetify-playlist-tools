@@ -1,23 +1,30 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const pt: Strings = {
+    addAnyway: 'Adicionar mesmo assim',
+    addNewOnes: 'Adicionar os novos',
+    addTo: (name) => `Adicionar a “${name}”`,
+    addToPlaylist: 'Adicionar à playlist',
+    alreadyAdded: 'Já adicionado',
     alreadyIn: (count, name) =>
         count == 1
-            ? `Essa música já está em “${name}” em outra versão.`
-            : `${count} dessas músicas já estão em “${name}” em outra versão.`,
+            ? `“${name}” já tem outra versão dessa música.`
+            : `“${name}” já tem outra versão de ${count} dessas músicas.`,
+    change: 'Alterar',
     couldNotAdd: (name) => `Não foi possível adicionar a “${name}”`,
     couldNotLoad: 'Não foi possível carregar suas playlists.',
     couldNotRemoveVersion: 'Não foi possível remover a versão antiga',
     deselectAll: 'Desmarcar tudo',
-    duplicate: (name) => `Já está em ${name} em outra versão`,
+    dontAdd: 'Não adicionar',
+    duplicate: (name) => `Outra versão já está em “${name}”`,
+    findPlaylist: 'Procurar uma playlist',
+    likedSongs: 'Músicas Curtidas',
     noEditablePlaylist: 'Você não tem nenhuma playlist para adicionar músicas.',
+    noResults: (query) => `Nenhum resultado encontrado para “${query}”`,
     options: {
         button: {
             name: 'O botão + salva na sua playlist',
-            get detail() {
-                return `Se desativado, salva em “${likedSongs()}” como sempre.`;
-            },
+            detail: 'Quando desativado, salva em “Músicas Curtidas” como sempre.',
         },
         top: {
             name: 'Músicas novas vão para o topo',
@@ -33,16 +40,20 @@ export const pt: Strings = {
         },
         inPlace: {
             name: 'Manter a posição da música antiga',
-            detail: 'Se desativado, a nova vai para onde vão as músicas novas.',
+            detail: 'Quando desativado, a nova vai para onde vão as músicas novas.',
         },
     },
-    pickHint: 'As músicas que você salvar com + vão para a que você escolher.',
+    pickHint: 'As músicas que você salvar com + vão para a playlist escolhida.',
     pickVersions: (name) =>
         `“${name}” já tem outras versões. Escolha quais remover.`,
+    playlist: 'Playlist',
     replace: 'Substituir',
+    selectAll: 'Selecionar tudo',
+    songs: (count) => `${count} ${count == 1 ? 'música' : 'músicas'}`,
     stopUsing: 'Parar de usar no botão +',
     targetGone: (name) =>
-        `“${name}” não está mais disponível: agora + salva em “${likedSongs()}”`,
+        `“${name}” não está mais disponível: agora + salva em “Músicas Curtidas”`,
     targetTitle: 'Playlist do botão +',
     use: 'Usar no botão +',
+    yourPlaylist: 'Sua playlist',
 };

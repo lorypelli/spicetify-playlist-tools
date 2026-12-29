@@ -1,21 +1,28 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const en: Strings = {
+    addAnyway: 'Add anyway',
+    addNewOnes: 'Add new ones',
+    addTo: (name) => `Add to “${name}”`,
+    addToPlaylist: 'Add to playlist',
+    alreadyAdded: 'Already added',
     alreadyIn: (count, name) =>
         `${count == 1 ? 'This song is' : `${count} of these songs are`} already in “${name}” with another version.`,
+    change: 'Change',
     couldNotAdd: (name) => `Could not add to “${name}”`,
     couldNotLoad: 'Could not load your playlists.',
     couldNotRemoveVersion: 'Could not remove the old version',
     deselectAll: 'Deselect all',
-    duplicate: (name) => `Already in ${name} with another version`,
+    dontAdd: 'Don’t add',
+    duplicate: (name) => `Already in “${name}” with another version`,
+    findPlaylist: 'Find a playlist',
+    likedSongs: 'Liked Songs',
     noEditablePlaylist: 'You have no playlist you can add songs to.',
+    noResults: (query) => `No results found for “${query}”`,
     options: {
         button: {
             name: '+ button saves to your playlist',
-            get detail() {
-                return `When off, it saves to ${likedSongs()} as usual.`;
-            },
+            detail: 'When off, it saves to Liked Songs as usual.',
         },
         top: {
             name: 'New songs go to the top',
@@ -34,13 +41,17 @@ export const en: Strings = {
             detail: 'When off, the new one goes where new songs go.',
         },
     },
-    pickHint: 'Songs you save with + go to the one you pick.',
+    pickHint: 'Songs you save with + go to the playlist you pick.',
     pickVersions: (name) =>
         `“${name}” already has other versions. Pick the ones to remove.`,
+    playlist: 'Playlist',
     replace: 'Replace',
+    selectAll: 'Select all',
+    songs: (count) => `${count} ${count == 1 ? 'song' : 'songs'}`,
     stopUsing: 'Stop using for the + button',
     targetGone: (name) =>
-        `“${name}” is no longer available: + now saves to ${likedSongs()}`,
+        `“${name}” is no longer available: + now saves to Liked Songs`,
     targetTitle: 'Playlist for the + button',
     use: 'Use for the + button',
+    yourPlaylist: 'Your playlist',
 };

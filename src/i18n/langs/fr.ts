@@ -1,24 +1,31 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const fr: Strings = {
+    addAnyway: 'Ajouter quand même',
+    addNewOnes: 'Ajouter les nouveaux',
+    addTo: (name) => `Ajouter à la playlist « ${name} »`,
+    addToPlaylist: 'Ajouter à la playlist',
+    alreadyAdded: 'Déjà ajouté',
     alreadyIn: (count, name) =>
         count == 1
-            ? `Ce titre est déjà dans “${name}” dans une autre version.`
-            : `${count} de ces titres sont déjà dans “${name}” dans une autre version.`,
-    couldNotAdd: (name) => `Impossible d’ajouter à “${name}”`,
+            ? `« ${name} » contient déjà une autre version de ce titre.`
+            : `« ${name} » contient déjà une autre version de ${count} de ces titres.`,
+    change: 'Modifier',
+    couldNotAdd: (name) => `Impossible d’ajouter à « ${name} »`,
     couldNotLoad: 'Impossible de charger vos playlists.',
-    couldNotRemoveVersion: 'Impossible de retirer l’ancienne version',
+    couldNotRemoveVersion: 'Impossible de supprimer l’ancienne version',
     deselectAll: 'Tout désélectionner',
-    duplicate: (name) => `Déjà dans ${name} dans une autre version`,
+    dontAdd: 'Ne pas ajouter',
+    duplicate: (name) => `Une autre version est déjà dans « ${name} »`,
+    findPlaylist: 'Rechercher une playlist',
+    likedSongs: 'Titres likés',
     noEditablePlaylist:
         'Vous n’avez aucune playlist à laquelle ajouter des titres.',
+    noResults: (query) => `Aucun résultat pour « ${query} »`,
     options: {
         button: {
-            name: 'Le bouton + enregistre dans votre playlist',
-            get detail() {
-                return `Si désactivé, il enregistre dans “${likedSongs()}” comme d’habitude.`;
-            },
+            name: 'Le bouton + sauvegarde dans votre playlist',
+            detail: 'Lorsque cette option est désactivée, il sauvegarde dans « Titres likés » comme d’habitude.',
         },
         top: {
             name: 'Les nouveaux titres en haut',
@@ -26,25 +33,29 @@ export const fr: Strings = {
         },
         duplicates: {
             name: 'Repérer les autres versions d’un titre',
-            detail: 'Coche grise et avertissement avant d’enregistrer un doublon.',
+            detail: 'Coche grise et avertissement avant de sauvegarder un doublon.',
         },
         replace: {
             name: 'Remplacer l’autre version',
-            detail: 'Quand vous confirmez, l’ancienne est retirée. S’il y en a plusieurs, vous choisissez.',
+            detail: 'Quand vous confirmez, l’ancienne est supprimée. S’il y en a plusieurs, vous choisissez.',
         },
         inPlace: {
             name: 'Garder la place de l’ancien titre',
-            detail: 'Si désactivé, le nouveau va là où vont les nouveaux titres.',
+            detail: 'Lorsque cette option est désactivée, le nouveau va là où vont les nouveaux titres.',
         },
     },
     pickHint:
-        'Les titres enregistrés avec + vont dans la playlist que vous choisissez.',
+        'Les titres sauvegardés avec + vont dans la playlist que vous choisissez.',
     pickVersions: (name) =>
-        `“${name}” contient déjà d’autres versions. Choisissez celles à retirer.`,
+        `« ${name} » contient déjà d’autres versions. Choisissez celles à supprimer.`,
+    playlist: 'Playlist',
     replace: 'Remplacer',
+    selectAll: 'Tout sélectionner',
+    songs: (count) => `${count} ${count < 2 ? 'titre' : 'titres'}`,
     stopUsing: 'Ne plus utiliser pour le bouton +',
     targetGone: (name) =>
-        `“${name}” n’est plus disponible : + enregistre maintenant dans “${likedSongs()}”`,
+        `« ${name} » n’est plus disponible : + sauvegarde maintenant dans « Titres likés »`,
     targetTitle: 'Playlist pour le bouton +',
     use: 'Utiliser pour le bouton +',
+    yourPlaylist: 'Votre playlist',
 };

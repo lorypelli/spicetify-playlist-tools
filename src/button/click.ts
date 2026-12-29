@@ -1,4 +1,4 @@
-import { addAnyway, likedSongs, t } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import { addToPlaylist } from '../playlist/add.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
@@ -14,9 +14,9 @@ function take(event: Event) {
 }
 
 async function likeAnyway(uri: string) {
-    if (await askToAdd(t().alreadyIn(1, likedSongs()), addAnyway())) {
+    if (await askToAdd(t().alreadyIn(1, t().likedSongs), t().addAnyway)) {
         await Spicetify.Platform.LibraryAPI?.add({ uris: [uri] }).catch(() =>
-            showError(t().couldNotAdd(likedSongs())),
+            showError(t().couldNotAdd(t().likedSongs)),
         );
     }
 }

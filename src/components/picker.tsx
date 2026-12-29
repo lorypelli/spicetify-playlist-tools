@@ -1,6 +1,6 @@
 import { useAutoFocus } from '../hooks/use-autofocus.js';
 import { useSearch } from '../hooks/use-search.js';
-import { t, translate } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
 import { Cover } from './cover.js';
 import { Hint, SpotifyIcon } from './icon.js';
@@ -18,15 +18,11 @@ type RowProps = {
     playlist: LibraryPlaylist;
 };
 
-function describe({ totalLength }: LibraryPlaylist) {
+function describe({ totalLength = Number.NaN }: LibraryPlaylist) {
     if (!Number.isFinite(totalLength)) {
-        return translate('playlist', 'Playlist');
+        return t().playlist;
     }
-    return translate(
-        'tracklist-header.songs-counter',
-        `${totalLength} ${totalLength == 1 ? 'song' : 'songs'}`,
-        totalLength,
-    );
+    return t().songs(totalLength);
 }
 
 function PlaylistRow({ current, onSelect, playlist }: RowProps) {
@@ -56,7 +52,7 @@ export function Picker({ failed, onPick, playlists, selected }: PickerProps) {
         onPick(playlist);
     };
 
-    const find = translate('contextmenu.find-playlist', 'Find a playlist');
+    const find = t().findPlaylist;
 
     let message = '';
     if (failed) {
@@ -64,11 +60,7 @@ export function Picker({ failed, onPick, playlists, selected }: PickerProps) {
     } else if (!playlists.length) {
         message = t().noEditablePlaylist;
     } else if (!visible.length) {
-        message = translate(
-            'search.empty-results-title',
-            `No results found for "${query.trim()}"`,
-            query.trim(),
-        );
+        message = t().noResults(query.trim());
     }
 
     return (

@@ -1,6 +1,6 @@
 import { useSelection } from '../hooks/use-selection.js';
 import { useUnmount } from '../hooks/use-unmount.js';
-import { addAnyway, t, translate } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import type { OldVersion } from '../types/index.js';
 import { Actions } from './actions.js';
 import { Cover } from './cover.js';
@@ -8,11 +8,12 @@ import { Hint, leading } from './icon.js';
 
 type ChooserProps = {
     answer: (remove: OldVersion[] | null) => void;
+    others: boolean;
     text: string;
     versions: OldVersion[];
 };
 
-export function Chooser({ answer, text, versions }: ChooserProps) {
+export function Chooser({ answer, others, text, versions }: ChooserProps) {
     const { full, picked, toggle, toggleAll } = useSelection(
         versions.map(({ uid }) => uid),
     );
@@ -28,12 +29,7 @@ export function Chooser({ answer, text, versions }: ChooserProps) {
                     iconLeading={leading(full ? 'minus' : 'check')}
                     onClick={toggleAll}
                 >
-                    {full
-                        ? t().deselectAll
-                        : translate(
-                              'keyboard.shortcuts.description.selectAll',
-                              'Select all',
-                          )}
+                    {full ? t().deselectAll : t().selectAll}
                 </Spicetify.ReactComponent.ButtonTertiary>
             </div>
             <div className="att-list">
@@ -58,7 +54,8 @@ export function Chooser({ answer, text, versions }: ChooserProps) {
                 ))}
             </div>
             <Actions
-                action={picked.length ? t().replace : addAnyway()}
+                action={picked.length ? t().replace : t().addAnyway}
+                others={others}
                 onChoose={(add) =>
                     answer(
                         add

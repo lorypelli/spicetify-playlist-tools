@@ -1,23 +1,31 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const es: Strings = {
+    addAnyway: 'Añadir de todas formas',
+    addNewOnes: 'Añadir las nuevas',
+    addTo: (name) => `Añadir a “${name}”`,
+    addToPlaylist: 'Añadir a la lista',
+    alreadyAdded: 'Ya en la lista',
     alreadyIn: (count, name) =>
         count == 1
             ? `Esta canción ya está en “${name}” en otra versión.`
             : `${count} de estas canciones ya están en “${name}” en otra versión.`,
+    change: 'Cambiar',
     couldNotAdd: (name) => `No se ha podido añadir a “${name}”`,
-    couldNotLoad: 'No se han podido cargar tus playlists.',
+    couldNotLoad: 'No se han podido cargar tus listas.',
     couldNotRemoveVersion: 'No se ha podido eliminar la versión antigua',
-    deselectAll: 'Deseleccionar todo',
-    duplicate: (name) => `Ya está en ${name} en otra versión`,
-    noEditablePlaylist: 'No tienes ninguna playlist a la que añadir canciones.',
+    deselectAll: 'Deseleccionar todos',
+    dontAdd: 'No añadir',
+    duplicate: (name) => `Ya está en “${name}” en otra versión`,
+    findPlaylist: 'Buscar una lista',
+    likedSongs: 'Canciones que te gustan',
+    noEditablePlaylist: 'No tienes ninguna lista a la que añadir canciones.',
+    noResults: (query) =>
+        `No se ha encontrado ningún resultado para “${query}”`,
     options: {
         button: {
-            name: 'El botón + guarda en tu playlist',
-            get detail() {
-                return `Si lo desactivas, guarda en “${likedSongs()}” como siempre.`;
-            },
+            name: 'El botón + guarda en tu lista',
+            detail: 'Si lo desactivas, guarda en “Canciones que te gustan” como siempre.',
         },
         top: {
             name: 'Las canciones nuevas van arriba',
@@ -36,13 +44,17 @@ export const es: Strings = {
             detail: 'Si lo desactivas, la nueva va donde van las canciones nuevas.',
         },
     },
-    pickHint: 'Las canciones que guardes con + irán a la que elijas.',
+    pickHint: 'Las canciones que guardes con + irán a la lista que elijas.',
     pickVersions: (name) =>
         `“${name}” ya tiene otras versiones. Elige cuáles eliminar.`,
+    playlist: 'Lista',
     replace: 'Sustituir',
+    selectAll: 'Seleccionar todos',
+    songs: (count) => `${count} ${count == 1 ? 'canción' : 'canciones'}`,
     stopUsing: 'Dejar de usar para el botón +',
     targetGone: (name) =>
-        `“${name}” ya no está disponible: ahora + guarda en “${likedSongs()}”`,
-    targetTitle: 'Playlist para el botón +',
+        `“${name}” ya no está disponible: ahora + guarda en “Canciones que te gustan”`,
+    targetTitle: 'Lista para el botón +',
     use: 'Usar para el botón +',
+    yourPlaylist: 'Tu lista',
 };

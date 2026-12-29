@@ -9,8 +9,6 @@ import { pt } from './langs/pt.js';
 import { ru } from './langs/ru.js';
 import { zh } from './langs/zh.js';
 
-export { addAnyway, likedSongs, translate } from './spotify.js';
-
 const langs: Record<string, Strings> = { de, en, es, fr, it, ja, pt, ru, zh };
 
 export function t() {

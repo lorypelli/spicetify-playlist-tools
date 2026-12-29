@@ -1,23 +1,30 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const it: Strings = {
+    addAnyway: 'Aggiungi comunque',
+    addNewOnes: 'Aggiungi nuovi',
+    addTo: (name) => `Aggiungi a “${name}”`,
+    addToPlaylist: 'Aggiungi alla playlist',
+    alreadyAdded: 'Già aggiunto',
     alreadyIn: (count, name) =>
         count == 1
             ? `Di questo brano c’è già un’altra versione in “${name}”.`
-            : `Di ${count} di questi brani c’è già un’altra versione in “${name}”.`,
+            : `${count} di questi brani hanno già un’altra versione in “${name}”.`,
+    change: 'Modifica',
     couldNotAdd: (name) => `Impossibile aggiungere a “${name}”`,
     couldNotLoad: 'Impossibile caricare le tue playlist.',
     couldNotRemoveVersion: 'Impossibile rimuovere la vecchia versione',
     deselectAll: 'Deseleziona tutto',
-    duplicate: (name) => `C’è già un’altra versione in ${name}`,
+    dontAdd: 'Non aggiungere',
+    duplicate: (name) => `C’è già un’altra versione in “${name}”`,
+    findPlaylist: 'Trova una playlist',
+    likedSongs: 'Brani che ti piacciono',
     noEditablePlaylist: 'Non hai playlist a cui aggiungere brani.',
+    noResults: (query) => `Nessun risultato trovato per “${query}”`,
     options: {
         button: {
             name: 'Il pulsante + salva nella tua playlist',
-            get detail() {
-                return `Se disattivato, salva nei ${likedSongs()} come al solito.`;
-            },
+            detail: 'Se disattivato, salva nei Brani che ti piacciono come al solito.',
         },
         top: {
             name: 'Nuovi brani in cima',
@@ -36,13 +43,17 @@ export const it: Strings = {
             detail: 'Se disattivato, il nuovo va dove vanno i nuovi brani.',
         },
     },
-    pickHint: 'I brani che salvi con + vanno in quella che scegli.',
+    pickHint: 'I brani che salvi con + vanno nella playlist che scegli.',
     pickVersions: (name) =>
         `“${name}” contiene già altre versioni. Scegli quali rimuovere.`,
+    playlist: 'Playlist',
     replace: 'Sostituisci',
+    selectAll: 'Seleziona tutto',
+    songs: (count) => `${count} ${count == 1 ? 'brano' : 'brani'}`,
     stopUsing: 'Non usare più per il pulsante +',
     targetGone: (name) =>
-        `“${name}” non è più disponibile: ora + salva nei ${likedSongs()}`,
+        `“${name}” non è più disponibile: ora + salva nei Brani che ti piacciono`,
     targetTitle: 'Playlist per il pulsante +',
     use: 'Usa per il pulsante +',
+    yourPlaylist: 'La tua playlist',
 };

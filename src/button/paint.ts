@@ -1,4 +1,4 @@
-import { likedSongs, t, translate } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong, loadSongs } from '../track/metadata.js';
@@ -58,18 +58,14 @@ function paint() {
 }
 
 function tooltipFor(state: string | undefined) {
-    const name = activeTarget()?.name || likedSongs();
+    const name = activeTarget()?.name || t().likedSongs;
     if (state == 'added') {
-        return translate('contextmenu.add-to-playlist', 'Add to playlist');
+        return t().addToPlaylist;
     }
     if (state == 'duplicate') {
         return t().duplicate(name);
     }
-    return translate(
-        'web-player.assisted-curation.add-button.add-to-named',
-        `Add to ${name}`,
-        name,
-    );
+    return t().addTo(name);
 }
 
 function relabelTooltip() {

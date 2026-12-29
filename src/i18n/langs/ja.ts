@@ -1,23 +1,30 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const ja: Strings = {
+    addAnyway: 'このまま追加',
+    addNewOnes: '新しい曲を追加',
+    addTo: (name) => `「${name}」に追加`,
+    addToPlaylist: 'プレイリストに追加',
+    alreadyAdded: '追加済み',
     alreadyIn: (count, name) =>
         count == 1
-            ? `この曲は別のバージョンがすでに「${name}」にあります。`
-            : `このうち${count}曲は別のバージョンがすでに「${name}」にあります。`,
+            ? `この曲は別のバージョンがすでに「${name}」に追加されています。`
+            : `このうち${count}曲は、別のバージョンがすでに「${name}」に追加されています。`,
+    change: '変更',
     couldNotAdd: (name) => `「${name}」に追加できませんでした`,
     couldNotLoad: 'プレイリストを読み込めませんでした。',
     couldNotRemoveVersion: '古いバージョンを削除できませんでした',
     deselectAll: 'すべて選択解除',
-    duplicate: (name) => `別のバージョンがすでに${name}にあります`,
+    dontAdd: '追加しない',
+    duplicate: (name) => `別のバージョンがすでに「${name}」にあります`,
+    findPlaylist: 'プレイリストを検索',
+    likedSongs: 'お気に入りの曲',
     noEditablePlaylist: '曲を追加できるプレイリストがありません。',
+    noResults: (query) => `「${query}」に該当する結果は見つかりませんでした`,
     options: {
         button: {
             name: '+ボタンで自分のプレイリストに保存',
-            get detail() {
-                return `オフにすると、通常どおり「${likedSongs()}」に保存します。`;
-            },
+            detail: 'オフにすると、通常どおり「お気に入りの曲」に保存します。',
         },
         top: {
             name: '新しい曲を先頭に追加',
@@ -25,11 +32,11 @@ export const ja: Strings = {
         },
         duplicates: {
             name: '曲の別バージョンを検出',
-            detail: 'グレーのチェックと、重複を保存する前の警告を表示します。',
+            detail: 'グレーのチェックマークを表示し、重複する曲を保存する前に警告します。',
         },
         replace: {
             name: '別のバージョンを置き換える',
-            detail: '確認すると古い方を削除します。複数ある場合は選べます。',
+            detail: '確定すると古いバージョンを削除します。複数ある場合は選択できます。',
         },
         inPlace: {
             name: '古い曲の位置を保つ',
@@ -39,10 +46,14 @@ export const ja: Strings = {
     pickHint: '+で保存した曲は、選んだプレイリストに入ります。',
     pickVersions: (name) =>
         `「${name}」にはすでに別のバージョンがあります。削除するものを選んでください。`,
+    playlist: 'プレイリスト',
     replace: '置き換える',
+    selectAll: 'すべて選択',
+    songs: (count) => `${count}曲`,
     stopUsing: '+ボタンでの使用をやめる',
     targetGone: (name) =>
-        `「${name}」は利用できなくなりました。+は「${likedSongs()}」に保存します`,
+        `「${name}」は利用できなくなりました。+の保存先は「お気に入りの曲」になります`,
     targetTitle: '+ボタン用のプレイリスト',
     use: '+ボタンで使う',
+    yourPlaylist: 'あなたのプレイリスト',
 };

@@ -1,24 +1,31 @@
 import type { Strings } from '../../types/index.js';
-import { likedSongs } from '../spotify.js';
 
 export const de: Strings = {
+    addAnyway: 'Trotzdem hinzufügen',
+    addNewOnes: 'Neue hinzufügen',
+    addTo: (name) => `Zu „${name}“ hinzufügen`,
+    addToPlaylist: 'Zu Playlist hinzufügen',
+    alreadyAdded: 'Bereits hinzugefügt',
     alreadyIn: (count, name) =>
         count == 1
-            ? `Dieser Song ist bereits in einer anderen Version in „${name}“.`
-            : `${count} dieser Songs sind bereits in einer anderen Version in „${name}“.`,
+            ? `„${name}“ enthält bereits eine andere Version dieses Songs.`
+            : `„${name}“ enthält bereits andere Versionen von ${count} dieser Songs.`,
+    change: 'Ändern',
     couldNotAdd: (name) => `Hinzufügen zu „${name}“ nicht möglich`,
     couldNotLoad: 'Deine Playlists konnten nicht geladen werden.',
     couldNotRemoveVersion: 'Die alte Version konnte nicht entfernt werden',
     deselectAll: 'Auswahl aufheben',
-    duplicate: (name) => `Bereits in einer anderen Version in ${name}`,
+    dontAdd: 'Nicht hinzufügen',
+    duplicate: (name) => `Eine andere Version ist bereits in „${name}“`,
+    findPlaylist: 'Playlist suchen',
+    likedSongs: 'Lieblingssongs',
     noEditablePlaylist:
         'Du hast keine Playlist, zu der du Songs hinzufügen kannst.',
+    noResults: (query) => `Keine Suchergebnisse für „${query}“`,
     options: {
         button: {
             name: 'Der +-Button speichert in deiner Playlist',
-            get detail() {
-                return `Wenn deaktiviert, speichert er wie gewohnt in „${likedSongs()}“.`;
-            },
+            detail: 'Wenn deaktiviert, speichert er wie gewohnt in „Lieblingssongs“.',
         },
         top: {
             name: 'Neue Songs nach oben',
@@ -41,10 +48,14 @@ export const de: Strings = {
         'Songs, die du mit + speicherst, landen in der gewählten Playlist.',
     pickVersions: (name) =>
         `„${name}“ enthält bereits andere Versionen. Wähle aus, welche entfernt werden sollen.`,
+    playlist: 'Playlist',
     replace: 'Ersetzen',
+    selectAll: 'Alle auswählen',
+    songs: (count) => `${count} ${count == 1 ? 'Song' : 'Songs'}`,
     stopUsing: 'Nicht mehr für den +-Button verwenden',
     targetGone: (name) =>
-        `„${name}“ ist nicht mehr verfügbar: + speichert jetzt in „${likedSongs()}“`,
+        `„${name}“ ist nicht mehr verfügbar: + speichert jetzt in „Lieblingssongs“`,
     targetTitle: 'Playlist für den +-Button',
     use: 'Für den +-Button verwenden',
+    yourPlaylist: 'Deine Playlist',
 };

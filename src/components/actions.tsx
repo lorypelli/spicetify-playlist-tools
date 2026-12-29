@@ -1,12 +1,13 @@
-import { t, translate } from '../i18n/index.js';
+import { t } from '../i18n/index.js';
 import { leading } from './icon.js';
 
 type ActionsProps = {
     action: string;
+    others: boolean;
     onChoose: (add: boolean) => void;
 };
 
-export function Actions({ action, onChoose }: ActionsProps) {
+export function Actions({ action, others, onChoose }: ActionsProps) {
     const choose = (add: boolean) => {
         onChoose(add);
         Spicetify.PopupModal.hide();
@@ -15,13 +16,10 @@ export function Actions({ action, onChoose }: ActionsProps) {
     return (
         <div className="att-actions">
             <Spicetify.ReactComponent.ButtonTertiary
-                iconLeading={leading('x')}
+                iconLeading={leading(others ? 'check' : 'x')}
                 onClick={() => choose(false)}
             >
-                {translate(
-                    'playlist.edit-details.private-confirmation.cancel',
-                    'Cancel',
-                )}
+                {others ? t().addNewOnes : t().dontAdd}
             </Spicetify.ReactComponent.ButtonTertiary>
             <Spicetify.ReactComponent.ButtonPrimary
                 iconLeading={leading(
