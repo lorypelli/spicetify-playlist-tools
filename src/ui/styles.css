@@ -1,7 +1,4 @@
-button[aria-checked="false"]:is(
-    [data-playlist-tools="added"],
-    [data-playlist-tools="duplicate"]
-) {
+button:is([data-playlist-tools="added"], [data-playlist-tools="duplicate"]) {
     opacity: 1;
     position: relative;
 }
@@ -26,9 +23,9 @@ button:is(
 
 button:is(
     [data-playlist-tools="added"],
-    [data-playlist-tools="duplicate"],
-    [aria-checked="true"][data-playlist-tools="ready"]
-)::after {
+    [data-playlist-tools="duplicate"]
+)::after,
+button[aria-checked="true"][data-playlist-tools="ready"]::after {
     content: "";
     position: absolute;
     inset: 0;
