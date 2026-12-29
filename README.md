@@ -20,19 +20,19 @@ A [Spicetify](https://spicetify.app) extension for your playlists: choose where 
 
 ### Your playlist on the + button
 
-<img src="docs/picker.png" width="520" alt="The playlist picker, with a search box and the chosen playlist highlighted">
+<img src="docs/picker.png" width="520" alt="The playlist picker, with a search box, Liked Songs first and the chosen playlist highlighted">
 
 **+** saves to the playlist you choose instead of Liked Songs, in track lists and in the player bar.
 
 ### No accidental copies
 
-<img src="docs/duplicate.png" width="520" alt="A window saying the song is already in the playlist with another version, with Cancel and Add anyway">
+<img src="docs/duplicate.png" width="520" alt="A window saying the song is already in the playlist with another version, with Don’t add and Add anyway">
 
 Adding another version of a song you have, from the **+** button or from Spotify's **Add to playlist**, asks first: a window offers **Add anyway** or **Cancel**.
 
 Turn on **Replace the other version** and confirming adds the new one and removes the old one, instead of keeping both. If the playlist has more than one other version, a window lists them all selected, so you can untick the ones to keep. With **Keep the old song’s spot** on, the new one goes where the old one was; otherwise it goes where new songs go. Both are off by default and do not apply to Liked Songs.
 
-<img src="docs/replace.png" width="520" alt="A window listing two other versions of a song, both ticked, with Deselect all, Cancel and Replace">
+<img src="docs/replace.png" width="520" alt="A window listing two other versions of a song, both ticked, with Deselect all, Don’t add and Replace">
 
 ### Newest first
 
@@ -42,9 +42,9 @@ Songs go to position 1, also when you add them from Spotify's own menus.
 
 Open your profile menu and pick **Playlist Tools**. Choose the playlist and turn each feature on or off; all of them are on by default except **Replace the other version** and **Keep the old song’s spot**.
 
-<img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and five switches">
+<img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and its switches">
 
-You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the ticks refer to Liked Songs. To go back to Liked Songs, turn off **+ button saves to your playlist**.
+You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the ticks refer to Liked Songs. To go back to Liked Songs, pick it in the list.
 
 ## Install
 

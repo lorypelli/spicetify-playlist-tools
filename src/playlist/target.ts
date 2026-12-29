@@ -1,5 +1,4 @@
 import { t } from '../i18n/index.js';
-import { getSettings } from '../settings/index.js';
 import type { Playlist } from '../types/index.js';
 import { isPlaylist, showWarning } from '../utils/index.js';
 import { editablePlaylists } from './library.js';
@@ -28,10 +27,6 @@ function sharedTarget() {
 
 export function getTarget() {
     return validPlaylist(stored());
-}
-
-export function activeTarget() {
-    return getSettings().button ? getTarget() : null;
 }
 
 export function saveTarget(playlist: Playlist | null) {

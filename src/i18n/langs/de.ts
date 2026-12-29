@@ -23,10 +23,6 @@ export const de: Strings = {
         'Du hast keine Playlist, zu der du Songs hinzufügen kannst.',
     noResults: (query) => `Keine Suchergebnisse für „${query}“`,
     options: {
-        button: {
-            name: 'Der +-Button speichert in deiner Playlist',
-            detail: 'Wenn deaktiviert, speichert er wie gewohnt in „Lieblingssongs“.',
-        },
         top: {
             name: 'Neue Songs nach oben',
             detail: 'Mit + und mit den Menüs von Spotify.',

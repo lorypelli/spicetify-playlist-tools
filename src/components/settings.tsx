@@ -5,7 +5,6 @@ import type { Feature, Settings } from '../types/index.js';
 import { SpotifyIcon } from './icon.js';
 
 const features: [Feature, string][] = [
-    ['button', 'plus-alt'],
     ['top', 'chart-up'],
     ['duplicates', 'check-alt-fill'],
     ['replace', 'repeat'],
@@ -28,12 +27,7 @@ export function SettingsPanel({
 
     return (
         <div className="pt-picker">
-            <button
-                type="button"
-                className="pt-row"
-                disabled={!settings.button}
-                onClick={onChooseTarget}
-            >
+            <button type="button" className="pt-row" onClick={onChooseTarget}>
                 <SpotifyIcon name={getTarget() ? 'playlist' : 'heart-active'} />
                 <span className="pt-text">
                     <span className="pt-detail">{t().targetTitle}</span>

@@ -23,10 +23,6 @@ export const fr: Strings = {
         'Vous n’avez aucune playlist à laquelle ajouter des titres.',
     noResults: (query) => `Aucun résultat pour « ${query} »`,
     options: {
-        button: {
-            name: 'Le bouton + sauvegarde dans votre playlist',
-            detail: 'Lorsque cette option est désactivée, il sauvegarde dans « Titres likés » comme d’habitude.',
-        },
         top: {
             name: 'Les nouveaux titres en haut',
             detail: 'Avec + et avec les menus de Spotify.',

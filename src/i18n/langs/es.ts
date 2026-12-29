@@ -23,10 +23,6 @@ export const es: Strings = {
     noResults: (query) =>
         `No se ha encontrado ningún resultado para “${query}”`,
     options: {
-        button: {
-            name: 'El botón + guarda en tu lista',
-            detail: 'Si lo desactivas, guarda en “Canciones que te gustan” como siempre.',
-        },
         top: {
             name: 'Las canciones nuevas van arriba',
             detail: 'Con + y con los menús de Spotify.',

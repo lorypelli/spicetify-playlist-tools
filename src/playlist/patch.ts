@@ -10,7 +10,7 @@ import {
 } from '../track/guard.js';
 import { isPlaylist, isTrack, showWarning } from '../utils/index.js';
 import { addToPlaylist } from './add.js';
-import { activeTarget } from './target.js';
+import { getTarget } from './target.js';
 
 function patchAdd() {
     const api = Spicetify.Platform.PlaylistAPI;
@@ -97,7 +97,7 @@ function patchCurate() {
         if (!playlists.length || others.length || remove.length) {
             result = await originalCurate(item, others, remove, ...rest);
         }
-        const target = activeTarget();
+        const target = getTarget();
         if (target && remove.includes(target.uri)) {
             saved.remove(item);
             schedulePaint();

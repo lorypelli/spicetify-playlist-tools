@@ -20,10 +20,6 @@ export const en: Strings = {
     noEditablePlaylist: 'You have no playlist you can add songs to.',
     noResults: (query) => `No results found for “${query}”`,
     options: {
-        button: {
-            name: '+ button saves to your playlist',
-            detail: 'When off, it saves to Liked Songs as usual.',
-        },
         top: {
             name: 'New songs go to the top',
             detail: 'With + and with Spotify’s own menus.',

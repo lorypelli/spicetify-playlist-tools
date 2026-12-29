@@ -1,4 +1,4 @@
-import { activeTarget, checkTarget } from '../playlist/target.js';
+import { checkTarget, getTarget } from '../playlist/target.js';
 import { songOfItem } from '../track/metadata.js';
 import { schedulePaint } from './paint.js';
 import { saved } from './saved.js';
@@ -8,7 +8,7 @@ const LIKED = 'liked';
 let unwatch: (() => void)[] = [];
 
 function destination() {
-    return activeTarget()?.uri || LIKED;
+    return getTarget()?.uri || LIKED;
 }
 
 async function itemsOf(uri: string) {
@@ -76,9 +76,9 @@ export function watchDestination() {
 }
 
 async function recheckTarget() {
-    const before = activeTarget()?.uri;
+    const before = getTarget()?.uri;
     await checkTarget();
-    if (activeTarget()?.uri != before) {
+    if (getTarget()?.uri != before) {
         watchDestination();
     }
 }

@@ -22,10 +22,6 @@ export const zh: Strings = {
     noEditablePlaylist: '你没有可以添加歌曲的歌单。',
     noResults: (query) => `未找到“${query}”的相关结果`,
     options: {
-        button: {
-            name: '+ 按钮收藏到你的歌单',
-            detail: '关闭时，照常收藏到“已点赞的歌曲”。',
-        },
         top: {
             name: '新歌曲排在最前面',
             detail: '适用于 + 按钮和 Spotify 自带菜单。',

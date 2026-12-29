@@ -1,5 +1,8 @@
 type Images = { url: string }[];
 
+export const LIKED_COVER =
+    'https://misc.scdn.co/liked-songs/liked-songs-64.jpg';
+
 function Icon({ path }: { path: string }) {
     return (
         <svg

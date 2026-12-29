@@ -6,7 +6,7 @@ import { cachedSong } from '../track/metadata.js';
 import type { Playlist } from '../types/index.js';
 import { showCurated } from '../ui/curated.js';
 import { showError } from '../utils/index.js';
-import { activeTarget } from './target.js';
+import { getTarget } from './target.js';
 
 type AddOptions = {
     checkVersions?: boolean;
@@ -58,7 +58,7 @@ export function addToPlaylist(
             if (notify) {
                 showCurated('added', playlist.name, playlist.uri);
             }
-            if (activeTarget()?.uri == playlist.uri) {
+            if (getTarget()?.uri == playlist.uri) {
                 saved.add(uri, cachedSong(uri));
                 schedulePaint();
             }

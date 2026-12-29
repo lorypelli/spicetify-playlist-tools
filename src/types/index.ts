@@ -39,7 +39,7 @@ export type Song = {
     name: string;
 };
 
-export type Feature = 'button' | 'duplicates' | 'inPlace' | 'replace' | 'top';
+export type Feature = 'duplicates' | 'inPlace' | 'replace' | 'top';
 
 export type Settings = Record<Feature, boolean>;
 

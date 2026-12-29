@@ -1,7 +1,6 @@
 import { t } from '../i18n/index.js';
 import { editablePlaylists } from '../playlist/library.js';
 import { getTarget } from '../playlist/target.js';
-import { getSettings } from '../settings/index.js';
 import type { Playlist } from '../types/index.js';
 import { openSettings, setTarget } from './settings.js';
 
@@ -37,7 +36,7 @@ export function registerMenus() {
         t().use,
         toggleTarget,
         (uris) => {
-            if (!getSettings().button || uris.length != 1) {
+            if (uris.length != 1) {
                 return false;
             }
             const current = getTarget()?.uri == uris[0];

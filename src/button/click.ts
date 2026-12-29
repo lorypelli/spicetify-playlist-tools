@@ -1,6 +1,6 @@
 import { t } from '../i18n/index.js';
 import { addToPlaylist } from '../playlist/add.js';
-import { activeTarget } from '../playlist/target.js';
+import { getTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong } from '../track/metadata.js';
 import type { Playlist } from '../types/index.js';
@@ -66,7 +66,7 @@ function onClick(event: MouseEvent) {
     }
 
     take(event);
-    const target = activeTarget();
+    const target = getTarget();
     const has = saved.has(uri);
     if (target && has) {
         removeFrom(target, uri);

@@ -22,10 +22,6 @@ export const ja: Strings = {
     noEditablePlaylist: '曲を追加できるプレイリストがありません。',
     noResults: (query) => `「${query}」に該当する結果は見つかりませんでした`,
     options: {
-        button: {
-            name: '+ボタンで自分のプレイリストに保存',
-            detail: 'オフにすると、通常どおり「お気に入りの曲」に保存します。',
-        },
         top: {
             name: '新しい曲を先頭に追加',
             detail: '+とSpotifyのメニューの両方が対象です。',

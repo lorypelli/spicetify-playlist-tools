@@ -22,10 +22,6 @@ export const it: Strings = {
     noEditablePlaylist: 'Non hai playlist a cui aggiungere brani.',
     noResults: (query) => `Nessun risultato trovato per “${query}”`,
     options: {
-        button: {
-            name: 'Il pulsante + salva nella tua playlist',
-            detail: 'Se disattivato, salva nei Brani che ti piacciono come al solito.',
-        },
         top: {
             name: 'Nuovi brani in cima',
             detail: 'Con + e con i menu di Spotify.',

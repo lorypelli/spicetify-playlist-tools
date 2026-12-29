@@ -2,7 +2,7 @@ import { useAutoFocus } from '../hooks/use-autofocus.js';
 import { useSearch } from '../hooks/use-search.js';
 import { t } from '../i18n/index.js';
 import type { LibraryPlaylist, Playlist } from '../types/index.js';
-import { Cover } from './cover.js';
+import { Cover, LIKED_COVER } from './cover.js';
 import { Hint, SpotifyIcon } from './icon.js';
 
 type PickerProps = {
@@ -36,7 +36,9 @@ function PlaylistRow({ current, onSelect, playlist }: RowProps) {
             <Cover images={playlist.images} />
             <span className="pt-text">
                 <span className="pt-name">{playlist.name}</span>
-                <span className="pt-detail">{describe(playlist)}</span>
+                {playlist.uri && (
+                    <span className="pt-detail">{describe(playlist)}</span>
+                )}
             </span>
             {current && <span className="pt-check" />}
         </button>
@@ -44,7 +46,16 @@ function PlaylistRow({ current, onSelect, playlist }: RowProps) {
 }
 
 export function Picker({ failed, onPick, playlists, selected }: PickerProps) {
-    const { needle, query, setQuery, visible } = useSearch(playlists);
+    const liked: LibraryPlaylist = {
+        images: [{ url: LIKED_COVER }],
+        name: t().likedSongs,
+        type: 'playlist',
+        uri: '',
+    };
+    const { needle, query, setQuery, visible } = useSearch([
+        liked,
+        ...playlists,
+    ]);
     const search = useAutoFocus<HTMLInputElement>();
 
     const select = (playlist: Playlist) => {
@@ -87,7 +98,7 @@ export function Picker({ failed, onPick, playlists, selected }: PickerProps) {
                 {visible.map((playlist) => (
                     <PlaylistRow
                         key={playlist.uri}
-                        current={playlist.uri == selected}
+                        current={playlist.uri == (selected || '')}
                         onSelect={() => select(playlist)}
                         playlist={playlist}
                     />

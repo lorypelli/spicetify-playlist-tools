@@ -1,6 +1,4 @@
-import { Cover } from '../components/cover.js';
-
-const LIKED_COVER = 'https://misc.scdn.co/liked-songs/liked-songs-64.jpg';
+import { Cover, LIKED_COVER } from '../components/cover.js';
 
 export async function showCurated(
     change: 'added' | 'removed',
