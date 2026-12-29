@@ -2,8 +2,8 @@ import { t } from '../i18n/index.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong, loadSongs } from '../track/metadata.js';
-import type { Playlist, Settings } from '../types/index.js';
-import { isSearchButton, songOfAddButton } from './fiber.js';
+import type { Settings } from '../types/index.js';
+import { ADD_BUTTON, songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
 let painting = false;
@@ -11,17 +11,13 @@ let painting = false;
 function stateOf(
     button: HTMLButtonElement,
     settings: Settings,
-    target: Playlist | null,
     unknown: Set<string>,
 ) {
-    if (button.getAttribute('aria-checked') != 'false') {
-        return;
-    }
     const uri = songOfAddButton(button);
     if (!uri) {
         return;
     }
-    if (target && saved.has(uri)) {
+    if (saved.has(uri)) {
         return 'added';
     }
     if (settings.duplicates) {
@@ -32,24 +28,23 @@ function stateOf(
             return 'duplicate';
         }
     }
-    return target ? 'ready' : undefined;
+    return 'ready';
 }
 
 function paint() {
     const settings = getSettings();
-    const target = activeTarget();
     const unknown = new Set<string>();
     document
-        .querySelectorAll<HTMLButtonElement>('button[aria-checked]')
+        .querySelectorAll<HTMLButtonElement>(ADD_BUTTON)
         .forEach((button) => {
-            const state = stateOf(button, settings, target, unknown);
-            if (button.dataset.addToTop == state) {
+            const state = stateOf(button, settings, unknown);
+            if (button.dataset.playlistTools == state) {
                 return;
             }
             if (state) {
-                button.dataset.addToTop = state;
+                button.dataset.playlistTools = state;
             } else {
-                delete button.dataset.addToTop;
+                delete button.dataset.playlistTools;
             }
         });
     if (unknown.size) {
@@ -57,14 +52,10 @@ function paint() {
     }
 }
 
-function tooltipFor(button: HTMLButtonElement) {
-    const state = button.dataset.addToTop;
+function tooltipFor(state: string | undefined) {
     const name = activeTarget()?.name || t().likedSongs;
-    if (state == 'added' && isSearchButton(button)) {
-        return t().removeFrom(name);
-    }
     if (state == 'added') {
-        return t().addToPlaylist;
+        return t().removeFrom(name);
     }
     if (state == 'duplicate') {
         return t().duplicate(name);
@@ -74,12 +65,12 @@ function tooltipFor(button: HTMLButtonElement) {
 
 function relabelTooltip() {
     const button = document.querySelector<HTMLButtonElement>(
-        'button[data-add-to-top]:hover, button[data-add-to-top]:focus-visible',
+        'button[data-playlist-tools]:hover, button[data-playlist-tools]:focus-visible',
     );
     if (!button) {
         return;
     }
-    const text = tooltipFor(button);
+    const text = tooltipFor(button.dataset.playlistTools);
     document.querySelectorAll('[role="tooltip"]').forEach((tooltip) => {
         const node = tooltip.firstChild;
         if (

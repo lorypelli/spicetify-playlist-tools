@@ -29,16 +29,16 @@ function PlaylistRow({ current, onSelect, playlist }: RowProps) {
     return (
         <button
             type="button"
-            className="att-row"
+            className="pt-row"
             aria-current={current || undefined}
             onClick={onSelect}
         >
             <Cover images={playlist.images} />
-            <span className="att-text">
-                <span className="att-name">{playlist.name}</span>
-                <span className="att-detail">{describe(playlist)}</span>
+            <span className="pt-text">
+                <span className="pt-name">{playlist.name}</span>
+                <span className="pt-detail">{describe(playlist)}</span>
             </span>
-            {current && <span className="att-check" />}
+            {current && <span className="pt-check" />}
         </button>
     );
 }
@@ -64,14 +64,14 @@ export function Picker({ failed, onPick, playlists, selected }: PickerProps) {
     }
 
     return (
-        <div className="att-picker">
+        <div className="pt-picker">
             <Hint icon="plus-alt">{t().pickHint}</Hint>
-            <div className="att-field">
+            <div className="pt-field">
                 <SpotifyIcon name="search" />
                 <input
                     ref={search}
                     type="search"
-                    className="att-search"
+                    className="pt-search"
                     placeholder={find}
                     aria-label={find}
                     value={query}
@@ -83,7 +83,7 @@ export function Picker({ failed, onPick, playlists, selected }: PickerProps) {
                     }}
                 />
             </div>
-            <div className="att-list">
+            <div className="pt-list">
                 {visible.map((playlist) => (
                     <PlaylistRow
                         key={playlist.uri}

@@ -1,89 +1,112 @@
 button[aria-checked="false"]:is(
-    [data-add-to-top="added"],
-    [data-add-to-top="duplicate"]
+    [data-playlist-tools="added"],
+    [data-playlist-tools="duplicate"]
 ) {
     opacity: 1;
     position: relative;
 }
 
-button:is([data-add-to-top="added"], [data-add-to-top="duplicate"]) > * {
+button[aria-checked="true"][data-playlist-tools="ready"] {
+    position: relative;
+}
+
+[role="row"]:not(:hover, :focus-within)
+    button[aria-checked="true"][data-playlist-tools="ready"] {
+    opacity: 0;
+}
+
+button:is(
+        [data-playlist-tools="added"],
+        [data-playlist-tools="duplicate"],
+        [aria-checked="true"][data-playlist-tools="ready"]
+    )
+    > * {
     visibility: hidden;
 }
 
-button:is([data-add-to-top="added"], [data-add-to-top="duplicate"])::after {
+button:is(
+    [data-playlist-tools="added"],
+    [data-playlist-tools="duplicate"],
+    [aria-checked="true"][data-playlist-tools="ready"]
+)::after {
     content: "";
     position: absolute;
     inset: 0;
     background-color: var(--spice-button);
 }
 
-button[data-add-to-top="duplicate"]::after {
+button[data-playlist-tools="duplicate"]::after {
     background-color: var(--spice-subtext);
 }
 
-button[data-add-to-top="added"]::after,
-button[data-add-to-top="duplicate"]::after,
-.att-check {
-    mask: var(--att-tick) center / 1rem no-repeat;
+button[aria-checked="true"][data-playlist-tools="ready"]::after {
+    background-color: var(--spice-subtext);
+    mask: var(--pt-plus) center / 1rem no-repeat;
 }
 
-.att-picker,
-.att-list,
-.att-options,
-.att-text {
+button[data-playlist-tools="added"]::after,
+button[data-playlist-tools="duplicate"]::after,
+.pt-check {
+    mask: var(--pt-tick) center / 1rem no-repeat;
+}
+
+.pt-picker,
+.pt-list,
+.pt-options,
+.pt-text {
     display: flex;
     flex-direction: column;
 }
 
-.att-picker {
+.pt-picker {
     gap: 0.75rem;
 }
 
-.att-options {
+.pt-options {
     gap: 1rem;
 }
 
-.att-text {
+.pt-text {
     flex: 1;
     min-width: 0;
 }
 
-.att-list {
+.pt-list {
     gap: 1rem;
     max-height: 50vh;
     overflow-y: auto;
 }
 
-.att-row,
-.att-option,
-.att-actions,
-.att-hint,
-.att-label {
+.pt-row,
+.pt-option,
+.pt-actions,
+.pt-hint,
+.pt-label {
     display: flex;
     flex-shrink: 0;
     align-items: center;
     gap: 0.75rem;
 }
 
-.att-actions {
+.pt-actions {
     justify-content: flex-end;
 }
 
-.att-icon {
+.pt-icon {
     flex-shrink: 0;
 }
 
-.att-field {
+.pt-field {
     display: grid;
     grid-template-columns: 2.5rem 1fr;
     align-items: center;
 }
 
-.att-field > * {
+.pt-field > * {
     grid-row: 1;
 }
 
-.att-field .att-icon {
+.pt-field .pt-icon {
     grid-column: 1;
     justify-self: center;
     color: var(--spice-subtext);
@@ -91,7 +114,7 @@ button[data-add-to-top="duplicate"]::after,
     z-index: 1;
 }
 
-.att-row {
+.pt-row {
     border: 0;
     border-radius: 0.25rem;
     background: none;
@@ -100,32 +123,32 @@ button[data-add-to-top="duplicate"]::after,
     cursor: pointer;
 }
 
-.att-row:hover {
+.pt-row:hover {
     opacity: 0.7;
 }
 
-.att-row:disabled {
+.pt-row:disabled {
     opacity: 0.4;
     pointer-events: none;
 }
 
-.att-row[aria-current] .att-name {
+.pt-row[aria-current] .pt-name {
     color: var(--spice-button);
 }
 
-.att-row :is(.att-name, .att-detail) {
+.pt-row :is(.pt-name, .pt-detail) {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.att-hint,
-.att-detail {
+.pt-hint,
+.pt-detail {
     color: var(--spice-subtext);
     font-size: 0.875rem;
 }
 
-.att-search {
+.pt-search {
     grid-column: 1 / -1;
     height: 2.5rem;
     text-align: center;
@@ -135,7 +158,7 @@ button[data-add-to-top="duplicate"]::after,
     color: inherit;
 }
 
-.att-cover {
+.pt-cover {
     position: relative;
     display: grid;
     flex: 0 0 3rem;
@@ -147,7 +170,13 @@ button[data-add-to-top="duplicate"]::after,
     color: var(--spice-subtext);
 }
 
-.att-cover img {
+.pt-snack .pt-cover {
+    flex-basis: 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.pt-cover img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -155,12 +184,12 @@ button[data-add-to-top="duplicate"]::after,
     object-fit: cover;
 }
 
-.att-check {
+.pt-check {
     flex: 0 0 1rem;
     height: 1rem;
     background-color: var(--spice-button);
 }
 
-.att-pick {
+.pt-pick {
     accent-color: var(--spice-button);
 }

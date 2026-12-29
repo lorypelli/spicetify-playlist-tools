@@ -1,3 +1,4 @@
+import { useHoldEvents } from '../hooks/use-hold-events.js';
 import { useSelection } from '../hooks/use-selection.js';
 import { useUnmount } from '../hooks/use-unmount.js';
 import { t } from '../i18n/index.js';
@@ -18,12 +19,13 @@ export function Chooser({ answer, others, text, versions }: ChooserProps) {
         versions.map(({ uid }) => uid),
     );
 
+    useHoldEvents();
     useUnmount(() => answer(null));
 
     return (
-        <div className="att-picker">
+        <div className="pt-picker">
             <Hint icon="exclamation-circle">{text}</Hint>
-            <div className="att-actions">
+            <div className="pt-actions">
                 <Spicetify.ReactComponent.ButtonTertiary
                     buttonSize="sm"
                     iconLeading={leading(full ? 'minus' : 'check')}
@@ -32,19 +34,19 @@ export function Chooser({ answer, others, text, versions }: ChooserProps) {
                     {full ? t().deselectAll : t().selectAll}
                 </Spicetify.ReactComponent.ButtonTertiary>
             </div>
-            <div className="att-list">
+            <div className="pt-list">
                 {versions.map(({ album, name, position, uid }) => (
-                    <label key={uid} className="att-row">
+                    <label key={uid} className="pt-row">
                         <Cover images={album?.images} />
-                        <span className="att-text">
-                            <span className="att-name">{name}</span>
-                            <span className="att-detail">
+                        <span className="pt-text">
+                            <span className="pt-name">{name}</span>
+                            <span className="pt-detail">
                                 {album?.name} · #{position}
                             </span>
                         </span>
                         <input
                             type="checkbox"
-                            className="att-pick"
+                            className="pt-pick"
                             checked={picked.includes(uid)}
                             onChange={(event) =>
                                 toggle(uid, event.target.checked)

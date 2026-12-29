@@ -1,5 +1,4 @@
 import { activeTarget, checkTarget } from '../playlist/target.js';
-import { getSettings } from '../settings/index.js';
 import { songOfItem } from '../track/metadata.js';
 import { schedulePaint } from './paint.js';
 import { saved } from './saved.js';
@@ -9,7 +8,7 @@ const LIKED = 'liked';
 let unwatch: (() => void)[] = [];
 
 function destination() {
-    return activeTarget()?.uri || (getSettings().duplicates ? LIKED : null);
+    return activeTarget()?.uri || LIKED;
 }
 
 async function itemsOf(uri: string) {
@@ -25,7 +24,7 @@ async function itemsOf(uri: string) {
 async function loadSaved() {
     const uri = destination();
     try {
-        const items = uri ? await itemsOf(uri) : [];
+        const items = await itemsOf(uri);
         if (destination() != uri) {
             return;
         }
@@ -45,7 +44,7 @@ export function watchDestination() {
         uri == LIKED
             ? Spicetify.Platform.LibraryAPI
             : Spicetify.Platform.PlaylistAPI;
-    const events = uri ? api?.getEvents?.() : null;
+    const events = api?.getEvents?.();
     if (events?.addListener) {
         const listen = (
             name: string,
@@ -62,7 +61,7 @@ export function watchDestination() {
         if (uri == LIKED) {
             listen('update', () => loadSaved());
             listen('operation_complete', () => loadSaved());
-        } else if (uri) {
+        } else {
             listen('update', () => loadSaved(), { uri });
             listen('operation_complete', (event) => {
                 if (!event?.data?.uri || event.data.uri == uri) {

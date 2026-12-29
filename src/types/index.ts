@@ -47,7 +47,6 @@ export type Strings = {
     addAnyway: string;
     addNewOnes: string;
     addTo: (name: string) => string;
-    addToPlaylist: string;
     alreadyAdded: string;
     alreadyIn: (count: number, name: string) => string;
     change: string;

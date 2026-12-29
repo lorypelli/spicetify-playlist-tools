@@ -14,7 +14,7 @@ export function Actions({ action, others, onChoose }: ActionsProps) {
     };
 
     return (
-        <div className="att-actions">
+        <div className="pt-actions">
             <Spicetify.ReactComponent.ButtonTertiary
                 iconLeading={leading(others ? 'check' : 'x')}
                 onClick={() => choose(false)}

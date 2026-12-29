@@ -51,14 +51,23 @@ declare global {
                     tracks: Pick<PlaylistTrack, 'uid' | 'uri'>[],
                     location: Position,
                 ): Promise<unknown>;
-                getMetadata(uri: string): Promise<{ name: string }>;
+                getMetadata(
+                    uri: string,
+                ): Promise<{ name: string; images?: { url: string }[] }>;
                 remove(
                     playlist: string,
                     tracks: Pick<PlaylistTrack, 'uid' | 'uri'>[],
                 ): Promise<unknown>;
             };
             LibraryAPI?: {
-                add(options: { uris: string[] }): Promise<unknown>;
+                add(options: {
+                    uris: string[];
+                    silent: boolean;
+                }): Promise<unknown>;
+                remove(options: {
+                    uris: string[];
+                    silent: boolean;
+                }): Promise<unknown>;
                 getEvents?(): PlaylistEvents | undefined;
                 getTracks?(options: {
                     limit: number;
@@ -98,6 +107,7 @@ declare global {
 
         const Locale:
             | {
+                  get(key: string, ...args: string[]): string;
                   getLocale?(): string;
               }
             | undefined;
@@ -121,6 +131,21 @@ declare global {
         };
 
         namespace ReactComponent {
+            const Snackbar: {
+                simpleLayout: import('react').FunctionComponent<{
+                    center: import('react').ReactNode;
+                    leading: import('react').ReactNode;
+                }>;
+                wrapper: import('react').FunctionComponent<{
+                    children: import('react').ReactNode;
+                }>;
+            };
+            const TextComponent: import('react').FunctionComponent<{
+                children: import('react').ReactNode;
+                semanticColor: string;
+                variant: string;
+            }>;
+
             type ButtonProps = {
                 buttonSize?: 'sm' | 'md' | 'lg';
                 children: import('react').ReactNode;
@@ -151,7 +176,12 @@ declare global {
         const Snackbar: {
             enqueueSnackbar(
                 message: string,
-                options: { variant: 'warning' | 'error' },
+                options:
+                    | { variant: 'warning' | 'error' }
+                    | {
+                          variant: 'headless';
+                          children: import('react').ReactElement;
+                      },
             ): void;
         };
     }

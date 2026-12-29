@@ -29,7 +29,7 @@ export function Cover({ images }: { images?: Images }) {
     const [broken, setBroken] = Spicetify.React.useState(false);
     const url = coverUrl(images);
     return (
-        <span className="att-cover">
+        <span className="pt-cover">
             <Icon path="M9 4v11.3A3.5 3.5 0 1 0 11 18.5V8h7v4.3a3.5 3.5 0 1 0 2 3.2V4z" />
             {url && !broken && (
                 <img

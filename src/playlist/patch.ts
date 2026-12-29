@@ -92,15 +92,15 @@ function patchCurate() {
         const playlists =
             (top || replace) && isTrack(item) ? chosen.filter(isPlaylist) : [];
         const others = chosen.filter((uri) => !playlists.includes(uri));
-        const target = activeTarget();
-        if (target && remove.includes(target.uri)) {
-            saved.remove(item);
-            schedulePaint();
-        }
 
         let result: unknown = null;
         if (!playlists.length || others.length || remove.length) {
             result = await originalCurate(item, others, remove, ...rest);
+        }
+        const target = activeTarget();
+        if (target && remove.includes(target.uri)) {
+            saved.remove(item);
+            schedulePaint();
         }
         await playlists.reduce(async (previous, uri) => {
             await previous;

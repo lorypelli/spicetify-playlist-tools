@@ -1,6 +1,6 @@
 import type { Feature, Settings } from '../types/index.js';
 
-const STORAGE_KEY = 'addToTop:settings';
+const STORAGE_KEY = 'playlistTools:settings';
 
 const defaults: Settings = {
     button: true,

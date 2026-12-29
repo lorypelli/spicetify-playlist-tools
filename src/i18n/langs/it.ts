@@ -4,7 +4,6 @@ export const it: Strings = {
     addAnyway: 'Aggiungi comunque',
     addNewOnes: 'Aggiungi nuovi',
     addTo: (name) => `Aggiungi a “${name}”`,
-    addToPlaylist: 'Aggiungi alla playlist',
     alreadyAdded: 'Già aggiunto',
     alreadyIn: (count, name) =>
         count == 1

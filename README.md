@@ -44,7 +44,7 @@ Open your profile menu and pick **Playlist Tools**. Choose the playlist and turn
 
 <img src="docs/settings.png" width="520" alt="The settings window, with the chosen playlist and five switches">
 
-You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the grey ticks refer to Liked Songs. To go back to Liked Songs, turn off **+ button saves to your playlist**.
+You can also right-click a playlist and pick **Use for the + button**. Until you choose one, **+** saves to Liked Songs and the ticks refer to Liked Songs. To go back to Liked Songs, turn off **+ button saves to your playlist**.
 
 ## Install
 
@@ -59,8 +59,8 @@ spicetify apply
 
 ## Good to know
 
-- Clicking the green tick opens Spotify's own **Add to playlist** popup, to change playlists. In the search box it removes the song from your playlist instead.
-- A song Spotify already ticks (for example, a liked one) keeps Spotify's own menu.
+- Clicking the green tick removes the song from your playlist, or from Liked Songs if you have not picked one.
+- The button only looks at that destination. For other playlists, right-click the song and use **Add to playlist**.
 - Saving to **Liked Songs** from a menu does not check for other versions.
 - Sort the playlist by **Custom order** to see new songs first.
 - It works in the desktop app, where Spicetify runs, not on the web player or on your phone.

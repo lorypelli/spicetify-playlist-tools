@@ -4,7 +4,6 @@ export const ja: Strings = {
     addAnyway: 'このまま追加',
     addNewOnes: '新しい曲を追加',
     addTo: (name) => `「${name}」に追加`,
-    addToPlaylist: 'プレイリストに追加',
     alreadyAdded: '追加済み',
     alreadyIn: (count, name) =>
         count == 1

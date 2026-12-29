@@ -4,7 +4,7 @@ import type { Playlist } from '../types/index.js';
 import { isPlaylist, showWarning } from '../utils/index.js';
 import { editablePlaylists } from './library.js';
 
-const STORAGE_KEY = 'addToTop:target';
+const STORAGE_KEY = 'playlistTools:target';
 const LIKED = { name: '', uri: '' };
 
 function stored() {

@@ -27,39 +27,39 @@ export function SettingsPanel({
     const [settings, toggle] = useSettings();
 
     return (
-        <div className="att-picker">
+        <div className="pt-picker">
             <button
                 type="button"
-                className="att-row"
+                className="pt-row"
                 disabled={!settings.button}
                 onClick={onChooseTarget}
             >
                 <SpotifyIcon name={getTarget() ? 'playlist' : 'heart-active'} />
-                <span className="att-text">
-                    <span className="att-detail">{t().targetTitle}</span>
-                    <span className="att-name">
+                <span className="pt-text">
+                    <span className="pt-detail">{t().targetTitle}</span>
+                    <span className="pt-name">
                         {getTarget()?.name || t().likedSongs}
                     </span>
                 </span>
-                <span className="att-detail att-label">
+                <span className="pt-detail pt-label">
                     <SpotifyIcon name="edit" />
                     {t().change}
                 </span>
             </button>
-            <div className="att-options">
+            <div className="pt-options">
                 {features.map(([feature, icon]) => (
-                    <div key={feature} className="att-option">
+                    <div key={feature} className="pt-option">
                         <SpotifyIcon name={icon} />
-                        <label className="att-text" htmlFor={`att-${feature}`}>
-                            <span className="att-name">
+                        <label className="pt-text" htmlFor={`pt-${feature}`}>
+                            <span className="pt-name">
                                 {t().options[feature].name}
                             </span>
-                            <span className="att-detail">
+                            <span className="pt-detail">
                                 {t().options[feature].detail}
                             </span>
                         </label>
                         <Spicetify.ReactComponent.Toggle
-                            id={`att-${feature}`}
+                            id={`pt-${feature}`}
                             value={settings[feature]}
                             disabled={isLocked(feature, settings)}
                             onSelected={(enabled) => toggle(feature, enabled)}

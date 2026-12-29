@@ -4,7 +4,6 @@ export const de: Strings = {
     addAnyway: 'Trotzdem hinzufügen',
     addNewOnes: 'Neue hinzufügen',
     addTo: (name) => `Zu „${name}“ hinzufügen`,
-    addToPlaylist: 'Zu Playlist hinzufügen',
     alreadyAdded: 'Bereits hinzugefügt',
     alreadyIn: (count, name) =>
         count == 1

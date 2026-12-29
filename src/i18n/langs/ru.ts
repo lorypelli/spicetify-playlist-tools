@@ -4,7 +4,6 @@ export const ru: Strings = {
     addAnyway: 'Все равно добавить',
     addNewOnes: 'Только новые',
     addTo: (name) => `Добавить в плейлист «${name}»`,
-    addToPlaylist: 'Добавить в плейлист',
     alreadyAdded: 'Добавлено ранее',
     alreadyIn: (count, name) =>
         count == 1

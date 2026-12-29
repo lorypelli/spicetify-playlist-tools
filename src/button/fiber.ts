@@ -1,12 +1,12 @@
 import { isTrack } from '../utils/index.js';
 
+export const ADD_BUTTON = 'button[aria-checked]:not([role="menuitemcheckbox"])';
+
 type Props = {
     curateDefault?: unknown;
     curateUri?: unknown;
     entity?: { uri?: unknown };
-    handleContextMenu?: (event: unknown) => void;
     isSaveButtonVisible?: unknown;
-    onChangesSaved?: unknown;
     uri?: unknown;
 };
 
@@ -40,33 +40,4 @@ export function songOfAddButton(button: Element) {
     );
     const uri = props?.entity?.uri || props?.uri;
     return isTrack(uri) ? uri : null;
-}
-
-export function isSearchButton(button: Element) {
-    return propsAround(button).some((props) => props?.isSaveButtonVisible);
-}
-
-export function openPlaylistPopup(button: Element, event: MouseEvent) {
-    const chain = propsAround(button);
-    const from = chain.findIndex(
-        (props) => typeof props?.handleContextMenu == 'function',
-    );
-    const open = chain[from]?.handleContextMenu;
-    const savable = chain
-        .slice(from)
-        .some((props) => typeof props?.onChangesSaved == 'function');
-    if (!open || !savable) {
-        return;
-    }
-
-    open({
-        preventDefault() {},
-        stopPropagation() {},
-        persist() {},
-        target: button,
-        currentTarget: button,
-        clientX: event.clientX,
-        clientY: event.clientY,
-        nativeEvent: event,
-    });
 }

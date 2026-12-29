@@ -1,11 +1,14 @@
 import { t } from '../i18n/index.js';
-import { addToPlaylist, removeFromPlaylist } from '../playlist/add.js';
+import { addToPlaylist } from '../playlist/add.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong } from '../track/metadata.js';
+import type { Playlist } from '../types/index.js';
 import { askToAdd } from '../ui/confirm.js';
+import { showCurated } from '../ui/curated.js';
 import { showError } from '../utils/index.js';
-import { isSearchButton, openPlaylistPopup, songOfAddButton } from './fiber.js';
+import { ADD_BUTTON, songOfAddButton } from './fiber.js';
+import { schedulePaint } from './paint.js';
 import { saved } from './saved.js';
 
 function take(event: Event) {
@@ -13,46 +16,70 @@ function take(event: Event) {
     event.stopImmediatePropagation();
 }
 
-async function likeAnyway(uri: string) {
-    if (await askToAdd(t().alreadyIn(1, t().likedSongs), t().addAnyway)) {
-        await Spicetify.Platform.LibraryAPI?.add({ uris: [uri] }).catch(() =>
-            showError(t().couldNotAdd(t().likedSongs)),
-        );
+async function addToLiked(uri: string) {
+    if (
+        getSettings().duplicates &&
+        saved.hasOtherVersion(uri, cachedSong(uri)) &&
+        !(await askToAdd(t().alreadyIn(1, t().likedSongs), t().addAnyway))
+    ) {
+        return;
     }
+    try {
+        await Spicetify.Platform.LibraryAPI?.add({
+            uris: [uri],
+            silent: true,
+        });
+        saved.add(uri, cachedSong(uri));
+        schedulePaint();
+        showCurated('added', t().likedSongs);
+    } catch {
+        showError(t().couldNotAdd(t().likedSongs));
+    }
+}
+
+async function removeFromLiked(uri: string) {
+    try {
+        await Spicetify.Platform.LibraryAPI?.remove({
+            uris: [uri],
+            silent: true,
+        });
+        saved.remove(uri);
+        schedulePaint();
+        showCurated('removed', t().likedSongs);
+    } catch {
+        showError(t().couldNotRemove(t().likedSongs));
+    }
+}
+
+function removeFrom({ uri, name }: Playlist, song: string) {
+    Spicetify.Platform.CurationAPI?.curateItems?.(song, [], [uri])
+        .then(() => showCurated('removed', name, uri))
+        .catch(() => showError(t().couldNotRemove(name)));
 }
 
 function onClick(event: MouseEvent) {
     const button =
-        event.target instanceof Element &&
-        event.target.closest('button[aria-checked="false"]');
+        event.target instanceof Element && event.target.closest(ADD_BUTTON);
     const uri = button && songOfAddButton(button);
-    if (!button || !uri) {
-        return;
-    }
-
-    const settings = getSettings();
-    const target = activeTarget();
-    if (!target) {
-        if (
-            settings.duplicates &&
-            saved.hasOtherVersion(uri, cachedSong(uri))
-        ) {
-            take(event);
-            likeAnyway(uri);
-        }
+    if (!uri) {
         return;
     }
 
     take(event);
-    if (!saved.has(uri)) {
+    const target = activeTarget();
+    const has = saved.has(uri);
+    if (target && has) {
+        removeFrom(target, uri);
+    } else if (target) {
         addToPlaylist(target, uri, {
             checkVersions: true,
-            top: settings.top,
+            top: getSettings().top,
+            notify: true,
         });
-    } else if (isSearchButton(button)) {
-        removeFromPlaylist(target, uri);
+    } else if (has) {
+        removeFromLiked(uri);
     } else {
-        openPlaylistPopup(button, event);
+        addToLiked(uri);
     }
 }
 

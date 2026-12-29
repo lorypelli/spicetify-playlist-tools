@@ -4,7 +4,6 @@ export const zh: Strings = {
     addAnyway: '仍然添加',
     addNewOnes: '添加新歌曲',
     addTo: (name) => `添加至“${name}”`,
-    addToPlaylist: '加入歌单',
     alreadyAdded: '已添加',
     alreadyIn: (count, name) =>
         count == 1

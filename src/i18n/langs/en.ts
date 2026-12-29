@@ -4,7 +4,6 @@ export const en: Strings = {
     addAnyway: 'Add anyway',
     addNewOnes: 'Add new ones',
     addTo: (name) => `Add to “${name}”`,
-    addToPlaylist: 'Add to playlist',
     alreadyAdded: 'Already added',
     alreadyIn: (count, name) =>
         `${count == 1 ? 'This song is' : `${count} of these songs are`} already in “${name}” with another version.`,

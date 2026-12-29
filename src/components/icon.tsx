@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 export function SpotifyIcon({ name }: { name: string }) {
     return (
         <svg
-            className="att-icon"
+            className="pt-icon"
             viewBox="0 0 16 16"
             width="16"
             height="16"
@@ -26,7 +26,7 @@ export function Hint({
     icon: string;
 }) {
     return (
-        <p className="att-hint">
+        <p className="pt-hint">
             <SpotifyIcon name={icon} />
             <span>{children}</span>
         </p>
