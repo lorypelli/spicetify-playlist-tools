@@ -1,11 +1,11 @@
 import { t } from '../i18n/index.js';
-import { addToPlaylist } from '../playlist/add.js';
+import { addToPlaylist, removeFromPlaylist } from '../playlist/add.js';
 import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong } from '../track/metadata.js';
 import { askToAdd } from '../ui/confirm.js';
 import { showError } from '../utils/index.js';
-import { openPlaylistPopup, songOfAddButton } from './fiber.js';
+import { isSearchButton, openPlaylistPopup, songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
 function take(event: Event) {
@@ -49,6 +49,8 @@ function onClick(event: MouseEvent) {
             checkVersions: true,
             top: settings.top,
         });
+    } else if (isSearchButton(button)) {
+        removeFromPlaylist(target, uri);
     } else {
         openPlaylistPopup(button, event);
     }

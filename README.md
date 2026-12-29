@@ -59,7 +59,7 @@ spicetify apply
 
 ## Good to know
 
-- Clicking the green tick opens Spotify's own **Add to playlist** popup, to change playlists.
+- Clicking the green tick opens Spotify's own **Add to playlist** popup, to change playlists. In the search box it removes the song from your playlist instead.
 - A song Spotify already ticks (for example, a liked one) keeps Spotify's own menu.
 - Saving to **Liked Songs** from a menu does not check for other versions.
 - Sort the playlist by **Custom order** to see new songs first.

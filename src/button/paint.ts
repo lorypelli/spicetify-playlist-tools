@@ -3,7 +3,7 @@ import { activeTarget } from '../playlist/target.js';
 import { getSettings } from '../settings/index.js';
 import { cachedSong, loadSongs } from '../track/metadata.js';
 import type { Playlist, Settings } from '../types/index.js';
-import { songOfAddButton } from './fiber.js';
+import { isSearchButton, songOfAddButton } from './fiber.js';
 import { saved } from './saved.js';
 
 let painting = false;
@@ -57,8 +57,12 @@ function paint() {
     }
 }
 
-function tooltipFor(state: string | undefined) {
+function tooltipFor(button: HTMLButtonElement) {
+    const state = button.dataset.addToTop;
     const name = activeTarget()?.name || t().likedSongs;
+    if (state == 'added' && isSearchButton(button)) {
+        return t().removeFrom(name);
+    }
     if (state == 'added') {
         return t().addToPlaylist;
     }
@@ -75,7 +79,7 @@ function relabelTooltip() {
     if (!button) {
         return;
     }
-    const text = tooltipFor(button.dataset.addToTop);
+    const text = tooltipFor(button);
     document.querySelectorAll('[role="tooltip"]').forEach((tooltip) => {
         const node = tooltip.firstChild;
         if (

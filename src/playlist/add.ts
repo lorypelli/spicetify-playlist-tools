@@ -14,6 +14,29 @@ type AddOptions = {
 
 let queue = Promise.resolve();
 
+export function removeFromPlaylist(playlist: Playlist, uri: string) {
+    queue = queue.then(async () => {
+        try {
+            const api = Spicetify.Platform.PlaylistAPI;
+            const { items } = await api.getContents(playlist.uri);
+            const copies = items
+                .filter((item) => item.uri == uri)
+                .map(({ uri, uid }) => ({ uri, uid }));
+            if (copies.length) {
+                await api.remove(playlist.uri, copies);
+            }
+
+            if (activeTarget()?.uri == playlist.uri) {
+                saved.remove(uri);
+                schedulePaint();
+            }
+        } catch {
+            showError(t().couldNotRemove(playlist.name));
+        }
+    });
+    return queue;
+}
+
 export function addToPlaylist(
     playlist: Playlist,
     uri: string,

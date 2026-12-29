@@ -13,6 +13,7 @@ export const ja: Strings = {
     change: '変更',
     couldNotAdd: (name) => `「${name}」に追加できませんでした`,
     couldNotLoad: 'プレイリストを読み込めませんでした。',
+    couldNotRemove: (name) => `「${name}」から削除できませんでした`,
     couldNotRemoveVersion: '古いバージョンを削除できませんでした',
     deselectAll: 'すべて選択解除',
     dontAdd: '追加しない',
@@ -47,6 +48,7 @@ export const ja: Strings = {
     pickVersions: (name) =>
         `「${name}」にはすでに別のバージョンがあります。削除するものを選んでください。`,
     playlist: 'プレイリスト',
+    removeFrom: (name) => `「${name}」から削除`,
     replace: '置き換える',
     selectAll: 'すべて選択',
     songs: (count) => `${count}曲`,

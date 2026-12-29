@@ -11,6 +11,7 @@ export const en: Strings = {
     change: 'Change',
     couldNotAdd: (name) => `Could not add to “${name}”`,
     couldNotLoad: 'Could not load your playlists.',
+    couldNotRemove: (name) => `Could not remove from “${name}”`,
     couldNotRemoveVersion: 'Could not remove the old version',
     deselectAll: 'Deselect all',
     dontAdd: 'Don’t add',
@@ -45,6 +46,7 @@ export const en: Strings = {
     pickVersions: (name) =>
         `“${name}” already has other versions. Pick the ones to remove.`,
     playlist: 'Playlist',
+    removeFrom: (name) => `Remove from “${name}”`,
     replace: 'Replace',
     selectAll: 'Select all',
     songs: (count) => `${count} ${count == 1 ? 'song' : 'songs'}`,

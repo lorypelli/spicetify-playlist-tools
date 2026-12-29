@@ -13,6 +13,7 @@ export const ru: Strings = {
     change: 'Изменить',
     couldNotAdd: (name) => `Не удалось добавить в «${name}»`,
     couldNotLoad: 'Не удалось загрузить твои плейлисты.',
+    couldNotRemove: (name) => `Не удалось удалить из «${name}»`,
     couldNotRemoveVersion: 'Не удалось удалить старую версию',
     deselectAll: 'Отменить выбор',
     dontAdd: 'Не добавлять',
@@ -48,6 +49,7 @@ export const ru: Strings = {
     pickVersions: (name) =>
         `В «${name}» уже есть другие версии. Выбери, какие удалить.`,
     playlist: 'Плейлист',
+    removeFrom: (name) => `Удалить из «${name}»`,
     replace: 'Заменить',
     selectAll: 'Выбрать все',
     songs: (count) => {

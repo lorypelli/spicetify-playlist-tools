@@ -13,6 +13,7 @@ export const it: Strings = {
     change: 'Modifica',
     couldNotAdd: (name) => `Impossibile aggiungere a “${name}”`,
     couldNotLoad: 'Impossibile caricare le tue playlist.',
+    couldNotRemove: (name) => `Impossibile rimuovere da “${name}”`,
     couldNotRemoveVersion: 'Impossibile rimuovere la vecchia versione',
     deselectAll: 'Deseleziona tutto',
     dontAdd: 'Non aggiungere',
@@ -47,6 +48,7 @@ export const it: Strings = {
     pickVersions: (name) =>
         `“${name}” contiene già altre versioni. Scegli quali rimuovere.`,
     playlist: 'Playlist',
+    removeFrom: (name) => `Rimuovi da “${name}”`,
     replace: 'Sostituisci',
     selectAll: 'Seleziona tutto',
     songs: (count) => `${count} ${count == 1 ? 'brano' : 'brani'}`,

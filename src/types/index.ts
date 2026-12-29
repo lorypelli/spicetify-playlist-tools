@@ -53,6 +53,7 @@ export type Strings = {
     change: string;
     couldNotAdd: (name: string) => string;
     couldNotLoad: string;
+    couldNotRemove: (name: string) => string;
     couldNotRemoveVersion: string;
     deselectAll: string;
     dontAdd: string;
@@ -65,6 +66,7 @@ export type Strings = {
     pickHint: string;
     pickVersions: (name: string) => string;
     playlist: string;
+    removeFrom: (name: string) => string;
     replace: string;
     selectAll: string;
     songs: (count: number) => string;

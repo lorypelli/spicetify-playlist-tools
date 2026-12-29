@@ -42,6 +42,10 @@ export function songOfAddButton(button: Element) {
     return isTrack(uri) ? uri : null;
 }
 
+export function isSearchButton(button: Element) {
+    return propsAround(button).some((props) => props?.isSaveButtonVisible);
+}
+
 export function openPlaylistPopup(button: Element, event: MouseEvent) {
     const chain = propsAround(button);
     const from = chain.findIndex(
