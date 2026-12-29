@@ -3,7 +3,9 @@ import { isTrack } from '../utils/index.js';
 type Props = {
     curateDefault?: unknown;
     curateUri?: unknown;
+    entity?: { uri?: unknown };
     handleContextMenu?: (event: unknown) => void;
+    isSaveButtonVisible?: unknown;
     onChangesSaved?: unknown;
     uri?: unknown;
 };
@@ -33,9 +35,11 @@ export function songOfAddButton(button: Element) {
     const props = propsAround(button).find(
         (props) =>
             typeof props?.curateUri == 'function' ||
-            typeof props?.curateDefault == 'function',
+            typeof props?.curateDefault == 'function' ||
+            props?.isSaveButtonVisible,
     );
-    return isTrack(props?.uri) ? props.uri : null;
+    const uri = props?.entity?.uri || props?.uri;
+    return isTrack(uri) ? uri : null;
 }
 
 export function openPlaylistPopup(button: Element, event: MouseEvent) {
