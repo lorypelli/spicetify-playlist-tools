@@ -21,6 +21,5 @@ export default defineConfig({
     banner,
     css: { minify: true },
     entry: { 'playlist-tools': 'src/index.ts' },
-    loader: { '.svg': 'dataurl' },
     minify: true,
 });

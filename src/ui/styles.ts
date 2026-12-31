@@ -1,10 +1,14 @@
-import plus from './plus.svg';
 import styles from './styles.css?inline';
-import tick from './tick.svg';
+
+function iconUrl(name: string) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 15 15">${Spicetify.SVGIcons[name]}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
 
 export function injectStyles() {
-    document.documentElement.style.setProperty('--pt-tick', `url('${tick}')`);
-    document.documentElement.style.setProperty('--pt-plus', `url('${plus}')`);
+    const root = document.documentElement.style;
+    root.setProperty('--pt-tick', iconUrl('check-alt-fill'));
+    root.setProperty('--pt-plus', iconUrl('plus-alt'));
     const style = document.createElement('style');
     style.textContent = styles;
     document.head.append(style);
